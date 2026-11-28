@@ -117,10 +117,6 @@
         "The downloadable calculation metadata also describes a retrospective contribution model. It uses regular contributions, normalised entry allocations and specific cash rules; sale proceeds are not reinvested and cash earns no interest. Its time-weighted return, gain on contributions and drawdown are different measures from the weighted signal average. Read the model assumptions before comparing these figures."
       ],
       [
-        "Options results",
-        "Option result cards compare a recorded premium with the previous session’s close, using (comparison premium ÷ previous premium − 1) × 100. One-contract illustrations multiply the per-share premium change by 100 for a standard contract. Adjusted contracts can use different multipliers. The figures are before costs and are price comparisons, not proof that a customer or publisher executed those trades."
-      ],
-      [
         "Predictions and hypothetical paths",
         "Prediction charts illustrate assumptions and possible paths. They are not realised investment results. Simulated seasonality and event swings do not establish that the forecast or the illustrated timing will occur. Historical outcomes do not guarantee future returns."
       ],

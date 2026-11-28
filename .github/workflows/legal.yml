@@ -1,6 +1,11 @@
 name: Deploy legal pages only
 on:
   workflow_dispatch:
+    inputs:
+      remove_options_section:
+        description: 'Content-only removal on investment return calculations; no rebuild'
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -21,7 +26,11 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
+      - name: Patch only the investment return calculations page
+        if: inputs.remove_options_section
+        run: python3 scripts/partial/legal-remove-options.py
       - name: Build only the six legal pages
+        if: ${{ !inputs.remove_options_section }}
         run: node scripts/partial/legal.cjs
       - name: Record unchanged production homepage
         run: curl --fail --silent --show-error https://www.stockstobuynow.ai/ -o /tmp/home-before.html
@@ -47,5 +56,17 @@ jobs:
             print('Verified live:',route)
           sitemap=subprocess.check_output(['curl','-fsSL','https://www.stockstobuynow.ai/sitemap.xml'],text=True)
           assert 'https://www.stockstobuynow.ai/sitemaps/legal.xml' in sitemap
+          from pathlib import Path
+          import hashlib
+          report=Path('/tmp/legal-patch-report.json')
+          if report.exists():
+            patch=json.loads(report.read_text())
+            for route,digest in patch['preserved'].items():
+              body=subprocess.check_output(['curl','-fsSL','https://www.stockstobuynow.ai'+route])
+              assert hashlib.sha256(body).hexdigest()==digest,route+' changed unexpectedly'
+            for route in [patch['page']]+patch['assets']:
+              body=subprocess.check_output(['curl','-fsSL','https://www.stockstobuynow.ai'+route],text=True)
+              assert 'Option result cards compare' not in body
+            print('Verified single-page removal and other legal pages unchanged')
           print('Verified homepage unchanged and legal sitemap registered')
           PY
