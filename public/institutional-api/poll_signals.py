@@ -1,15 +1,24 @@
 """Python 3 example. Replace process_event with durable, idempotent storage."""
-import json, os, time, urllib.request, urllib.error
+import hashlib, json, os, time, urllib.request, urllib.error, urllib.parse
 from pathlib import Path
 API = "https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSignalsApi/v1/events"
-STATE = Path("stbn-cursor.txt")
+# Omit these environment variables to receive all connected categories.
+selection = {name: os.environ[env] for name, env in [
+    ("categories", "STBN_CATEGORIES"), ("symbols", "STBN_SYMBOLS"), ("group", "STBN_GROUP")
+] if os.environ.get(env)}
+# Each distinct filter needs its own cursor. Include an account-specific name if
+# running multiple subscriptions in the same folder. Never share cursor files.
+identity = os.environ.get("STBN_ACCOUNT", "default") + json.dumps(selection, sort_keys=True)
+STATE = Path("stbn-cursor-" + hashlib.sha256(identity.encode()).hexdigest()[:16] + ".txt")
 key = os.environ["STBN_API_KEY"]
 def process_event(event):
     # Deduplicate by event["id"] in your database before performing side effects.
     print(json.dumps(event), flush=True)
 while True:
     cursor = STATE.read_text().strip() if STATE.exists() else ""
-    request = urllib.request.Request(API + ("?after=" + cursor if cursor else ""), headers={"Authorization": "Bearer " + key})
+    params = dict(selection)
+    if cursor: params["after"] = cursor
+    request = urllib.request.Request(API + "?" + urllib.parse.urlencode(params), headers={"Authorization": "Bearer " + key})
     try:
         with urllib.request.urlopen(request, timeout=30) as response:
             page = json.load(response)

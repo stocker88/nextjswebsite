@@ -12,18 +12,19 @@ if b is None:b={'role':'roles/secretmanager.secretAccessor','members':[]};p.setd
 if member not in b['members']:b['members'].append(member);api(secret+':setIamPolicy',{'policy':p});print('Runtime secret access configured.',flush=True)
 source=pathlib.Path(__file__).resolve().parents[1];buf=io.BytesIO()
 with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
- for name in ['package.json','package-lock.json','index.js','core.js','stripe-catalog.json']:z.write(source/name,name)
+ for name in ['package.json','package-lock.json','index.js','core.js','feeds.js','stripe-catalog.json']:z.write(source/name,name)
 base='https://cloudfunctions.googleapis.com/v1/'
-for name,collection in [('captureInstitutionalStock','stocksToBuyAnalyst'),('captureInstitutionalOption','posts'),('captureInstitutionalOptionFeed','posts_options'),('institutionalSignalsApi',None),('institutionalAccount',None)]:
+for name,collection in [('captureInstitutionalStock','stocksToBuyAnalyst'),('captureInstitutionalOption','posts'),('captureInstitutionalOptionFeed','posts_options'),('captureInstitutionalUltra','ultra/{id}'),('captureInstitutionalSmartMoney','adminMarketRecaps/smartMoney/articles/{id}'),('captureInstitutionalEarnings','adminSignalSources/earningsPrediction/snapshots/lastGood'),('captureInstitutionalUnusual','optionsActivity/intelligence'),('institutionalSignalsApi',None),('institutionalAccount',None)]:
  if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  resource=LOC+'/functions/'+name
  upload=api(base+LOC+'/functions:generateUploadUrl',{})['uploadUrl']
  urllib.request.urlopen(urllib.request.Request(upload,data=buf.getvalue(),headers={'Content-Type':'application/zip','x-goog-content-length-range':'0,104857600'},method='PUT'),timeout=90).read()
- config={'name':resource,'entryPoint':name,'runtime':'nodejs22','sourceUploadUrl':upload,'serviceAccountEmail':SA,'availableMemoryMb':256,'timeout':'60s','maxInstances':3 if collection else 5}
- if collection:config['eventTrigger']={'eventType':'providers/cloud.firestore/eventTypes/document.write','resource':f'projects/{P}/databases/(default)/documents/{collection}/{{id}}','service':'firestore.googleapis.com','failurePolicy':{'retry':{}}}
+ config={'name':resource,'entryPoint':name,'runtime':'nodejs22','sourceUploadUrl':upload,'serviceAccountEmail':SA,'availableMemoryMb':512 if collection else 256,'timeout':'540s' if collection else '60s','maxInstances':3 if collection else 5}
+ if collection and '/' not in collection:collection+='/{id}'
+ if collection:config['eventTrigger']={'eventType':'providers/cloud.firestore/eventTypes/document.write','resource':f'projects/{P}/databases/(default)/documents/{collection}','service':'firestore.googleapis.com','failurePolicy':{'retry':{}}}
  else:config.update(httpsTrigger={'securityLevel':'SECURE_ALWAYS'},secretEnvironmentVariables=[{'key':'INSTITUTIONAL_STRIPE_KEY','projectId':P,'secret':'firestore-stripe-payments-STRIPE_API_KEY','version':'latest'}])
  existing=api(base+LOC+'/functions').get('functions',[])
- if any(f['name']==resource for f in existing):op=api(base+resource+'?updateMask=sourceUploadUrl,runtime,secretEnvironmentVariables',config,'PATCH')
+ if any(f['name']==resource for f in existing):op=api(base+resource+'?updateMask=sourceUploadUrl,runtime,secretEnvironmentVariables,availableMemoryMb,timeout',config,'PATCH')
  else:op=api(base+LOC+'/functions',config,'POST')
  print('Deploying '+name,flush=True)
  while not op.get('done'):time.sleep(10);op=api(base+op['name'])

@@ -3,6 +3,7 @@ const functions=require('firebase-functions'),admin=require('firebase-admin');
 admin.initializeApp();const db=admin.firestore();
 const {ROOT,POLICY,sha,canonical,project,cursor,paidSubscription,newKey,limit}=require('./core');
 const catalog=require('./stripe-catalog.json');
+const {CATALOG,changes,filters,pageEvents}=require('./feeds');
 const root=db.doc(ROOT),site='https://www.stockstobuynow.ai',endpoint='/institutional-api/';
 const fail=(code,message)=>{throw new functions.https.HttpsError(code,message)};
 async function stripe(path,method='GET',fields,idem){
@@ -19,28 +20,40 @@ async function verified(uid,org){
  return subscriptions.data.find(s=>paidSubscription(s,{priceId:catalog.id,customerId:org.customerId,uid}))||null;
 }
 async function capture(collection,change,context){
- const before=project(collection,context.params.id,change.before.exists?change.before.data():null),after=project(collection,context.params.id,change.after.exists?change.after.data():null);
- if(canonical(before)===canonical(after))return;
- const eventId=sha(collection+'/'+context.params.id+'\n'+context.eventId),eventRef=root.collection('receipts').doc(eventId);
- await db.runTransaction(async tx=>{
-  const [config,receipt]=await Promise.all([tx.get(root),tx.get(eventRef)]);
-  if(receipt.exists||config.data()?.enabled!==true)return;
-  const seq=(config.data()?.sequence||0)+1;
-  if(!Number.isSafeInteger(seq))throw Error('Sequence capacity exceeded');
-  const event={schema_version:'1',id:eventId,cursor:String(seq),type:!before?'signal.created':!after?'signal.removed':'signal.updated',occurred_at:context.timestamp,captured_at:new Date().toISOString(),signal:after||{id:before.id,asset_class:before.asset_class,symbols:before.symbols},sequence:seq};
-  tx.create(root.collection('events').doc(String(seq).padStart(16,'0')),event);tx.create(eventRef,{sequence:seq});tx.set(root,{sequence:seq},{merge:true});
- });
+ const delta=changes(collection,context.params.id||'current',change.before.exists?change.before.data():null,change.after.exists?change.after.data():null);
+ // Bound each transaction below Firestore's write limit. Receipt IDs make retries safe.
+ for(let offset=0;offset<delta.length;offset+=150){
+  const chunk=delta.slice(offset,offset+150),receiptId=sha(collection+'/'+(context.params.id||'current')+'\n'+context.eventId+'\n'+offset),receiptRef=root.collection('receipts').doc(receiptId);
+  await db.runTransaction(async tx=>{
+   const [config,receipt]=await Promise.all([tx.get(root),tx.get(receiptRef)]);
+   if(receipt.exists||config.data()?.enabled!==true)return;
+   let seq=config.data()?.sequence||0;
+   for(const {before,after} of chunk){
+    seq++;if(!Number.isSafeInteger(seq))throw Error('Sequence capacity exceeded');
+    const original=after||before;
+    const signal=after||{id:before.id,asset_class:before.asset_class,category:before.category,group:before.group,symbols:before.symbols};
+    const event={schema_version:'1',id:sha(receiptId+'\n'+original.id),cursor:String(seq),type:!before?'signal.created':!after?'signal.removed':'signal.updated',occurred_at:context.timestamp,captured_at:new Date().toISOString(),categories:[...new Set([before?.category,after?.category].filter(Boolean))],symbols:[...new Set([...(before?.symbols||[]),...(after?.symbols||[])])],signal,sequence:seq};
+    tx.create(root.collection('events').doc(String(seq).padStart(16,'0')),event);
+   }
+   tx.create(receiptRef,{sequence:seq});tx.set(root,{sequence:seq},{merge:true});
+  });
+ }
 }
-const trigger=collection=>functions.runWith({timeoutSeconds:60,memory:'256MB',maxInstances:3,failurePolicy:true}).firestore.document(collection+'/{id}').onWrite((change,context)=>capture(collection,change,context));
+const trigger=(source,path=source+'/{id}')=>functions.runWith({timeoutSeconds:540,memory:'512MB',maxInstances:3,failurePolicy:true}).firestore.document(path).onWrite((change,context)=>capture(source,change,context));
 exports.captureInstitutionalStock=trigger('stocksToBuyAnalyst');
+// Legacy community sources remain rejected, including forged admin author labels.
 exports.captureInstitutionalOption=trigger('posts');
 exports.captureInstitutionalOptionFeed=trigger('posts_options');
+exports.captureInstitutionalUltra=trigger('ultra');
+exports.captureInstitutionalSmartMoney=trigger('smartMoney','adminMarketRecaps/smartMoney/articles/{id}');
+exports.captureInstitutionalEarnings=trigger('earnings','adminSignalSources/earningsPrediction/snapshots/lastGood');
+exports.captureInstitutionalUnusual=trigger('unusual','optionsActivity/intelligence');
 const runtime={secrets:['firestore-stripe-payments-STRIPE_API_KEY'],timeoutSeconds:60,memory:'256MB',maxInstances:5};
 // Deployment binds the existing read/billing secret as INSTITUTIONAL_STRIPE_KEY.
 exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async(req,res)=>{
  res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
  if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
- if(!['/v1/events','/v1/events/'].includes(req.path))return res.status(404).json({error:'not_found'});
+ if(!['/v1/events','/v1/events/','/v1/catalog','/v1/catalog/'].includes(req.path))return res.status(404).json({error:'not_found'});
  try{
   const token=(req.headers.authorization||'').match(/^Bearer (stbn_live_[a-f0-9]{64})$/)?.[1];
   if(!token)return res.status(401).json({error:'invalid_api_key'});
@@ -55,10 +68,11 @@ exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async
   const config=(await root.get()).data();if(config?.enabled!==true)return res.status(503).json({error:'feed_unavailable'});
   const org=await getOrg(key.uid),subscription=await verified(key.uid,org);
   if(!subscription)return res.status(403).json({error:'active_paid_subscription_required'});
-  const after=cursor(req.query.after,org.fromSequence||0),count=limit(req.query.limit);
-  const docs=await root.collection('events').orderBy('sequence').startAfter(after).limit(count+1).get();
-  const data=docs.docs.slice(0,count).map(doc=>{const {sequence,...item}=doc.data();return item;});
-  return res.json({data,next_cursor:data.at(-1)?.cursor||String(after),has_more:docs.size>count});
+  if(req.path.replace(/\/$/,'')==='/v1/catalog')return res.json({schema_version:'1',categories:CATALOG,delivery:'rest_polling',poll_interval_seconds:5,max_page_size:100});
+  const selection=filters(req.query),after=cursor(req.query.after,org.fromSequence||0),count=limit(req.query.limit);
+  // Scan a bounded ordered page so any combination of filters needs no new index.
+  const docs=await root.collection('events').orderBy('sequence').startAfter(after).limit(501).get();
+  return res.json(pageEvents(docs.docs.map(doc=>doc.data()),after,count,selection));
  }catch(error){if(error.status===429)res.set('Retry-After','60');return res.status(error.status||503).json({error:error.status===400?error.message:error.status===401?'invalid_api_key':error.status===429?'rate_limit_exceeded':'service_unavailable'});}
 });
 exports.institutionalAccount=functions.runWith(runtime).https.onCall(async(data,context)=>{

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "stock_research",
+    "group": "primary",
+    "label": "Stocks & Options · stock research",
+    "status": "enabled",
+    "description": "Published stock ideas. A stock idea does not imply a specific option contract."
+  },
+  {
+    "id": "long_option",
+    "group": "primary",
+    "label": "Long options",
+    "status": "pending",
+    "description": "Separate long-option contract feed requires a verified publisher source."
+  },
+  {
+    "id": "admin_stock",
+    "group": "primary",
+    "label": "Admin Insights · stocks",
+    "status": "pending",
+    "description": "Admin stock posts and replies require verified publisher records."
+  },
+  {
+    "id": "admin_option",
+    "group": "primary",
+    "label": "Admin Insights · options",
+    "status": "pending",
+    "description": "Admin option posts and replies require verified publisher records."
+  },
+  {
+    "id": "ultra_option",
+    "group": "primary",
+    "label": "Ultra Options",
+    "status": "enabled",
+    "description": "Published Ultra contracts, premiums, expiries and research."
+  },
+  {
+    "id": "earnings_prediction",
+    "group": "supporting",
+    "label": "Earnings predictions",
+    "status": "enabled",
+    "description": "Per-ticker estimated earnings surprise percentage; not a price-return forecast."
+  },
+  {
+    "id": "rumor",
+    "group": "supporting",
+    "label": "Rumors",
+    "status": "pending",
+    "description": "Rumor headlines need a protected publisher connection before API delivery."
+  },
+  {
+    "id": "insider_activity",
+    "group": "supporting",
+    "label": "Insiders · insider transactions",
+    "status": "enabled",
+    "description": "Published research on insider disclosures."
+  },
+  {
+    "id": "fund_activity",
+    "group": "supporting",
+    "label": "Insiders · fund holdings",
+    "status": "enabled",
+    "description": "Published research on fund holding disclosures."
+  },
+  {
+    "id": "politician_activity",
+    "group": "supporting",
+    "label": "Insiders · politician disclosures",
+    "status": "enabled",
+    "description": "Published research on politician trade disclosures."
+  },
+  {
+    "id": "unusual_options",
+    "group": "supporting",
+    "label": "Unusual Volume · options",
+    "status": "enabled",
+    "description": "Screened option-volume candidates, not confirmed buying or trade recommendations."
+  },
+  {
+    "id": "market_prediction",
+    "group": "supporting",
+    "label": "Market Trends",
+    "status": "pending",
+    "description": "A verified publication adapter has not been connected."
+  },
+  {
+    "id": "pre_earnings",
+    "group": "supporting",
+    "label": "Pre Earnings",
+    "status": "pending",
+    "description": "The app countdown screen is not yet a separate API event source."
+  }
+]
