@@ -11,5 +11,5 @@ execFileSync(process.execPath,[path.join(root,'node_modules/next/dist/bin/next')
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
 fs.cpSync(path.join(stage,'out/research'),path.join(out,'research'),{recursive:true});
 fs.mkdirSync(path.join(out,'_leopold-assets'));fs.cpSync(path.join(stage,'out/_next'),path.join(out,'_leopold-assets/_next'),{recursive:true});
-fs.mkdirSync(path.join(out,'sitemaps'));fs.writeFileSync(path.join(out,'sitemaps/leopold-research.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.stockstobuynow.ai/research/leopold-aschenbrenner/</loc></url></urlset>');
+fs.mkdirSync(path.join(out,'sitemaps'));fs.writeFileSync(path.join(out,'sitemaps/leopold-research.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://www.stockstobuynow.ai/research/leopold-aschenbrenner/</loc></url><url><loc>https://www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf</loc></url></urlset>');
 console.log('Prepared only Leopold research HTML, its assets and sitemap.');
