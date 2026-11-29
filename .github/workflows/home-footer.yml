@@ -19,6 +19,7 @@ jobs:
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
       - run: node scripts/partial/home-footer.cjs
+      - run: node scripts/partial/check-home-first-paint.cjs
       - name: Snapshot pages that must stay unchanged
         run: |
           python3 - <<'PY'

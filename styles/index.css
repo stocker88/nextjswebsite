@@ -45,6 +45,14 @@ html[data-site-account="signed-in"] .site-header:not(.is-scrolled) > nav {
         pointer-events: none;
     }
 }
+/* Desktop navigation must be usable on the first paint, before auth or scrolling. */
+@media (min-width: 1024px), (hover: hover) and (pointer: fine) {
+    html .site-header.is-home:not(.is-scrolled) > nav {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+}
 @media (prefers-reduced-motion: reduce) {
     .site-header > nav { transition: none; }
 }

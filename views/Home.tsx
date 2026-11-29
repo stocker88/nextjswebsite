@@ -137,7 +137,7 @@ import SignUpModal from '../SignUpModal';
       <DesktopProductIntro />
       <HeroProductReveal />
       <MembershipPlans />
-      <style jsx global>{`html[data-site-account="signed-in"] .mobile-download-hero{display:none!important}@media(min-width:1024px),(hover:hover) and (pointer:fine){.mobile-download-hero,.download-section{display:none!important}}`}</style>
+
 
         <div style={{ background: "linear-gradient(hsl(250, 100%, 5%), hsl(250, 100%, 5%), hsl(250, 100%, 5%))" }}>
 

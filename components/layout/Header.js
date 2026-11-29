@@ -13,7 +13,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { usesLegacySafariChrome } from '../../lib/safari-chrome';
 import SocialBrowserNotice, { detectSocialBrowser } from '../SocialBrowserNotice';
-import CompactSignUp from '../CompactSignUp';
+import MobileStoreLink from '../MobileStoreLink';
 
 
 
@@ -27,7 +27,7 @@ export default function Header({
 }) {
   const { pathname } = useRouter();
   const {t,language,href:localizedHref}=useSiteLanguage();
-  const {user:accountUser,ready:accountReady,desktop} = useSiteAccount();
+  const {user:accountUser,ready:accountReady} = useSiteAccount();
   // /s renders the same homepage for social/referral links.
   const isHomePage = /^\/(?:es\/?|de\/?|fr\/?|ja\/?|ko\/?)?$/.test(pathname) || pathname === '/s';
   const darkHeader = forceDark || !isHomePage;
@@ -192,11 +192,14 @@ export default function Header({
               {!accountReady&&<div className={menuStyles.cachedAccount} aria-hidden="true"><span className={menuStyles.cachedAvatar}/><span className={menuStyles.cachedName}/></div>}
               <AccountMenu />
             </div>
-            {!hideAppDownload && (!desktop || (accountReady && !accountUser)) && (desktop?<a
-              className={menuStyles.download}
-              href={accountLoginUrl(pathname==='/learn/get-certified'?'/learn/get-certified/':DESKTOP_ACCESS_PATH,language)}
-              onClick={closeMenu}
-            >{t('Sign Up')}</a>:<CompactSignUp placement="header" onComplete={closeMenu}/>)}
+            {!hideAppDownload && <>
+              {(!accountReady || !accountUser) && <span className="device-only-desktop desktop-signup"><a
+                className={menuStyles.download}
+                href={accountLoginUrl(pathname==='/learn/get-certified'?'/learn/get-certified/':DESKTOP_ACCESS_PATH,language)}
+                onClick={closeMenu}
+              >{t('Sign Up')}</a></span>}
+              <span className="device-only-mobile"><MobileStoreLink placement="header" onClick={closeMenu}/></span>
+            </>}
 
             <button
               className={menuStyles.toggle}
