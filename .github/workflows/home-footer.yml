@@ -32,7 +32,9 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          npx --yes wrangler@4.168.0 deploy --config wrangler.home-footer.jsonc
+          npx --yes wrangler@4.168.0 versions upload --config wrangler.home-footer.jsonc --tag "home-${GITHUB_RUN_ID}"
+          npx --yes wrangler@4.168.0 versions deploy --config wrangler.home-footer.jsonc --version-tag "home-${GITHUB_RUN_ID}" --percentage 100 --yes
+          python3 scripts/partial/deploy-track-record.py
           python3 - <<'PY2'
           import pathlib,json,hashlib
           root=pathlib.Path('home-footer-out')
