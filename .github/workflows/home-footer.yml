@@ -30,7 +30,19 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: python3 scripts/partial/deploy-home-footer.py
+        run: |
+          npx --yes wrangler@4.168.0 deploy --config wrangler.home-footer.jsonc
+          python3 - <<'PY2'
+          import pathlib,json,hashlib
+          root=pathlib.Path('home-footer-out')
+          files={}
+          for f in root.rglob('*'):
+            if not f.is_file():continue
+            route='/'+str(f.relative_to(root))
+            if route.endswith('/index.html'):route=route.removesuffix('index.html')
+            files[route]=hashlib.sha256(f.read_bytes()).hexdigest()
+          json.dump({'files':files},open('home-footer-receipt.json','w'))
+          PY2
       - name: Verify publication and untouched pages
         run: |
           python3 - <<'PY'
