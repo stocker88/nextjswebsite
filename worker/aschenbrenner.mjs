@@ -1,0 +1,2 @@
+const paths=new Set(['/news/aschenbrenner-ai-bets-soxl-strangle/','/smart-money/investors/leopold-aschenbrenner/']);
+export default {async fetch(request,env){const u=new URL(request.url);if(paths.has(u.pathname+'/')){u.pathname+='/';return Response.redirect(u.toString(),308);}if(!paths.has(u.pathname))return fetch(request);if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});return env.ASSETS.fetch(request);}};

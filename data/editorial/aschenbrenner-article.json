@@ -1,0 +1,49 @@
+{
+  "title": "Aschenbrenner’s AI bets and a SOXL strangle",
+  "slug": "aschenbrenner-ai-bets-soxl-strangle",
+  "postId": "manual_news_aschenbrenner_ai_soxl_strangle_20261129",
+  "paragraphs": [
+    "Leopold Aschenbrenner’s November 24 letter argues that faster AI progress could shift profits toward scarce memory and computing infrastructure.",
+    "Reported letter investments include Anthropic, SK Hynix, Kioxia, SanDisk, Nebius, IREN and Sharon AI. These ideas are separate from the September 30 regulatory holdings below.",
+    "The fund disclosed shares in Sharon AI ($440.7M), CleanSpark ($38.9M), IREN ($21.6M), Bitdeer ($20.3M) and Fermi ($11.2M), totaling $532.7M.",
+    "It also disclosed calls on Bloom Energy, Nebius, SanDisk and the Roundhill Memory ETF. Their $1.04B reported value measures underlying shares, not option prices or money invested.",
+    "Compared with June, Sharon AI’s share count rose and Fermi appeared; IREN, CleanSpark and Bitdeer declined. CoreWeave, Micron, SanDisk and Nebius common shares were absent, with calls still providing SanDisk and Nebius exposure.",
+    "His thesis questions whether engineering and intellectual property can protect profits as AI improves. The circulating avoid list is not a verified sales or short positions list.",
+    "SOXL targets 3× DAILY semiconductor returns, not 3× over six months. Time decay and falling expected volatility can hurt bought options; the full premium can be lost.",
+    "For a six month SOXL strangle, buy a call about 5% above the share price and a put about 5% below, with the same available expiry nearest six months away. One standard pair costs 100 times the combined premium; expiration profit requires moving beyond either strike enough to cover both premiums and fees."
+  ],
+  "publishedAt": "2026-11-29",
+  "updatedAt": "2026-11-29",
+  "fundPath": "/smart-money/investors/leopold-aschenbrenner/",
+  "image": "https://firebasestorage.googleapis.com/v0/b/stocker-fcda2.appspot.com/o/post-banners%2Fv2%2Fmanual_news_aschenbrenner_ai_soxl_strangle_20261129%2F1%2F0f4a76d7c2c6dc4128f358ae05d3fe9051db7327ad3614caffc4fe76c7dc080d-b3c798c0-9a11-4e3e-b177-a7612adaef53%2Fai-thesis.jpg?alt=media&token=b3c798c0-9a11-4e3e-b177-a7612adaef53",
+  "sources": [
+    {
+      "url": "https://fourweekmba.com/ai-aschenbrenners-q3-letter-every-major-claim-checked/",
+      "basis": "Opened report on confidential November 24 letter; positions versus viral list distinguished; original letter not independently accessed."
+    },
+    {
+      "url": "https://kingy.ai/blog/situational-awareness-q3-2026-letter/",
+      "basis": "Opened corroborating account of letter date, memory/compute thesis, investment risks and pause on shorting."
+    },
+    {
+      "url": "https://www.amoljadhav.ai/blog/situational-awareness-q3-letter",
+      "basis": "Opened historical CoreWeave exposure; not evidence of current holding."
+    },
+    {
+      "url": "https://www.fidelity.com/learning-center/investment-products/options/options-strategy-guide/long-strangle",
+      "basis": "Opened CBOE educational explanation: construction, breakevens, premium loss, time decay, volatility and exercise."
+    },
+    {
+      "url": "https://www.direxion.com/product/daily-semiconductor-bull-bear-3x-etfs",
+      "basis": "Opened issuer daily 3x objective, compounding risk and benchmark exposure."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000610/0000935836-26-000610-index.html",
+      "basis": "September 30 holdings filed November 16, 2026; complete SEC table read and parsed."
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000418/0000935836-26-000418-index.html",
+      "basis": "June 30 holdings filed August 14, 2026; comparison uses security type and CUSIP."
+    }
+  ]
+}

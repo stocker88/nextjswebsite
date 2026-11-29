@@ -1,0 +1,46 @@
+name: Publish Aschenbrenner article and holdings only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Render exactly two reviewed pages
+        run: python3 scripts/partial/aschenbrenner.py
+      - name: Record existing homepage
+        run: curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-before.html
+      - name: Deploy only the two article routes
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.168.0 deploy --config wrangler.aschenbrenner.jsonc
+      - name: Verify live pages and unchanged homepage
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,urllib.request,time
+          base='https://www.stockstobuynow.ai/'
+          for path,digest in json.load(open('aschenbrenner-manifest.json')).items():
+            route=path.removesuffix('index.html')
+            for attempt in range(6):
+              try:
+                content=urllib.request.urlopen(base+route,timeout=30).read()
+                if hashlib.sha256(content).hexdigest()==digest: break
+              except Exception: pass
+              time.sleep(5)
+            else: raise Exception('Live content verification failed: '+route)
+            print('Verified live:',route)
+          home=urllib.request.urlopen(base,timeout=30).read()
+          assert home==open('/tmp/home-before.html','rb').read(),'Homepage changed during isolated publication'
+          print('Homepage unchanged; only two HTML assets deployed')
+          PY
