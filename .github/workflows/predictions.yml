@@ -35,6 +35,15 @@ jobs:
         run: bash scripts/github-pages/prepare-build-volume.sh
       - name: Build only the selected prediction language
         run: node scripts/partial/predictions.cjs
+      - name: Save prediction deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: prediction-${{ inputs.language }}
+          path: |
+            prediction-out
+            wrangler.predictions.generated.json
+            worker/predictions-isolated.mjs
+          retention-days: 3
       - name: Record untouched homepage
         run: curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-before.html
       - name: Deploy isolated prediction service
