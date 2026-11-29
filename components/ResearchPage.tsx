@@ -14,7 +14,8 @@ import type {ReactNode} from 'react';
 export default function ResearchPage({title, path, children, description = title, noindex = false, hideAppDownload = false, hideResearchNavigation = false, predictionLayout = false, socialImageUrl = "https://www.stockstobuynow.ai/assets/images/research-platform-social.png", socialImageAlt = "Stocks To Buy Now Research research platform", socialImageWidth = 1200, socialImageHeight = 630, ogType = "website"}: {title:string; path:string; children:ReactNode; description?:string; noindex?:boolean; hideAppDownload?:boolean;hideResearchNavigation?:boolean;predictionLayout?:boolean;socialImageUrl?:string;socialImageAlt?:string;socialImageWidth?:number;socialImageHeight?:number;ogType?:string}) {
   const {t,href}=useSiteLanguage();
   const router=useRouter();
-  useEffect(()=>installPredictionConversions(),[router.asPath]);
+  const conversionPath=router.asPath.split(/[?#]/)[0];
+  useEffect(()=>installPredictionConversions(),[conversionPath]);
   const basePath=englishPath(path);
   const contentRef=useRef<HTMLElement>(null);
   const showContents=/^\/(?:prediction\/[^/]+(?:\/[^/]+)?|stocks\/[^/]+(?:\/(?:forecast|earnings))?)\/?$/.test(basePath);
