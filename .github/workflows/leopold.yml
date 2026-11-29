@@ -39,7 +39,9 @@ jobs:
             else:raise Exception('Live verification failed: '+route)
           b=subprocess.check_output(['curl','-fsSL','https://www.stockstobuynow.ai/'])
           assert b==open('/tmp/home-before.html','rb').read(),'Homepage changed'
-          print('All page assets verified; homepage unchanged')
+          pdf=subprocess.check_output(['curl','--compressed','-fsSL','https://www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf'])
+          assert pdf.startswith(b'%PDF-'),'PDF handler failed'
+          print('All page assets and PDF verified; homepage unchanged')
           PY
       - name: Submit page sitemap to Google Search Console
         env:

@@ -1,5 +1,5 @@
 """Add the isolated Leopold page/assets while preserving deployed modules and assets."""
-import base64,os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
+import tempfile,base64,os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
 root=pathlib.Path(__file__).resolve().parents[2]
 base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-research'
 def req(path='',data=None,ctype=None):
@@ -46,6 +46,23 @@ export default {...previous,async fetch(request,env,ctx){
  return previous.fetch(request,env,ctx);
 }};'''
 subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)
+# Exercise the exact module graph before upload, including preserved PDF handling.
+with tempfile.TemporaryDirectory() as temp:
+ for n,b,t in parts+[('leopold-overlay.mjs',wrapper.encode(),'application/javascript+module')]:
+  dest=pathlib.Path(temp)/n;assert dest.resolve().is_relative_to(pathlib.Path(temp));dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
+ test="""import handler from './leopold-overlay.mjs';
+ globalThis.fetch=async()=>new Response('%PDF-test',{headers:{'Content-Type':'application/pdf'}});
+ const env={ASSETS:{fetch:async()=>new Response('existing-assets')}};
+ const pdf=await handler.fetch(new Request('https://www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf'),env,{});
+ if(!(await pdf.text()).startsWith('%PDF-'))throw new Error('PDF handler failed');
+ const page=await handler.fetch(new Request('https://www.stockstobuynow.ai/research/leopold-aschenbrenner/'),env,{});
+ if(!(await page.text()).includes('<h1'))throw new Error('Research HTML failed');
+ const home=await handler.fetch(new Request('https://www.stockstobuynow.ai/'),env,{});
+ if(await home.text()!=='existing-assets')throw new Error('Existing asset handler failed');
+ console.log('Preflight passed: research page, PDF proxy and existing assets');
+ """
+ (pathlib.Path(temp)/'check.mjs').write_text(test);subprocess.run(['node',str(pathlib.Path(temp)/'check.mjs')],check=True)
+
 meta={k:v for k,v in settings.items() if k in ['bindings','compatibility_date','compatibility_flags','limits','observability','placement','tail_consumers','logpush']}
 meta.update(main_module='leopold-overlay.mjs',keep_assets=True,annotations={'workers/message':'Publish reviewed Leopold research page, isolated assets and sitemap only'})
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('leopold-overlay.mjs',wrapper.encode(),'application/javascript+module')]
