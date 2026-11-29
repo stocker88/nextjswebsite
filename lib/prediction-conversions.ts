@@ -33,12 +33,13 @@ export function installPredictionConversions() {
       el.closest('section[id],aside[id]')?.id||'prediction_content');
   const key=(el:Element,target:string)=>placement(el)+':'+target;
   const cancel=(el:Element)=>{const timer=timers.get(el);if(timer)clearTimeout(timer);timers.delete(el);};
+  const obscured=(el:Element)=>{const modal=document.querySelector('[aria-modal="true"]');return !!modal&&!modal.contains(el);};
   const start=(el:Element)=>{
     const target=classify(el);if(!target||seen.has(key(el,target))||timers.has(el)||document.visibilityState!=='visible')return;
     timers.set(el,setTimeout(()=>{
       timers.delete(el);
       // Hidden responsive variants and controls removed during hydration don't count.
-      if(!el.isConnected||!visible.has(el)||document.visibilityState!=='visible'||!el.getClientRects().length)return;
+      if(obscured(el)||!el.isConnected||!visible.has(el)||document.visibilityState!=='visible'||!el.getClientRects().length)return;
       const current=classify(el);if(!current)return;
       const id=key(el,current);if(seen.has(id))return;seen.add(id);
       trackPredictionConversion('cta_impression',placement(el),current);
@@ -51,6 +52,7 @@ export function installPredictionConversions() {
     document.querySelectorAll('a[href],button').forEach(el=>{
       if(classify(el)&&!observed.has(el)){observed.add(el);observer?.observe(el);}
     });
+    visible.forEach(start);
     document.querySelectorAll('[data-app-store-picker]').forEach(el=>{
       if(pickers.has(el)||!el.getClientRects().length)return;
       pickers.add(el);trackPredictionConversion('app_store_picker_open',placement(el),'store_picker');

@@ -7,7 +7,7 @@ class Element {
  getClientRects(){return this.shown?[{}]:[];}
 }
 class Anchor extends Element {constructor(href,text,placement){super(text,placement);this.href=href;}}
-const document={visibilityState:'visible',body:{},querySelectorAll:q=>elements.filter(e=>q==='[data-app-store-picker]'?e.picker:!e.picker),addEventListener:(k,f)=>listeners[k]=f,removeEventListener:k=>delete listeners[k]};
+const document={visibilityState:'visible',body:{},querySelector:()=>null,querySelectorAll:q=>elements.filter(e=>q==='[data-app-store-picker]'?e.picker:!e.picker),addEventListener:(k,f)=>listeners[k]=f,removeEventListener:k=>delete listeners[k]};
 const window={location:{pathname:'/prediction/tesla-stock-price-prediction/2030/'}};
 const moduleExports={};
 const context={exports:moduleExports,require:name=>name==='react-ga4'?{default:{event:(...a)=>events.push(a)}}:name==='./analytics'?{initializeAnalytics(){},appDownloadStore:raw=>raw.includes('apps.apple.com')?'apple':null,SITE_VERSION:'test'}:{isDesktopDevice:()=>true},
@@ -23,6 +23,7 @@ intersection([{target:signup,isIntersecting:true,intersectionRatio:.7}]);assert.
 intersection([{target:signup,isIntersecting:true,intersectionRatio:1}]);tick();assert.equal(events.length,1);
 intersection([{target:store,isIntersecting:true,intersectionRatio:1}]);document.visibilityState='hidden';listeners.visibilitychange();tick();assert.equal(events.length,1);
 document.visibilityState='visible';listeners.visibilitychange();tick();assert.equal(events.length,2);
+const covered=new Anchor('/login/','Sign Up','covered');elements.push(covered);mutation();document.querySelector=()=>({contains:()=>false});intersection([{target:covered,isIntersecting:true,intersectionRatio:1}]);tick();assert.equal(events.length,2,'Modal-covered buttons do not count');document.querySelector=()=>null;covered.isConnected=false;
 listeners.click({target:signup});assert.equal(events.at(-1)[0],'sign_up_click');
 listeners.click({target:store});assert.equal(events.length,3,'Store clicks remain owned by existing tracker');
 const picker=new Element('', 'stock_peer_analysis');picker.picker=true;elements.push(picker);mutation();mutation();assert.equal(events.filter(e=>e[0]==='app_store_picker_open').length,1);
