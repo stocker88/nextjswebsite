@@ -1,28 +1,12 @@
 {
-  "name": "stockstobuynow-aschenbrenner",
-  "account_id": "4e00a3eed53a095fe547ea7a997ebc51",
-  "compatibility_date": "2026-11-25",
-  "workers_dev": false,
-  "preview_urls": false,
-  "main": "worker/aschenbrenner.mjs",
-  "routes": [
-    {
-      "pattern": "www.stockstobuynow.ai/news/aschenbrenner-ai-bets-soxl-strangle*",
-      "zone_name": "stockstobuynow.ai"
-    },
-    {
-      "pattern": "www.stockstobuynow.ai/smart-money/investors/leopold-aschenbrenner*",
-      "zone_name": "stockstobuynow.ai"
-    },
-    {
-      "pattern": "www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf",
-      "zone_name": "stockstobuynow.ai"
-    }
-  ],
-  "assets": {
-    "directory": "./aschenbrenner-out",
-    "binding": "ASSETS",
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  }
+ "name":"stockstobuynow-aschenbrenner",
+ "account_id":"4e00a3eed53a095fe547ea7a997ebc51",
+ "compatibility_date":"2026-11-25",
+ "workers_dev":false,"preview_urls":false,
+ "main":"worker/aschenbrenner.mjs",
+ "routes":[
+ {"pattern":"www.stockstobuynow.ai/news/aschenbrenner-ai-bets-soxl-strangle*","zone_name":"stockstobuynow.ai"},
+ {"pattern":"www.stockstobuynow.ai/smart-money/investors/leopold-aschenbrenner*","zone_name":"stockstobuynow.ai"}
+ ],
+ "assets":{"directory":"./aschenbrenner-out","binding":"ASSETS","html_handling":"auto-trailing-slash","not_found_handling":"404-page"}
 }

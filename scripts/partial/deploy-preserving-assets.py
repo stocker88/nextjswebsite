@@ -1,4 +1,4 @@
-import os,json,urllib.request,email.parser,email.policy,uuid,pathlib,hashlib
+import os,json,urllib.request,email.parser,email.policy,uuid,pathlib,hashlib,subprocess
 root=pathlib.Path(__file__).resolve().parents[2];base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-research';token=os.environ['CLOUDFLARE_API_TOKEN']
 def req(path='',data=None,ctype=None):
  r=urllib.request.Request(base+path,data=data,headers={'Authorization':'Bearer '+token,**({'Content-Type':ctype} if ctype else {})});return urllib.request.urlopen(r,timeout=60)
@@ -20,27 +20,41 @@ assert entry in [n for n,b,t in parts], 'Unknown entry point'
 print('Preserving deployed modules:',[n for n,b,t in parts]);print('Preserving all existing static assets')
 manifest=json.load(open(root/'aschenbrenner-manifest.json'));pages={}
 for path,digest in manifest.items():
+ if not path.endswith('index.html'):continue
  html=(root/'aschenbrenner-out'/path).read_text();assert hashlib.sha256(html.encode()).hexdigest()==digest;pages['/'+path.removesuffix('index.html')]=html
 assert len(pages)==2
 wrapper='import previous from '+json.dumps('./'+entry)+';\nconst pages='+json.dumps(pages)+';\nexport default {...previous, async fetch(request,env,ctx){const u=new URL(request.url);if(pages[u.pathname+"/"]){u.pathname+="/";return Response.redirect(u.toString(),308);}if(pages[u.pathname]){if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{Allow:"GET, HEAD"}});return new Response(request.method==="HEAD"?null:pages[u.pathname],{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, must-revalidate","X-Content-Type-Options":"nosniff"}});}return previous.fetch(request,env,ctx);}};'
-existing=[b.decode() for n,b,t in parts if n=='editorial-overlay.mjs']
-if existing:
- assert all(json.dumps(path) in existing[0] and json.dumps(html) in existing[0] for path,html in pages.items()),'Existing overlay differs; reconcile before editing'
- (root/'deployment-receipt.json').write_text(json.dumps({'alreadyDeployed':True,'deployments':api('/deployments')}))
- print('Exact reviewed pages already deployed; verification only')
- raise SystemExit(0)
-# Downloaded JavaScript can be returned with a generic MIME type. Re-uploading
-# that type can change module interpretation and make previous.fetch undefined.
-# Refuse to publish an unverified module conversion over the production handler.
-entry_type=next(t for n,b,t in parts if n==entry)
-assert entry_type=='application/javascript+module', (
- 'Cannot safely wrap the existing handler: downloaded entry MIME is '+entry_type+
- '. Validate its ES-module format before publishing; do not re-upload a generic JavaScript MIME type.'
-)
-meta={'main_module':'editorial-overlay.mjs','keep_assets':True,'bindings':bindings,'compatibility_date':settings['compatibility_date'],'compatibility_flags':settings.get('compatibility_flags',[]),'annotations':{'workers/message':'Add two reviewed editorial pages; retain deployed code and all existing assets'}}
+# Cloudflare may return ES modules with a generic JavaScript MIME type.
+# Parse the exact downloaded code as ESM before preserving its module type.
+normalized=[]
+for name,content,mime in parts:
+ if 'javascript' in mime or name.endswith(('.mjs','.js')):
+  result=subprocess.run(['node','--input-type=module','--check'],input=content,capture_output=True)
+  assert result.returncode==0,'Downloaded JavaScript is not valid ESM: '+name
+  if name==entry:
+   assert b'export' in content and b'default' in content,'Entry has no default ESM export'
+  mime='application/javascript+module'
+ normalized.append((name,content,mime))
+parts=normalized
+pdf=json.loads((root/'data/editorial/aschenbrenner-article.json').read_text())['pdf']
+proxy="""const pdfPath=PDF_PATH;const pdfSource=PDF_SOURCE;
+async function pdfResponse(request){
+ if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
+ const headers=new Headers();for(const k of ['Range','If-Range'])if(request.headers.has(k))headers.set(k,request.headers.get(k));
+ const upstream=await fetch(pdfSource,{method:request.method,headers});
+ const out=new Headers(upstream.headers);out.set('Content-Type','application/pdf');out.set('Content-Disposition','inline; filename="Situational-Awareness-Letter-5-Q3-2026.pdf"');out.set('X-Content-Type-Options','nosniff');out.set('Cache-Control','public, max-age=3600');
+ return new Response(upstream.body,{status:upstream.status,headers:out});
+}
+""".replace('PDF_PATH',json.dumps(pdf['path'])).replace('PDF_SOURCE',json.dumps(pdf['sourceUrl']))
+wrapper=wrapper.replace('export default {...previous, async fetch',proxy+'export default {...previous, async fetch').replace('const u=new URL(request.url);','const u=new URL(request.url);if(u.pathname===pdfPath)return pdfResponse(request);')
+wrapper_name='letter-pdf-overlay-'+hashlib.sha256(wrapper.encode()).hexdigest()[:12]+'.mjs'
+assert wrapper_name not in [n for n,b,t in parts],'Matching publication already present; verify instead of redeploying'
+result=subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),capture_output=True)
+assert result.returncode==0,'Generated wrapper syntax failed'
+meta={'main_module':wrapper_name,'keep_assets':True,'bindings':bindings,'compatibility_date':settings['compatibility_date'],'compatibility_flags':settings.get('compatibility_flags',[]),'annotations':{'workers/message':'Add branded investor letter PDF and download links; preserve deployed code and assets'}}
 for key in ['limits','observability','placement','tail_consumers','logpush']:
  if key in settings:meta[key]=settings[key]
-parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('editorial-overlay.mjs',wrapper.encode(),'application/javascript+module')]
+parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[(wrapper_name,wrapper.encode(),'application/javascript+module')]
 boundary=uuid.uuid4().hex;chunks=[]
 for n,b,t in parts:
  chunks+=[('--'+boundary+'\r\nContent-Disposition: form-data; name="'+n+'"; filename="'+n+'"\r\nContent-Type: '+t+'\r\n\r\n').encode(),b,b'\r\n']
