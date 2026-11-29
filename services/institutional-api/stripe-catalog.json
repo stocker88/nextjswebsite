@@ -1,0 +1,9 @@
+{
+  "id": "price_1UhCfNCcAGjw66CeX9RSS3M3",
+  "product": "prod_VidxIGswlqqP5y",
+  "unit_amount": 10000000,
+  "currency": "usd",
+  "livemode": true,
+  "lookup_key": "stbn_institutional_signals_usd_monthly_100000_v1",
+  "interval": "month"
+}

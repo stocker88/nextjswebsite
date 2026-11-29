@@ -37,7 +37,7 @@ export default function MyApp({ Component, pageProps }: AppProps) {
         <InteractionPolish />
         <LanguageAlternates /><ConversionLanguage />
         {(conversionRoutes as readonly string[]).includes(routePath(englishPath(router.asPath)))&&<Head><meta name="robots" content="noindex,follow"/></Head>}
-        <SiteAccountProvider><Component {...pageProps} /></SiteAccountProvider>
+        {englishPath(router.asPath).split('?')[0].replace(/\/$/,'')==='/institutional-api'?<Component {...pageProps}/>:<SiteAccountProvider><Component {...pageProps} /></SiteAccountProvider>}
       </SessionProvider>
     </div>
   );
