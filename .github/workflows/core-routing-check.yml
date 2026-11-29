@@ -1,0 +1,27 @@
+name: Inspect core page routing
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - name: Read routing metadata only
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']
+          def get(path):
+            r=json.load(urllib.request.urlopen(urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})))
+            assert r['success'];return r['result']
+          print('Subdomain',get('/workers/subdomain'))
+          print('Worker names',[s['id'] for s in get('/workers/scripts')])
+          path='/workers/scripts/stockstobuynow-research'
+          settings=get(path+'/settings');print('Assets settings',settings.get('assets'));print('Compatibility flags',settings.get('compatibility_flags'))
+          d=get(path+'/deployments');v=d['deployments'][0]['versions'][0]['version_id'];print('Active version',v)
+          version=get(path+'/versions/'+v);print('Version resource keys',list(version.get('resources',{})));print('Version assets',version.get('resources',{}).get('assets'));print('Script settings',version.get('resources',{}).get('script'))
+          PY
