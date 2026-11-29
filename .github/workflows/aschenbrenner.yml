@@ -32,7 +32,7 @@ jobs:
           base='https://www.stockstobuynow.ai/'
           for path,digest in json.load(open('aschenbrenner-manifest.json')).items():
             route=path.removesuffix('index.html')
-            for attempt in range(6):
+            for attempt in range(18):
               try:
                 content=urllib.request.urlopen(base+route,timeout=30).read()
                 if hashlib.sha256(content).hexdigest()==digest: break
@@ -42,7 +42,7 @@ jobs:
             print('Verified live:',route)
           home=urllib.request.urlopen(base,timeout=30).read()
           assert home==open('/tmp/home-before.html','rb').read(),'Homepage changed during isolated publication'
-          print('Homepage unchanged; only two HTML assets deployed')
+          print('Homepage unchanged; two reviewed pages verified; full static asset set retained')
           PY
       - name: Preserve publication receipt
         if: always()

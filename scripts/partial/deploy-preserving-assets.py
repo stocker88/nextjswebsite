@@ -23,7 +23,12 @@ for path,digest in manifest.items():
  html=(root/'aschenbrenner-out'/path).read_text();assert hashlib.sha256(html.encode()).hexdigest()==digest;pages['/'+path.removesuffix('index.html')]=html
 assert len(pages)==2
 wrapper='import previous from '+json.dumps('./'+entry)+';\nconst pages='+json.dumps(pages)+';\nexport default {...previous, async fetch(request,env,ctx){const u=new URL(request.url);if(pages[u.pathname+"/"]){u.pathname+="/";return Response.redirect(u.toString(),308);}if(pages[u.pathname]){if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{Allow:"GET, HEAD"}});return new Response(request.method==="HEAD"?null:pages[u.pathname],{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, must-revalidate","X-Content-Type-Options":"nosniff"}});}return previous.fetch(request,env,ctx);}};'
-assert not any(n=='editorial-overlay.mjs' for n,b,t in parts),'Already wrapped; reconcile instead of nesting'
+existing=[b.decode() for n,b,t in parts if n=='editorial-overlay.mjs']
+if existing:
+ assert all(json.dumps(path) in existing[0] and json.dumps(html) in existing[0] for path,html in pages.items()),'Existing overlay differs; reconcile before editing'
+ (root/'deployment-receipt.json').write_text(json.dumps({'alreadyDeployed':True,'deployments':api('/deployments')}))
+ print('Exact reviewed pages already deployed; verification only')
+ raise SystemExit(0)
 meta={'main_module':'editorial-overlay.mjs','keep_assets':True,'bindings':bindings,'compatibility_date':settings['compatibility_date'],'compatibility_flags':settings.get('compatibility_flags',[]),'annotations':{'workers/message':'Add two reviewed editorial pages; retain deployed code and all existing assets'}}
 for key in ['limits','observability','placement','tail_consumers','logpush']:
  if key in settings:meta[key]=settings[key]
