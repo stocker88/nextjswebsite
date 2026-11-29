@@ -63,7 +63,7 @@ exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async
 });
 exports.institutionalAccount=functions.runWith(runtime).https.onCall(async(data,context)=>{
  const uid=context.auth?.uid;if(!uid)fail('unauthenticated','Sign in to continue.');
- const action=data?.action;if(!['status','checkout','issue-key','revoke-key','cancel-renewal','portal'].includes(action))fail('invalid-argument','Choose a valid action.');
+ const action=data?.action;if(!['status','checkout','issue-key','revoke-key','portal'].includes(action))fail('invalid-argument','Choose a valid action.');
  const orgRef=root.collection('organizations').doc(uid);
  await db.runTransaction(async tx=>{const ref=root.collection('accountRateLimits').doc(uid),d=(await tx.get(ref)).data(),minute=Math.floor(Date.now()/60000),count=d?.minute===minute?d.count:0;if(count>=30)fail('resource-exhausted','Too many requests. Please wait a minute.');tx.set(ref,{minute,count:count+1});});
  try{
@@ -99,7 +99,6 @@ exports.institutionalAccount=functions.runWith(runtime).https.onCall(async(data,
    return {active:!!subscription,organization:org?.organization||null,renewsAt:subscription?.current_period_end||subscription?.items?.data?.[0]?.current_period_end||null,cancelAtPeriodEnd:!!subscription?.cancel_at_period_end,keys:docs.docs.map(doc=>({id:doc.id,prefix:doc.data().prefix,createdAt:doc.data().createdAt,revoked:!!doc.data().revokedAt})),apiUrl:'https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSignalsApi/v1/events'};
   }
   if(!subscription)fail('permission-denied','A paid active institutional subscription is required.');
-  if(action==='cancel-renewal'){if(data.confirm!==true)fail('invalid-argument','Confirm cancellation of renewal.');await stripe('subscriptions/'+subscription.id,'POST',{cancel_at_period_end:'true'},'institutional-cancel-'+subscription.id+'-'+subscription.current_period_end);return {cancelAtPeriodEnd:true};}
   const key=newKey();await db.runTransaction(async tx=>{const docs=await tx.get(root.collection('keys').where('uid','==',uid));if(docs.docs.filter(d=>!d.data().revokedAt).length>=3)fail('resource-exhausted','Revoke an existing key before creating another.');tx.create(root.collection('keys').doc(key.hash),{uid,prefix:key.prefix,createdAt:Date.now(),revokedAt:null});});return {key:key.secret,id:key.hash,prefix:key.prefix};
  }catch(error){if(error instanceof functions.https.HttpsError)throw error;throw new functions.https.HttpsError('unavailable','The service is temporarily unavailable. Please retry.');}
 });

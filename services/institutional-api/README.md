@@ -22,8 +22,8 @@ Access is checked against the exact paid active Stripe subscription, correct cus
 
 ## Production prerequisites
 
-Production deployment is awaiting explicit approval for the runtime's scoped Stripe secret access and public HTTPS invocation. Public invocation does not bypass application authentication. Do not enable checkout until backend deployment, live unauthorized-request checks and a Stripe test-mode end-to-end purchase have passed. A real $100,000 charge is not a test.
+The user approved production deployment including the runtime's scoped Stripe secret access and public HTTPS invocation. Public invocation does not bypass application authentication. Do not enable checkout until backend deployment, live unauthorized-request checks and a Stripe test-mode end-to-end purchase have passed. A real $100,000 charge is not a test.
 
-The restricted extension key must support Checkout, customers, subscriptions and billing portal requests. Do not silently substitute a broader live credential if it lacks a required permission.
+The restricted extension key must support Checkout, customer creation, subscription reads and billing portal sessions; renewal cancellation is handled in the hosted portal. Do not silently substitute a broader live credential if it lacks a required permission.
 
 Cloudflare routes for the dedicated worker: `www.stockstobuynow.ai/institutional-api*`, `www.stockstobuynow.ai/_institutional-assets/*`, `www.stockstobuynow.ai/sitemaps/institutional-api.xml*`. The wildcard permits Stripe return query strings. No unrelated page rebuild is required.
