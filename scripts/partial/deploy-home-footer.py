@@ -70,6 +70,13 @@ with tempfile.TemporaryDirectory() as temp:
 
 meta={k:v for k,v in settings.items() if k in ['bindings','compatibility_date','compatibility_flags','limits','observability','placement','tail_consumers','logpush']}
 meta.update(main_module='home-footer-overlay.mjs',keep_assets=True,annotations={'workers/message':'Publish only six homepages with approved social footer'})
+asset_config=dict(settings.get('assets',{}).get('config',{}))
+asset_config.setdefault('html_handling','auto-trailing-slash')
+asset_config.setdefault('not_found_handling','404-page')
+existing=asset_config.get('run_worker_first',False)
+if existing is not True:
+ asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/','/es','/es/','/fr','/fr/','/de','/de/','/ja','/ja/','/ko','/ko/','/_home-footer-assets/*']))
+meta['assets']={'config':asset_config}
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('home-footer-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
 boundary=uuid.uuid4().hex;chunks=[]

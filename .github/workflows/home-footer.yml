@@ -38,7 +38,7 @@ jobs:
           receipt=json.load(open('home-footer-receipt.json'))
           for route,digest in {**receipt['files'],**json.load(open('/tmp/unchanged-pages.json'))}.items():
             for attempt in range(8):
-              b=subprocess.check_output(['curl','--compressed','-fsSL','https://www.stockstobuynow.ai'+route])
+              b=subprocess.check_output(['curl','--retry','3','--retry-all-errors','--compressed','-fsSL','https://www.stockstobuynow.ai'+route])
               if hashlib.sha256(b).hexdigest()==digest:break
               time.sleep(5)
             else:raise Exception('Live verification failed: '+route)
