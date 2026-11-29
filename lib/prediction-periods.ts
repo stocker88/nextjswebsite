@@ -2,7 +2,7 @@ import {catalog} from './catalog';
 import type {Detail} from './earnings';
 import {predictionPath,predictionStocks} from './stock-predictions';
 export const scenarioSymbols=['NVDA','MU','SNDK','TSLA'];
-export const periods=[{id:'today',label:'Today'},{id:'tomorrow',label:'Next session'},{id:'next-week',label:'Next week'},{id:'next-month',label:'Next month'},...['2026','2027','2028','2029','2030'].map(id=>({id,label:id==='2026'?'End of 2026':id}))];
+export const periods=[{id:'today',label:'Today'},{id:'tomorrow',label:'Next session'},{id:'next-week',label:'Next week'},{id:'next-month',label:'Next month'},...['2026','2027','2028','2029','2030','2035'].map(id=>({id,label:id==='2026'?'End of 2026':id}))];
 export const scenarioStocks=predictionStocks.filter(s=>scenarioSymbols.includes(s.ticker));
 export const periodPath=(stock:typeof predictionStocks[number],period:string)=>predictionPath(stock)+'/'+period+'/';
 export const readableDate=(s:string)=>new Date(s.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -48,13 +48,13 @@ export function projection(detail:Detail|null,period:string,today:string,growth?
  if(days<=0||period==='today')return null;
  const long=days>180,sigma=volatility(detail,date),years=days/365.25;
  if(!long&&sigma===null)return null;
- const tech=long&&/^20\d\d$/.test(period)&&isTechnology(detail!);
+ const tech=period!=='2035'&&long&&/^20\d\d$/.test(period)&&isTechnology(detail!);
  const yearsTo2030=(Date.parse('2030-12-31')-Date.parse(date))/86400000/365.25;
  // Use the same annual assumptions at every yearly horizon, anchored to 2030.
  const techGrowth=tech&&yearsTo2030>0?requiredGrowth(price,price*6,yearsTo2030,-3):null;
  const techStretch=tech&&yearsTo2030>0?requiredGrowth(price,price*7,yearsTo2030,0):null;
  const target=techGrowth!==null?growthPrice(price,years,techGrowth,-3):period==='2030'?upside2030[detail!.symbol]||null:null;
- const stretch=techStretch!==null?growthPrice(price,years,techStretch,0):target?Math.ceil(target*1.25/50)*50:null;
+ const stretch=period==='2035'?price*30:techStretch!==null?growthPrice(price,years,techStretch,0):target?Math.ceil(target*1.25/50)*50:null;
  const defaultGrowth=techGrowth??(target?requiredGrowth(price,target,years,-3):10);
  const growthRates=[-5,defaultGrowth,techStretch??(stretch?requiredGrowth(price,stretch,years,0):20)];
  const valuationRates=[-5,-3,0];

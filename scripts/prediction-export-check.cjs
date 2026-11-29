@@ -14,12 +14,14 @@ const {compact}=require('./compact-prediction-export.cjs');
  assert.equal(compact(dir).count,6);assert(!fs.existsSync(path.join(dataDir,'2030.json')));
  const packed=await require('./pack-localized-predictions.cjs').pack(dir);assert.equal(packed.pages,6);assert.equal(packed.packs,6);
  for(const locale of ['es','de','fr','ja','ko']){const saved=JSON.parse(gunzipSync(fs.readFileSync(path.join(dir,'__localized',locale,'test-stock-price-prediction.json.gz'))).toString());assert.equal(saved['2030'],html);assert(!fs.existsSync(path.join(dir,locale,'prediction/test-stock-price-prediction/2030/index.html')));}
- const env={ASSETS:{fetch:async req=>new URL(req.url).pathname==='/__localized/en/test-stock-price-prediction.json.gz'?packedResponse({'2030':html,overview:html}):new Response('missing',{status:404})}};
+ const env={ASSETS:{fetch:async req=>new URL(req.url).pathname==='/__localized/en/test-stock-price-prediction.json.gz'?packedResponse({'2030':html,'2035':html,overview:html}):new Response('missing',{status:404})}};
  assert.equal(await(await worker.fetch(new Request('https://example.com/prediction/test-stock-price-prediction/2030/'),env)).text(),html);
  assert.equal(await(await worker.fetch(new Request('https://example.com/prediction/test-stock-price-prediction/'),env)).text(),html);
+ assert.equal(await(await worker.fetch(new Request('https://example.com/prediction/test-stock-price-prediction/2035/'),env)).text(),html);
+ assert.equal((await worker.fetch(new Request('https://example.com/es/prediction/test-stock-price-prediction/2035/'),env)).status,404);
  const route='https://example.com/_next/data/build-1/prediction/test-stock-price-prediction/2030.json';
- for(const locale of ['es','de','fr','ja','ko']){const expected='/'+locale+'/prediction/test-stock-price-prediction/2030/';const localizedEnv={ASSETS:{fetch:async req=>{assert.equal(new URL(req.url).pathname,'/__localized/'+locale+'/test-stock-price-prediction.json.gz');return packedResponse({'2030':html,overview:html})}}};const localized=await worker.fetch(new Request(route.replace('/prediction/','/'+locale+'/prediction/')),localizedEnv);assert.equal(localized.status,200);assert.deepEqual(await localized.json(),props);}
- const htmlEnv={ASSETS:{fetch:async req=>new URL(req.url).pathname==='/__localized/fr/test-stock-price-prediction.json.gz'?packedResponse({'2030':html,overview:html}):new Response(null,{status:404})}};
+ for(const locale of ['es','de','fr','ja','ko']){const expected='/'+locale+'/prediction/test-stock-price-prediction/2030/';const localizedEnv={ASSETS:{fetch:async req=>{assert.equal(new URL(req.url).pathname,'/__localized/'+locale+'/test-stock-price-prediction.json.gz');return packedResponse({'2030':html,'2035':html,overview:html})}}};const localized=await worker.fetch(new Request(route.replace('/prediction/','/'+locale+'/prediction/')),localizedEnv);assert.equal(localized.status,200);assert.deepEqual(await localized.json(),props);}
+ const htmlEnv={ASSETS:{fetch:async req=>new URL(req.url).pathname==='/__localized/fr/test-stock-price-prediction.json.gz'?packedResponse({'2030':html,'2035':html,overview:html}):new Response(null,{status:404})}};
  const htmlUrl='https://example.com/fr/prediction/test-stock-price-prediction/2030/';
  assert.equal(await(await worker.fetch(new Request(htmlUrl),htmlEnv)).text(),html);
  assert.equal(await(await worker.fetch(new Request(htmlUrl.replace('/2030/','/')),htmlEnv)).text(),html);

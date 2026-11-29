@@ -9,7 +9,7 @@ async function pack(out){
  }
  async function one({locale,stock,dir}){
   const entries={},overview=path.join(dir,'index.html');if(fs.existsSync(overview))entries.overview=fs.readFileSync(overview,'utf8');
-  for(const period of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.isDirectory()&&/^(today|tomorrow|next-week|next-month|2026|2027|2028|2029|2030)$/.test(e.name))){
+  for(const period of fs.readdirSync(dir,{withFileTypes:true}).filter(e=>e.isDirectory()&&/^(today|tomorrow|next-week|next-month|2026|2027|2028|2029|2030|2035)$/.test(e.name))){
    const file=path.join(dir,period.name,'index.html');if(fs.existsSync(file))entries[period.name]=fs.readFileSync(file,'utf8');
   }
   if(!Object.keys(entries).length)return;

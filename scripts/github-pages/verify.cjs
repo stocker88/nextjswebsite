@@ -175,7 +175,7 @@ console.log('Verified broker comparison, investing guides, FAQ schema, canonical
 // Horizon pages have their own canonical and crawlable navigation from the parent.
 const periodUrls=urls.filter(url=>/^\/prediction\/[^/]+\/[^/]+\/$/.test(new URL(url).pathname));
 const periodSet=new Set(periodUrls);
-const periodIds=['today','tomorrow','next-week','next-month','2026','2027','2028','2029','2030'];
+const periodIds=['today','tomorrow','next-week','next-month','2026','2027','2028','2029','2030','2035'];
 let expectedIndexed=0,excludedPeriods=0,exportedPeriods=0;
 for(const stock of predictionDirectory.allStocks.filter(stock=>predictionDirectory.cachedSymbols.includes(stock.ticker))){
  const parent=predictionParents.get(stock.ticker);assert(parent,'Prediction parent missing: '+stock.ticker);
