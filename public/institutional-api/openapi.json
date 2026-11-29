@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Stocks to Buy Now Research Institutional Signals API",
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Paid REST event feed. Filter connected categories independently or together. See README.md for cursor recovery and category field semantics."
   },
   "servers": [
@@ -411,6 +411,117 @@
             "description": "Temporarily unavailable"
           }
         }
+      }
+    },
+    "/v1/signals": {
+      "get": {
+        "summary": "List latest verified signals with optional literal text search",
+        "parameters": [
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$"
+            },
+            "description": "Current-list cursor, separate from event cursors. Omit to refresh the list within subscription history."
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100
+            }
+          },
+          {
+            "name": "categories",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated connected category IDs from /v1/catalog (OR). Omit for all. Pending/unknown IDs return 400."
+          },
+          {
+            "name": "symbols",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated ticker symbols (OR), case-insensitive, up to 25. ANDed with category/group filters."
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "primary",
+                "supporting"
+              ]
+            },
+            "description": "Research group, not a separate billing tier."
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "description": "Case-insensitive literal substring of title, research text or symbols."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current signal page. Empty pages may still have more records.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "data",
+                    "next_cursor",
+                    "has_more"
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "next_cursor": {
+                      "type": "string"
+                    },
+                    "has_more": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid cursor/limit/filter or category not connected."
+          },
+          "401": {
+            "description": "Invalid or revoked API key"
+          },
+          "403": {
+            "description": "Paid subscription required"
+          },
+          "429": {
+            "description": "Rate limited; respect Retry-After"
+          },
+          "503": {
+            "description": "Temporarily unavailable"
+          }
+        },
+        "description": "Requires current-signal writer deployment. No historical backfill. Current-state pagination is not a stable snapshot; deduplicate signal IDs and track removals through /v1/events."
       }
     },
     "/v1/calendar": {

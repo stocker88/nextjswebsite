@@ -8,11 +8,20 @@ Base URL: `https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSig
 
 - `GET /v1/catalog`: authenticated category names, connection status and descriptions.
 - `GET /v1/events`: new publications, updates and removals in capture order.
+- `GET /v1/signals`: current verified admin/rumor signals, with optional text search.
 - REST polling is available. Webhooks, SSE and WebSockets are not implemented.
 - Poll every five seconds when caught up; drain pages immediately when `has_more` is true.
 - Current limit: 120 requests/minute per key; three active keys per account. No daily quota is configured.
 
-## Categories
+## Current signals and search
+
+`GET /v1/signals?symbols=MU&categories=stock_research` returns the latest captured version of each matching signal, excluding removed records. `GET /v1/signals?q=market` searches titles, research text and ticker labels, case-insensitively using a literal substring. It searches connected verified feeds, not arbitrary community posts. Text must contain 1–200 characters. Category, symbol and group filters match the event API.
+
+Use `limit` (1–100) and the returned `next_cursor` as `after` to drain pages until `has_more` is false. Each request scans at most 500 records, so an empty page may still have more results. Keep list cursors separate from event cursors and restart without `after` for a fresh list. Concurrent updates can move records between pages; deduplicate by signal `id`. This is not a point-in-time snapshot or a replacement for `/v1/events` removal tracking.
+
+The list includes only protected publications captured after connection and within the account's permitted sequence history. There is no automatic historical backfill. This rollout populates current lists for `admin_stock`, `admin_option`, `rumor` and `market_prediction`. Existing stock, Ultra, earnings and disclosure feeds remain available through `/v1/events`; their current-list writers are not part of this deployment.
+
+## Category availability
 
 | Query category | App section | Group | Connection |
 |---|---|---|---|
@@ -25,14 +34,16 @@ Base URL: `https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSig
 | `insider_activity` | Insiders — insider transactions | supporting | Connected |
 | `fund_activity` | Insiders — fund holdings | supporting | Connected |
 | `politician_activity` | Insiders — politician disclosures | supporting | Connected |
-| `long_option` | Options Prediction: Ambitious, High Risk, Speculative | primary | Pending verified publisher |
-| `admin_stock` | Admin Insights/Trades — stocks | primary | Pending verified publisher |
-| `admin_option` | Admin Insights/Trades — options | primary | Pending verified publisher |
-| `rumor` | Rumors | supporting | Pending protected publisher |
-| `market_prediction` | Market Trends | supporting | Pending adapter |
+| `long_option` | Separate long-option contracts | primary | Pending verified publisher |
+| `admin_stock` | Admin Insights/Trades — stocks | primary | Connected: authenticated admin publications |
+| `admin_option` | Admin Insights/Trades — options | primary | Connected: authenticated admin publications |
+| `rumor` | Rumors | supporting | Connected: protected headlines/admin rumor posts |
+| `market_prediction` | Market Trends | supporting | Connected: verified admin posts containing “market” |
 | `pre_earnings` | Pre Earnings countdown | supporting | Pending adapter |
 
 A stock research idea does not automatically become an option contract. Admin community posts/replies are not mixed into the stock research feed. A pending category returns HTTP 400 when explicitly requested; it is not silently treated as an empty connected feed. “All” means all connected categories.
+
+Admin records are captured from authenticated `createPost`/`createComment` publishing, never from a client-supplied author label alone. Private/deleted replies and blocked posts are excluded. Attached options carry ticker, type, strike, expiry, premium and quantity; without an attachment, `option_legs` is empty and only the published symbols/text are provided. Edits outside verified publishing withdraw the API record rather than silently trusting new content; re-publication needs authenticated publisher verification. Rumor information is explicitly unconfirmed. Raw community posts are not included in market-text search.
 
 ## Independent queries
 

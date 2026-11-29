@@ -1,0 +1,11 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const menu = fs.readFileSync(path.join(root, 'components/SiteMenu.tsx'), 'utf8');
+const research = menu.split("{name:'Research'")[1].split("{name:'Learn'")[0];
+assert(research.includes("label:'Research API',href:'/institutional-api/'"));
+const page = fs.readFileSync(path.join(root, 'pages/institutional-api.tsx'), 'utf8');
+assert(page.includes('<h2>Receive live research and signals through our API, straight into your systems.</h2>'));
+assert(!page.includes('One category, several, or all.'));
+console.log('PASS Research dropdown API link and delivery copy');

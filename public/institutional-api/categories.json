@@ -31,15 +31,15 @@
     "id": "admin_stock",
     "group": "primary",
     "label": "Admin Insights · stocks",
-    "status": "pending",
-    "description": "Admin stock posts and replies require verified publisher records."
+    "status": "enabled",
+    "description": "Verified admin stock posts and replies published through the authenticated backend."
   },
   {
     "id": "admin_option",
     "group": "primary",
     "label": "Admin Insights · options",
-    "status": "pending",
-    "description": "Admin option posts and replies require verified publisher records."
+    "status": "enabled",
+    "description": "Verified admin option posts and replies; attached contract parameters when supplied."
   },
   {
     "id": "ultra_option",
@@ -59,8 +59,8 @@
     "id": "rumor",
     "group": "supporting",
     "label": "Rumors",
-    "status": "pending",
-    "description": "Rumor headlines need a protected publisher connection before API delivery."
+    "status": "enabled",
+    "description": "Protected rumor headlines and verified admin rumor posts; unconfirmed information."
   },
   {
     "id": "insider_activity",
@@ -94,8 +94,8 @@
     "id": "market_prediction",
     "group": "supporting",
     "label": "Market Trends",
-    "status": "pending",
-    "description": "A verified publication adapter has not been connected."
+    "status": "enabled",
+    "description": "Verified admin publications containing the word market, not a numerical price forecast."
   },
   {
     "id": "pre_earnings",

@@ -5,6 +5,7 @@ const {ROOT,POLICY,sha,canonical,project,cursor,paidSubscription,newKey,limit}=r
 const catalog=require('./stripe-catalog.json');
 const {CATALOG,changes,filters,pageEvents}=require('./feeds');
 const {calendar}=require('./calendar');
+const {searchQuery,pageSignals}=require('./signals');
 const root=db.doc(ROOT),site='https://www.stockstobuynow.ai',endpoint='/institutional-api/';
 const fail=(code,message)=>{throw new functions.https.HttpsError(code,message)};
 async function stripe(path,method='GET',fields,idem){
@@ -28,13 +29,22 @@ async function capture(collection,change,context){
   await db.runTransaction(async tx=>{
    const [config,receipt]=await Promise.all([tx.get(root),tx.get(receiptRef)]);
    if(receipt.exists||config.data()?.enabled!==true)return;
+   // Read before writing: protect current state against delayed trigger retries.
+   const currentRefs=chunk.map(({before,after})=>root.collection('signals').doc(sha((after||before).id)));
+   const current=await Promise.all(currentRefs.map(ref=>tx.get(ref)));
    let seq=config.data()?.sequence||0;
+   let itemIndex=0;
    for(const {before,after} of chunk){
     seq++;if(!Number.isSafeInteger(seq))throw Error('Sequence capacity exceeded');
     const original=after||before;
     const signal=after||{id:before.id,asset_class:before.asset_class,category:before.category,group:before.group,symbols:before.symbols};
     const event={schema_version:'1',id:sha(receiptId+'\n'+original.id),cursor:String(seq),type:!before?'signal.created':!after?'signal.removed':'signal.updated',occurred_at:context.timestamp,captured_at:new Date().toISOString(),categories:[...new Set([before?.category,after?.category].filter(Boolean))],symbols:[...new Set([...(before?.symbols||[]),...(after?.symbols||[])])],signal,sequence:seq};
     tx.create(root.collection('events').doc(String(seq).padStart(16,'0')),event);
+    const previous=current[itemIndex].data();
+    if(!previous||Date.parse(context.timestamp)>Date.parse(previous.occurred_at)){
+     tx.set(currentRefs[itemIndex],{sequence:seq,occurred_at:context.timestamp,removed:!after,signal});
+    }
+    itemIndex++;
    }
    tx.create(receiptRef,{sequence:seq});tx.set(root,{sequence:seq},{merge:true});
   });
@@ -44,18 +54,51 @@ const trigger=(source,path=source+'/{id}')=>functions.runWith({timeoutSeconds:54
 exports.captureInstitutionalIndex=trigger('indexCandidates','indexcandidatesposts/{id}');
 exports.captureInstitutionalStock=trigger('stocksToBuyAnalyst');
 // Legacy community sources remain rejected, including forged admin author labels.
-exports.captureInstitutionalOption=trigger('posts');
+async function invalidatePublisher(change,context){
+ if(!change.before.exists)return;
+ const before=change.before.data(),after=change.after.exists?change.after.data():null;
+ const keys=['text','title','symbols','symbol1','stock_id','optionSignal','isDeleted','isDraft','status','author_user_id','user_id'];
+ if(after&&keys.every(k=>canonical(before[k]??null)===canonical(after[k]??null)))return;
+ const path=change.before.ref.path,ref=root.collection('publishers').doc(sha(path));
+ await db.runTransaction(async tx=>{const d=(await tx.get(ref)).data();
+  if(!d||Date.parse(context.timestamp)<Date.parse(d.publishedAt))return;
+  tx.set(ref,{...d,isDeleted:true,withdrawalReason:after?'source_changed_requires_verified_republication':'source_removed'});
+ });
+}
+const invalidation=path=>functions.runWith({timeoutSeconds:60,memory:'256MB',maxInstances:3,failurePolicy:true}).firestore.document(path).onWrite(invalidatePublisher);
+exports.captureInstitutionalOption=invalidation('posts/{id}');
+exports.invalidateInstitutionalOptionPost=invalidation('insightOptions/{id}');
+exports.invalidateInstitutionalReply=invalidation('posts/{postId}/comments/{id}');
+exports.invalidateInstitutionalOptionReply=invalidation('insightOptions/{postId}/comments/{id}');
 exports.captureInstitutionalOptionFeed=trigger('posts_options');
 exports.captureInstitutionalUltra=trigger('ultra');
 exports.captureInstitutionalSmartMoney=trigger('smartMoney','adminMarketRecaps/smartMoney/articles/{id}');
 exports.captureInstitutionalEarnings=trigger('earnings','adminSignalSources/earningsPrediction/snapshots/lastGood');
 exports.captureInstitutionalUnusual=trigger('unusual','optionsActivity/intelligence');
+exports.captureInstitutionalPublisher=trigger('publisher',ROOT+'/publishers/{id}');
+// Enabled only after rumor writes are restricted in deployed rules. The mirror is
+// server-only; never ingest old, queued events from the formerly writable source.
+exports.mirrorInstitutionalRumor=functions.runWith({timeoutSeconds:60,memory:'256MB',maxInstances:3,failurePolicy:true}).firestore.document('rumors/{id}').onWrite(async(change,context)=>{
+ const target=root.collection('publishers').doc(sha('rumors/'+context.params.id));
+ await db.runTransaction(async tx=>{
+  const [config,existing]=await Promise.all([tx.get(root),tx.get(target)]);
+  const cutoff=config.data()?.rumorTrustedAfter;
+  if(!cutoff||Date.parse(context.timestamp)<=Date.parse(cutoff))return;
+  const old=existing.data();if(old&&Date.parse(context.timestamp)<=Date.parse(old.sourceEventAt))return;
+  const d=change.after.exists?change.after.data():null;
+  if(!d||d.isDeleted===true||d.isDraft===true||d.status==='draft'){
+   tx.set(target,{verifiedPublisher:true,publisherUid:'server:rumors',kind:'rumor',isDeleted:true,sourceEventAt:context.timestamp});return;
+  }
+  const text=v=>typeof v==='string'?v.slice(0,24000):null;
+  tx.set(target,{verifiedPublisher:true,publisherUid:'server:rumors',kind:'rumor',sourcePath:'rumors/'+context.params.id,sourceEventAt:context.timestamp,symbols:(Array.isArray(d.tickers)?d.tickers:Array.isArray(d.symbols)?d.symbols:[]).filter(x=>typeof x==='string'),title:text(d.title),text:text(d.text)||text(d.summary)||text(d.title)||'',sourceUrl:text(d.sourceUrl),postId:text(d.ultraPostId),publishedAt:context.timestamp,optionLegs:[]});
+ });
+});
 const runtime={secrets:['firestore-stripe-payments-STRIPE_API_KEY'],timeoutSeconds:60,memory:'256MB',maxInstances:5};
 // Deployment binds the existing read/billing secret as INSTITUTIONAL_STRIPE_KEY.
 exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async(req,res)=>{
  res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
  if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
- if(!['/v1/events','/v1/events/','/v1/catalog','/v1/catalog/','/v1/calendar','/v1/calendar/'].includes(req.path))return res.status(404).json({error:'not_found'});
+ if(!['/v1/events','/v1/events/','/v1/signals','/v1/signals/','/v1/catalog','/v1/catalog/','/v1/calendar','/v1/calendar/'].includes(req.path))return res.status(404).json({error:'not_found'});
  try{
   const token=(req.headers.authorization||'').match(/^Bearer (stbn_live_[a-f0-9]{64})$/)?.[1];
   if(!token)return res.status(401).json({error:'invalid_api_key'});
@@ -73,6 +116,11 @@ exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async
   if(req.path.replace(/\/$/,'')==='/v1/catalog')return res.json({schema_version:'1',categories:CATALOG,delivery:'rest_polling',poll_interval_seconds:5,max_page_size:100});
   if(req.path.replace(/\/$/,'')==='/v1/calendar')return res.json(calendar(req.query));
   const selection=filters(req.query),after=cursor(req.query.after,org.fromSequence||0),count=limit(req.query.limit);
+  if(req.path.replace(/\/$/,'')==='/v1/signals'){
+   const q=searchQuery(req.query.q);
+   const docs=await root.collection('signals').orderBy('sequence').startAfter(after).limit(501).get();
+   return res.json(pageSignals(docs.docs.map(doc=>doc.data()),after,count,selection,q));
+  }
   // Scan a bounded ordered page so any combination of filters needs no new index.
   const docs=await root.collection('events').orderBy('sequence').startAfter(after).limit(501).get();
   return res.json(pageEvents(docs.docs.map(doc=>doc.data()),after,count,selection));

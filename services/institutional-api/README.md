@@ -10,6 +10,14 @@ Only approved fields are projected; community content, draft signals and option-
 
 ## Authentication
 
+### Current-signal endpoint rollout
+
+The local `/v1/signals` implementation reads `adminSignalSources/institutionalApiV1/signals`, populated atomically alongside events by the capture functions. It retains deletion tombstones and rejects older timestamp updates to current state. Billing, key revocation, rate limits, category allowlisting and subscription sequence floors remain enforced. It does not trust raw community records.
+
+Deploy the API handler and all enabled capture functions together after verifying that deployed Firestore rules deny client access to the new nested `signals` collection. Existing event receipts intentionally are not replayed; current state starts accumulating on new source changes. A historical backfill needs a separately reviewed migration and must not emit new-publication alerts. This is current-state pagination, not a stable snapshot: consumers deduplicate IDs and use the event stream for removals.
+
+Admin adapters now consume `publishers/{id}` under the protected root. Production `createPost` and `createComment` are patched from their deployed archives, not the dirty local backend. `publisher.js` is the shared allowlist/field projection copied into those functions. Rumor writes are restricted to signal admins/server SDKs; the mirror ignores events at or before `rumorTrustedAfter`. Previously stored rumors are not automatically trusted or backfilled.
+
 The REST endpoint requires a random 256-bit bearer key, stored as SHA-256 only. Keys are limited to three per authenticated account and 120 requests/minute each. Firebase callable account actions require Firebase authentication and are rate limited. Checkout requires verified email and explicit versioned terms consent. The amount and Stripe price are server constants.
 
 Access is checked against the exact paid active Stripe subscription, correct customer and user metadata. Verification fails closed. Revoked keys and unpaid accounts are rejected. Stripe secret values never belong in source control or deployment logs.
@@ -28,15 +36,15 @@ The restricted extension key must support Checkout, customer creation, subscript
 
 Cloudflare routes for the dedicated worker: `www.stockstobuynow.ai/institutional-api*`, `www.stockstobuynow.ai/_institutional-assets/*`, `www.stockstobuynow.ai/sitemaps/institutional-api.xml*`. The wildcard permits Stripe return query strings. No unrelated page rebuild is required.
 
-Community-post capture functions are deployed but deliberately reject all records: live client rules permit untrusted author-field writes. Do not enable options delivery until the source has equivalent publisher protection.
+Raw community records remain rejected. Source edit/delete triggers withdraw previously verified copies; they never promote new raw content. Admin creation and visible replies create protected copies. Private replies do not.
 
 ## Category delivery (v1.1)
 
 `feeds.js` is the taxonomy and projection boundary. Protected sources: `stocksToBuyAnalyst`, `ultra`, `adminSignalSources/earningsPrediction/snapshots/lastGood`, `optionsActivity/intelligence`, and `adminMarketRecaps/smartMoney/articles/{id}`. Verified against deployed Firestore rules on November 29, 2026. The earnings adapter deliberately reads the protected last-good publication, not the client-writable `aiEarnings` serving copy.
 
-Live `rumors` rules differ from the local rules file: the deployed generic rule permits client writes. Rumors and all community/admin-post sources remain rejected. Do not enable a category based only on an author ID, content keywords or a client-editable publication flag. Admin posts/replies and long options need a trusted publisher projection; rumors need a protected publication source; Market Trends/Pre Earnings need separate adapters. This release does not change application rules or publishers.
+The rumor protection migration excludes `rumors` from the generic client write rule, preserves authenticated reads and permits writes only for signal admins/backend SDKs. `adminSignalSources` remains server-only. Market Trends is a secondary category on verified admin records containing the whole word market; rumor threads use rumor/rumour keywords. Separate long-option contract and Pre Earnings adapters remain pending.
 
-Seven categories are connected. Each source change is projected into safe per-item events. Earnings tables and unusual-volume reports fan out to ticker/contract events, including removals. Transactions use at most 150 events plus one receipt and root update, with retry deduplication per chunk. No historical backfill or fabricated signals. Public docs describe the actual connection status.
+Thirteen event categories are connected. Current snapshots are populated for verified publisher categories, index candidates and Smart Money publications after their capture updates. Existing stock/Ultra/earnings/unusual capture deployments remain unchanged; their event feeds continue. Updated capture code uses at most 150 events plus 150 current records and one receipt/root update per transaction. No historical backfill or fabricated signals.
 
 Queries support `categories`, `symbols`, `group`; omitted filters receive all connected categories. The server scans up to 500 ordered events and advances the cursor across nonmatches, avoiding combinatorial indexes and stalled filtered cursors. Category/ticker routing includes before-and-after labels to deliver reclassifications to previous subscribers. Catalog access is authenticated and billing-checked like events. Legacy untyped events are stock research for filtering. Rate limits are unchanged.
 
@@ -50,6 +58,6 @@ Keep `long_option` pending until a protected publisher persists the resolved thr
 
 ## Index, fund-signal and calendar release
 
-`captureInstitutionalIndex` reads protected `indexcandidatesposts/{id}`. Require reviewed, current, non-muted reports with matching identity. Hidden or withdrawn records yield removals. The existing Smart Money capture emits an additional `hedge_fund_signal` only for published fund signal articles with structured signal metadata; ordinary fund disclosure articles stay `fund_activity`. Nine event categories are connected.
+`captureInstitutionalIndex` reads protected `indexcandidatesposts/{id}`. Require reviewed, current, non-muted reports with matching identity. Hidden or withdrawn records yield removals. The existing Smart Money capture emits an additional `hedge_fund_signal` only for published fund signal articles with structured signal metadata; ordinary fund disclosure articles stay `fund_activity`. Thirteen event categories are connected.
 
 `GET /v1/calendar` uses the same bearer/paid/rate checks as events. `market-calendar.json` is the app’s matching saved schedule from backend `src/autoreplies/marketCalendarSnapshot.json`, also represented in Flutter `config/market_events.dart`. Keep these synchronized when calendar schedules change and deploy the API function. It is deliberately labelled saved with coverage/checked dates, not live. No publisher notifications, app access rules or visibility changed.
