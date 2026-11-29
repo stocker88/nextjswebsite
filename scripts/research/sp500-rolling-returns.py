@@ -36,7 +36,7 @@ def analyze(sample, group):
 output={'source':'https://shillerdata.com/','workbookSha256':hashlib.sha256(source.read_bytes()).hexdigest(),'retrieved':'2026-11-29','firstMonth':rows[0]['date'],'lastMonth':rows[-1]['date'],'longHistory':analyze(rows,'1871 onward'),'sinceLaunch':analyze([r for r in rows if r['date']>='1957-03'],'March 1957 onward')}
 (root/'data/editorial/sp500-rolling-returns.json').write_text(json.dumps(output,indent=2)+'\n')
 with (root/'data/editorial/sp500-monthly-inputs.csv').open('w') as f:
-    writer=csv.DictWriter(f,fieldnames=rows[0].keys());writer.writeheader();writer.writerows(rows)
+    writer=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator="\n");writer.writeheader();writer.writerows(rows)
 with (root/'public/downloads/sp500-rolling-returns.csv').open('w') as f:
-    writer=csv.DictWriter(f,fieldnames=windows[0].keys());writer.writeheader();writer.writerows(windows)
+    writer=csv.DictWriter(f,fieldnames=windows[0].keys(),lineterminator="\n");writer.writeheader();writer.writerows(windows)
 print(json.dumps(output,indent=2))
