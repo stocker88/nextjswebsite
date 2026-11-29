@@ -38,7 +38,7 @@ jobs:
           PREDICTION_LANGUAGE: ${{ inputs.language }}
         run: |
           node scripts/prediction-routes.cjs "$PREDICTION_LANGUAGE"
-          node -e 'const fs=require("fs"),assert=require("assert");const p="saved-prediction/wrangler.predictions.generated.json",c=JSON.parse(fs.readFileSync(p)),r=JSON.parse(fs.readFileSync("wrangler.prediction-routes.generated.json"));assert.equal(c.name,r.name);c.routes=r.routes;fs.writeFileSync(p,JSON.stringify(c));'
+          node -e 'const fs=require("fs"),assert=require("assert");const p="saved-prediction/wrangler.predictions.generated.json",c=JSON.parse(fs.readFileSync(p)),r=JSON.parse(fs.readFileSync("wrangler.prediction-routes.generated.json"));assert.equal(c.name,r.name);delete c.routes;fs.writeFileSync(p,JSON.stringify(c));'
       - name: Publish the saved build
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
