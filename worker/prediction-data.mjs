@@ -1,3 +1,4 @@
+import editorialPages from './editorial-pages.mjs';
 // Each public URL serves its saved pre-rendered HTML, including translated SEO.
 async function pageResponse(request,env){
  const url=new URL(request.url);
@@ -16,6 +17,8 @@ async function pageResponse(request,env){
 export default {
  async fetch(request,env){
   const url=new URL(request.url);
+  if(editorialPages[url.pathname+"/"]){url.pathname+="/";return Response.redirect(url.toString(),308);}
+  if(editorialPages[url.pathname])return new Response(request.method==="HEAD"?null:editorialPages[url.pathname],{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"public, max-age=0, must-revalidate"}});
   const match=url.pathname.match(/^\/_next\/data\/([A-Za-z0-9_-]+)\/(.+)\.json$/);
   if(!match)return pageResponse(request,env);
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});
