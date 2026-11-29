@@ -29,6 +29,14 @@ if existing:
  (root/'deployment-receipt.json').write_text(json.dumps({'alreadyDeployed':True,'deployments':api('/deployments')}))
  print('Exact reviewed pages already deployed; verification only')
  raise SystemExit(0)
+# Downloaded JavaScript can be returned with a generic MIME type. Re-uploading
+# that type can change module interpretation and make previous.fetch undefined.
+# Refuse to publish an unverified module conversion over the production handler.
+entry_type=next(t for n,b,t in parts if n==entry)
+assert entry_type=='application/javascript+module', (
+ 'Cannot safely wrap the existing handler: downloaded entry MIME is '+entry_type+
+ '. Validate its ES-module format before publishing; do not re-upload a generic JavaScript MIME type.'
+)
 meta={'main_module':'editorial-overlay.mjs','keep_assets':True,'bindings':bindings,'compatibility_date':settings['compatibility_date'],'compatibility_flags':settings.get('compatibility_flags',[]),'annotations':{'workers/message':'Add two reviewed editorial pages; retain deployed code and all existing assets'}}
 for key in ['limits','observability','placement','tail_consumers','logpush']:
  if key in settings:meta[key]=settings[key]
