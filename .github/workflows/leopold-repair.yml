@@ -1,0 +1,38 @@
+name: Repair Leopold publication without rebuilding
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/partial/repair-leopold.py
+      - name: Verify HTML and PDF responses
+        run: |
+          curl --compressed -fsSL https://www.stockstobuynow.ai/research/leopold-aschenbrenner/ -o /tmp/page.html
+          curl --compressed -fsSL https://www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf -o /tmp/letter.pdf
+          curl --compressed -fsSL https://www.stockstobuynow.ai/ -o /tmp/home.html
+          python3 - <<'PY'
+          assert '<h1' in open('/tmp/page.html').read()
+          assert open('/tmp/letter.pdf','rb').read(5)==b'%PDF-'
+          assert '<html' in open('/tmp/home.html').read()
+          print('HTML, PDF and homepage verified')
+          PY
+      - name: Submit sitemap to Google
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+          GSC_SITEMAP_URL: https://www.stockstobuynow.ai/sitemaps/leopold-research.xml
+        run: node scripts/submit-google-news-sitemap.cjs

@@ -17,7 +17,7 @@ if not entry:
 assert entry in [n for n,b,t in parts]
 fixed=[]
 for n,b,t in parts:
- if 'javascript' in t:
+ if 'javascript' in t or n.endswith(('.mjs','.js')):
   subprocess.run(['node','--input-type=module','--check'],input=b,check=True,capture_output=True)
   if n==entry:assert re.search(rb'export\s*(?:default|\{[^}]*\bdefault\b)',b),'Entry has no default export'
   t='application/javascript+module'
