@@ -15,7 +15,7 @@ parts=[(p.name,p.read_bytes(),'application/javascript+module') for p in [root/'w
 # The checked-in editorial HTML must match production before replacing its wrapper.
 editorial=json.loads((root/'worker/editorial-pages.mjs').read_text().removeprefix('export default ').strip().removesuffix(';'))
 for route,html in editorial.items():
- live=urllib.request.urlopen('https://www.stockstobuynow.ai'+route,timeout=60).read()
+ live=subprocess.check_output(['curl','--compressed','-fsSL','--retry','3','https://www.stockstobuynow.ai'+route])
  assert live==html.encode(), 'Existing editorial page differs: '+route
 pdf=json.loads((root/'data/editorial/aschenbrenner-article.json').read_text())['pdf']
 entry='preserved-pdf.mjs'
