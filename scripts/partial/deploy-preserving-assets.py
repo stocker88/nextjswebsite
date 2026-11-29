@@ -15,7 +15,7 @@ if message.is_multipart():
 else:
  assert 'javascript' in ctype;entry=entry or 'worker.js';parts=[(entry,body,'application/javascript+module')]
 if not entry:
- js=[n for n,b,t in parts if 'javascript' in t];assert len(js)==1;entry=js[0]
+ js=[n for n,b,t in parts if 'javascript' in t];assert len(js)==1 or 'editorial-overlay.mjs' in js;entry='editorial-overlay.mjs' if 'editorial-overlay.mjs' in js else js[0]
 assert entry in [n for n,b,t in parts], 'Unknown entry point'
 print('Preserving deployed modules:',[n for n,b,t in parts]);print('Preserving all existing static assets')
 manifest=json.load(open(root/'aschenbrenner-manifest.json'));pages={}

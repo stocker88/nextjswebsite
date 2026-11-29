@@ -28,19 +28,19 @@ jobs:
       - name: Verify live pages and unchanged homepage
         run: |
           python3 - <<'PY'
-          import json,hashlib,urllib.request,time
+          import json,hashlib,subprocess,time
           base='https://www.stockstobuynow.ai/'
           for path,digest in json.load(open('aschenbrenner-manifest.json')).items():
             route=path.removesuffix('index.html')
             for attempt in range(18):
               try:
-                content=urllib.request.urlopen(base+route,timeout=30).read()
+                content=subprocess.check_output(['curl','-fsSL','--max-time','30',base+route])
                 if hashlib.sha256(content).hexdigest()==digest: break
               except Exception: pass
               time.sleep(5)
             else: raise Exception('Live content verification failed: '+route)
             print('Verified live:',route)
-          home=urllib.request.urlopen(base,timeout=30).read()
+          home=subprocess.check_output(['curl','-fsSL','--max-time','30',base])
           assert home==open('/tmp/home-before.html','rb').read(),'Homepage changed during isolated publication'
           print('Homepage unchanged; two reviewed pages verified; full static asset set retained')
           PY
