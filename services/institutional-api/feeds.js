@@ -3,16 +3,16 @@ const {project,canonical}=require('./core');
 const CATALOG=[
  ['stock_research','primary','Stocks & Options · stock research','enabled','Published stock ideas. A stock idea does not imply a specific option contract.'],
  ['long_option','primary','Long options','pending','Separate long-option contract feed requires a verified publisher source.'],
- ['admin_stock','primary','Admin Insights · stocks','pending','Admin stock posts and replies require verified publisher records.'],
- ['admin_option','primary','Admin Insights · options','pending','Admin option posts and replies require verified publisher records.'],
+ ['admin_stock','primary','Admin Insights · stocks','enabled','Verified admin stock posts and replies published through the authenticated backend.'],
+ ['admin_option','primary','Admin Insights · options','enabled','Verified admin option posts and replies; attached contract parameters when supplied.'],
  ['ultra_option','primary','Ultra Options','enabled','Published Ultra contracts, premiums, expiries and research.'],
  ['earnings_prediction','supporting','Earnings predictions','enabled','Per-ticker estimated earnings surprise percentage; not a price-return forecast.'],
- ['rumor','supporting','Rumors','pending','Rumor headlines need a protected publisher connection before API delivery.'],
+ ['rumor','supporting','Rumors','enabled','Protected rumor headlines and verified admin rumor posts; unconfirmed information.'],
  ['insider_activity','supporting','Insiders · insider transactions','enabled','Published research on insider disclosures.'],
  ['fund_activity','supporting','Insiders · fund holdings','enabled','Published research on fund holding disclosures.'],
  ['politician_activity','supporting','Insiders · politician disclosures','enabled','Published research on politician trade disclosures.'],
  ['unusual_options','supporting','Unusual Volume · options','enabled','Screened option-volume candidates, not confirmed buying or trade recommendations.'],
- ['market_prediction','supporting','Market Trends','pending','A verified publication adapter has not been connected.'],
+ ['market_prediction','supporting','Market Trends','enabled','Verified admin publications containing the word market, not a numerical price forecast.'],
  ['pre_earnings','supporting','Pre Earnings','pending','The app countdown screen is not yet a separate API event source.'],
 ].map(([id,group,label,status,description])=>({id,group,label,status,description}));
 const byId=new Map(CATALOG.map(x=>[x.id,x]));
@@ -24,6 +24,15 @@ const pick=(v,keys)=>Object.fromEntries(keys.filter(k=>typeof v?.[k]==='string'|
 function base(category,id,d={}){return {id,category,group:byId.get(category).group,asset_class:'equity',symbols:[],title:null,research:null,published_at:null,...d};}
 function projections(source,id,d){
  if(!d||d.status==='draft'||d.isDraft===true||d.isDeleted===true)return [];
+ if(source==='publisher'){
+  if(d.verifiedPublisher!==true||!['VJ3byB7ZmJPnDjp0mJqbr6AycUU2','JQEXmlYveAVQIaWgyqZimZ2IGPX2','server:rumors'].includes(d.publisherUid))return [];
+  if(!['post','reply','rumor'].includes(d.kind))return [];
+  const text=[d.title,d.text].filter(x=>typeof x==='string').join('\n');
+  const categories=d.kind==='rumor'?['rumor']:[d.isOptions?'admin_option':'admin_stock'];
+  if(d.kind!=='rumor'&&/\brumou?rs?\b/i.test(text))categories.push('rumor');
+  if(d.kind!=='rumor'&&/\bmarket\b/i.test(text))categories.push('market_prediction');
+  return categories.map(category=>base(category,category+':'+id,{asset_class:d.isOptions?'options':'equity',symbols:symbols(d.symbols),title:str(d.title,500),research:str(d.text),published_at:ts(d.publishedAt),publication_kind:d.kind,source_path:str(d.sourcePath,500),post_id:str(d.postId,128),parent_id:str(d.parentId,128),unconfirmed:category==='rumor',source_url:str(d.sourceUrl,2000),option_legs:(d.optionLegs||[]).slice(0,16).map(l=>({symbol:str(l.ticker,24),type:l.isCall?'call':'put',strike:num(l.strike),expiry:str(l.maturity,10),premium:num(l.premium),quantity:num(l.quantity)}))}));
+ }
  if(source==='stocksToBuyAnalyst'){const s=project(source,id,d);return s?[{...s,category:'stock_research',group:'primary'}]:[];}
  if(source==='ultra'){
   if(d.channel!=='ultra'||d.assetType!=='option'||!symbols([d.symbol]).length||!['call','put'].includes(d.side))return [];
