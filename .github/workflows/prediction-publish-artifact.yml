@@ -1,0 +1,50 @@
+name: Publish saved prediction build without rebuilding
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Successful build run containing the prediction artifact'
+        type: string
+        required: true
+      language:
+        description: 'Prediction language'
+        type: choice
+        required: true
+        options: [en, es, fr, de, ja, ko]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: predictions-${{ inputs.language }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: prediction-${{ inputs.language }}
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: saved-prediction
+      - name: Refresh only the route configuration
+        env:
+          PREDICTION_LANGUAGE: ${{ inputs.language }}
+        run: |
+          node scripts/prediction-routes.cjs "$PREDICTION_LANGUAGE"
+          node -e 'const fs=require("fs"),assert=require("assert");const p="saved-prediction/wrangler.predictions.generated.json",c=JSON.parse(fs.readFileSync(p)),r=JSON.parse(fs.readFileSync("wrangler.prediction-routes.generated.json"));assert.equal(c.name,r.name);c.routes=r.routes;fs.writeFileSync(p,JSON.stringify(c));'
+      - name: Publish the saved build
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.168.0 deploy --config saved-prediction/wrangler.predictions.generated.json
+      - name: Verify live pages
+        env:
+          PREDICTION_LANGUAGE: ${{ inputs.language }}
+        run: node scripts/prediction-live-check.cjs https://www.stockstobuynow.ai "$PREDICTION_LANGUAGE"
