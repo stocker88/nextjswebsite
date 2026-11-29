@@ -45,5 +45,12 @@
       "url": "https://www.sec.gov/Archives/edgar/data/2045724/000093583626000418/0000935836-26-000418-index.html",
       "basis": "June 30 holdings filed August 14, 2026; comparison uses security type and CUSIP."
     }
-  ]
+  ],
+  "pdf": {
+    "path": "/downloads/situational-awareness-letter-5-q3-2026.pdf",
+    "title": "Situational Awareness · Letter 5 · Q3 2026",
+    "date": "November 24, 2026",
+    "pages": 167,
+    "author": "Leopold Aschenbrenner"
+  }
 }

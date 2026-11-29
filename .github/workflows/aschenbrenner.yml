@@ -1,4 +1,4 @@
-name: Publish Aschenbrenner article and holdings only
+name: Publish Aschenbrenner article, holdings and PDF
 on:
   workflow_dispatch:
 permissions:
@@ -16,17 +16,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Render exactly two reviewed pages
+      - name: Render reviewed pages and branded PDF
         run: python3 scripts/partial/aschenbrenner.py
       - name: Record existing homepage
         run: curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-before.html
       - name: Check existing navigation before publication
         run: node scripts/navigation-routing-check.cjs https://www.stockstobuynow.ai
-      - name: Deploy only the two article routes
+      - name: Deploy article, holdings and PDF routes
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: python3 scripts/partial/deploy-preserving-assets.py
+        run: npx --yes wrangler@4.168.0 deploy --config wrangler.aschenbrenner.jsonc
       - name: Verify live pages and unchanged homepage
         run: |
           python3 - <<'PY'
@@ -44,7 +44,7 @@ jobs:
             print('Verified live:',route)
           home=subprocess.check_output(['curl','-fsSL','--max-time','30',base])
           assert home==open('/tmp/home-before.html','rb').read(),'Homepage changed during isolated publication'
-          print('Homepage unchanged; two reviewed pages verified; full static asset set retained')
+          print('Homepage unchanged; reviewed pages and branded PDF verified; main website assets retained')
           PY
       - name: Check prediction and localized navigation after publication
         run: node scripts/navigation-routing-check.cjs https://www.stockstobuynow.ai
