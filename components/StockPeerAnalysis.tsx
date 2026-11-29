@@ -43,7 +43,7 @@ export default function StockPeerAnalysis({symbol='',companies=[],industries=[],
  const hist=valuationHistogram(companies,valuation,allPE),focused=valuationHistogram(companies,valuation),matching=bin==null?null:hist.bins[bin].companies;
  const search=query.trim().replace(/^\$/,'').toLowerCase();
  const list=companies.filter(c=>(!matching||matching.some(p=>p.symbol===c.symbol))&&(!search||`${c.symbol} ${c.name}`.toLowerCase().includes(search))).sort((a,b)=>sort==='name'?a.name.localeCompare(b.name):sort==='pe'?(a.pe??Infinity)-(b.pe??Infinity):(b.marketCap??-1)-(a.marketCap??-1));
- const openApp=<button type="button" className={styles.getApp} aria-haspopup="dialog" onClick={()=>setApp(true)}><DesktopActionText>{'Get App'}</DesktopActionText></button>;
+ const openApp=<button data-conversion-placement="stock_peer_analysis" type="button" className={styles.getApp} aria-haspopup="dialog" onClick={()=>setApp(true)}><DesktopActionText>{'Get App'}</DesktopActionText></button>;
  const display=(value:number|null,text:string)=>finite(value)?text:openApp;
  const choose=(s:string)=>setSelected(s);
  function hideCompany(s:string){

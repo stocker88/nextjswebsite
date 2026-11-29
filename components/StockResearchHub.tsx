@@ -16,7 +16,7 @@ import styles from '../styles/StockResearch.module.css';
 const pct=(v:number|null|undefined)=>v==null?'N/A':percent(v*100);
 function GetApp(){
  const [open,setOpen]=useState(false);
- return <SpanishContent><><button type="button" className={styles.getApp} aria-haspopup="dialog" onClick={()=>setOpen(true)}><DesktopActionText>{'Get App'}</DesktopActionText></button>{open&&<AppDownloadModal placement="stock_research_metric" title="Explore more in the app" onClose={()=>setOpen(false)}/>}</></SpanishContent>;
+ return <SpanishContent><><button data-conversion-placement="stock_research_metric" type="button" className={styles.getApp} aria-haspopup="dialog" onClick={()=>setOpen(true)}><DesktopActionText>{'Get App'}</DesktopActionText></button>{open&&<AppDownloadModal placement="stock_research_metric" title="Explore more in the app" onClose={()=>setOpen(false)}/>}</></SpanishContent>;
 }
 const val=(value:string)=>value==='N/A'?<GetApp/>:value;
 function Metric({label,value,hint}:{label:string;value:string;hint?:string}){return <SpanishContent><div className={styles.metric}><span>{label}</span><strong>{val(value)}</strong>{hint&&<small>{hint}</small>}</div></SpanishContent>}

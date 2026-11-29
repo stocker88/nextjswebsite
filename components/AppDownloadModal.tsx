@@ -1,3 +1,4 @@
+import {trackPredictionConversion} from '../lib/prediction-conversions';
 import LocalizedContent from './localization/LocalizedContent';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import {useSiteAccount} from './SiteAccount';
@@ -12,7 +13,8 @@ export default function AppDownloadModal({placement,onClose,title="Get the app t
  const {language,href}=useSiteLanguage();
  const {user,ready}=useSiteAccount(),router=useRouter();
  const [mobileReady,setMobileReady]=useState(false);
- useEffect(()=>{if(isDesktopDevice(navigator)){if(!ready)return;rememberDesktopThread();void router.push(user?href(DESKTOP_ACCESS_PATH):accountLoginUrl(DESKTOP_ACCESS_PATH,language));}else setMobileReady(true)},[ready,user?.uid,router,language]);
+ const trackedSignup=useRef(false);
+ useEffect(()=>{if(isDesktopDevice(navigator)){if(!ready)return;if(!user&&!trackedSignup.current){trackedSignup.current=true;trackPredictionConversion('sign_up_click',placement,'signup');}rememberDesktopThread();void router.push(user?href(DESKTOP_ACCESS_PATH):accountLoginUrl(DESKTOP_ACCESS_PATH,language));}else setMobileReady(true)},[ready,user?.uid,router,language]);
  const panel=useRef<HTMLDivElement>(null);
  useEffect(()=>{
   if(!mobileReady)return;
@@ -22,7 +24,7 @@ export default function AppDownloadModal({placement,onClose,title="Get the app t
  },[mobileReady]);
  if(!mobileReady)return null;
  return createPortal(<LocalizedContent><div className="download-overlay" onClick={e=>{if(e.target===e.currentTarget)onClose()}}>
-  <div className="download-dialog" ref={panel} role="dialog" aria-modal="true" aria-label={title} onKeyDown={e=>{
+  <div className="download-dialog" data-app-store-picker="true" data-conversion-placement={placement} ref={panel} role="dialog" aria-modal="true" aria-label={title} onKeyDown={e=>{
    if(e.key==='Escape'){e.preventDefault();onClose()}
    if(e.key==='Tab'){
     const items=Array.from(panel.current?.querySelectorAll<HTMLElement>('button,a[href],summary')||[]),first=items[0],last=items[items.length-1];

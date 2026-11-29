@@ -4,7 +4,7 @@ import DesktopAppLink from './DesktopAppLink';
 import AppDownloadOptions from './AppDownloadOptions';
 export default function ResearchCTA({placement='public_research',variant='standard'}:{placement?:string;variant?:'standard'|'stock'}){
  const {desktop,user}=useSiteAccount();
- return <LocalizedContent><aside className="research-access-cta" aria-label={desktop?'Continue your research':'Get the app'}>
+ return <LocalizedContent><aside data-conversion-placement={placement} className="research-access-cta" aria-label={desktop?'Continue your research':'Get the app'}>
   <h2>{desktop?'Continue your research':variant==='stock'?'Get the App':'Continue your research in the app'}</h2>
   <p>{desktop?'Explore signals, market outlooks, alerts and company research with your membership.':'Explore alerts, company metrics and subscription research. Investing involves risk.'}</p>
   {desktop?<DesktopAppLink className="research-cta" href="https://apps.apple.com/us/app/id1565527320">{user?'Access your research →':'Sign Up →'}</DesktopAppLink>:<AppDownloadOptions placement={placement}/>}
