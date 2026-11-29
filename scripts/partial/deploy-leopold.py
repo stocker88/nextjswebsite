@@ -1,5 +1,5 @@
 """Add the isolated Leopold page/assets while preserving deployed modules and assets."""
-import os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
+import base64,os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
 root=pathlib.Path(__file__).resolve().parents[2]
 base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-research'
 def req(path='',data=None,ctype=None):
@@ -36,13 +36,13 @@ for i,f in enumerate(files):
  if route.endswith('/index.html'):route=route.removesuffix('index.html')
  assert route=='/research/leopold-aschenbrenner/' or route.startswith('/_leopold-assets/') or route=='/sitemaps/leopold-research.xml'
  mime='text/html; charset=utf-8' if f.suffix=='.html' else (mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
- name=f'leopold-file-{i}.bin';imports.append(f'import file{i} from "./{name}";');parts.append((name,gzip.compress(raw,mtime=0),'application/octet-stream'));routes[route]=[i,mime];receipt[route]=hashlib.sha256(raw).hexdigest()
+ name=f'leopold-file-{i}.mjs';imports.append(f'import file{i} from "./{name}";');parts.append((name,('export default '+json.dumps(base64.b64encode(gzip.compress(raw,mtime=0)).decode())+';').encode(),'application/javascript+module'));routes[route]=[i,mime];receipt[route]=hashlib.sha256(raw).hexdigest()
 wrapper='import previous from '+json.dumps('./'+entry)+';\n'+'\n'.join(imports)+'\nconst files=['+','.join('file'+str(i) for i in range(len(files)))+'];\nconst routes='+json.dumps(routes)+''';
 export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);
  if(url.pathname==='/research/leopold-aschenbrenner'){url.pathname+='/';return Response.redirect(url.toString(),308);}
  const item=routes[url.pathname];
- if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(files[item[0]]).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});}
+ if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(Uint8Array.from(atob(files[item[0]]),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});}
  return previous.fetch(request,env,ctx);
 }};'''
 subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)
