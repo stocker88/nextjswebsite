@@ -18,10 +18,10 @@ prices=api('prices?'+urllib.parse.urlencode({'lookup_keys[]':lookup,'limit':10})
 if prices:
  assert len(prices)==1;price=prices[0]
 else:
- product=api('products',{'name':'Stocks to Buy Now Research — Institutional Signals API','description':'Self-service institutional signal API access. US$100,000 per month. API credentials become available after verified subscription payment.','metadata[offering]':'institutional_signals_api_v1'},'stbn-institutional-product-v1')
+ product=api('products',{'name':'Stocks to Buy Now Research — Institutional Signals API','description':'Stocks to Buy Now Research. Self-service institutional signal API access. US$100,000 per month. API credentials become available after verified subscription payment.','metadata[offering]':'institutional_signals_api_v1'},'stbn-institutional-product-v1')
  price=api('prices',{'product':product['id'],'currency':'usd','unit_amount':10000000,'recurring[interval]':'month','recurring[interval_count]':1,'lookup_key':lookup,'nickname':'Institutional Signals API — USD 100,000 / month','metadata[offering]':'institutional_signals_api_v1'},'stbn-institutional-price-v1')
 assert price['livemode'] is True and price['unit_amount']==10000000 and price['currency']=='usd' and price['recurring']['interval']=='month' and price['recurring']['interval_count']==1
-api('products/'+price['product'],{'description':'Self-service institutional signal API access. US$100,000 per month. API credentials become available after verified subscription payment.'})
+api('products/'+price['product'],{'description':'Stocks to Buy Now Research. Self-service institutional signal API access. US$100,000 per month. API credentials become available after verified subscription payment.'})
 public={k:price[k] for k in ['id','product','unit_amount','currency','livemode','lookup_key']};public['interval']='month'
 out=pathlib.Path(__file__).resolve().parents[1]/'stripe-catalog.json';out.write_text(json.dumps(public,indent=2)+'\n')
 print(json.dumps(public));print('Catalog prepared only; no customer, subscription, invoice or payment created.')
