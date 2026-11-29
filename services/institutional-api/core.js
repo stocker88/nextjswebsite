@@ -10,7 +10,8 @@ function canonical(value){if(Array.isArray(value))return '['+value.map(canonical
 function timestamp(value){if(value?.toDate)return value.toDate().toISOString();if(value instanceof Date)return value.toISOString();if(typeof value==='number'&&Number.isFinite(value)){const d=new Date(value<1e12?value*1000:value);return Number.isNaN(d.getTime())?null:d.toISOString();}return typeof value==='string'&&!Number.isNaN(Date.parse(value))?new Date(value).toISOString():null;}
 function optionLeg(leg){if(!leg||typeof leg!=='object')return null;const out={};for(const k of ['symbol','ticker','contractSymbol','expiration','expiry','type','side','action','optionType'])if(typeof leg[k]==='string')out[k]=leg[k].slice(0,100);for(const k of ['strike','premium','price','quantity'])if(numeric(leg[k])!==null)out[k]=leg[k];return Object.keys(out).length?out:null;}
 function project(collection,id,d){
- if(!d||d.status==='draft'||d.isDraft===true)return null;
+ // Community author fields are client-writable; never trust them for institutional delivery.
+ if(collection!=='stocksToBuyAnalyst'||!d||d.status==='draft'||d.isDraft===true)return null;
  const stock=collection==='stocksToBuyAnalyst';
  if(!stock){
   if(!['posts','posts_options'].includes(collection)||!ADMIN_IDS.has(d.author_user_id)||d.optionMoveReport)return null;

@@ -1,4 +1,4 @@
-import json,subprocess,urllib.request,urllib.error,pathlib,zipfile,io,time
+import sys,json,subprocess,urllib.request,urllib.error,pathlib,zipfile,io,time
 P='stocker-fcda2';LOC=f'projects/{P}/locations/us-central1';SA=P+'@appspot.gserviceaccount.com'
 token=subprocess.check_output(['gcloud','auth','print-access-token'],text=True).strip()
 def api(url,body=None,method=None):
@@ -15,6 +15,7 @@ with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
  for name in ['package.json','package-lock.json','index.js','core.js','stripe-catalog.json']:z.write(source/name,name)
 base='https://cloudfunctions.googleapis.com/v1/'
 for name,collection in [('captureInstitutionalStock','stocksToBuyAnalyst'),('captureInstitutionalOption','posts'),('captureInstitutionalOptionFeed','posts_options'),('institutionalSignalsApi',None),('institutionalAccount',None)]:
+ if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  resource=LOC+'/functions/'+name
  upload=api(base+LOC+'/functions:generateUploadUrl',{})['uploadUrl']
  urllib.request.urlopen(urllib.request.Request(upload,data=buf.getvalue(),headers={'Content-Type':'application/zip','x-goog-content-length-range':'0,104857600'},method='PUT'),timeout=90).read()
