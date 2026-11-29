@@ -1,3 +1,4 @@
+import {catalog} from './catalog';
 import type {Detail} from './earnings';
 import {predictionPath,predictionStocks} from './stock-predictions';
 export const scenarioSymbols=['NVDA','MU','SNDK','TSLA'];
@@ -37,6 +38,8 @@ export function volatility(detail:Detail|null,asOf:string):number|null{
  return Math.sqrt(returns.reduce((a,b)=>a+(b-mean)**2,0)/(returns.length-1));
 }
 export const upside2030:Record<string,number>={NVDA:400,MU:2000,SNDK:250,TSLA:1000};
+const sectorBySymbol=new Map(catalog.map(company=>[company.symbol,company.sector]));
+export function isTechnology(detail:Detail){return (detail.sector||sectorBySymbol.get(detail.symbol)||'').trim().toLowerCase()==='technology';}
 export function requiredGrowth(price:number,target:number,years:number,valuation=-3){return (Math.pow(target/price,1/years)/(1+valuation/100)-1)*100;}
 export function projection(detail:Detail|null,period:string,today:string,growth?:number,valuation=-3,scenarioIndex=1){
  const price=detail?.price,date=detail?.priceDate;
@@ -45,10 +48,15 @@ export function projection(detail:Detail|null,period:string,today:string,growth?
  if(days<=0||period==='today')return null;
  const long=days>180,sigma=volatility(detail,date),years=days/365.25;
  if(!long&&sigma===null)return null;
- const target=period==='2030'?upside2030[detail!.symbol]||null:null;
- const stretch=target?Math.ceil(target*1.25/50)*50:null;
- const defaultGrowth=target?requiredGrowth(price,target,years,-3):10;
- const growthRates=[-5,defaultGrowth,stretch?requiredGrowth(price,stretch,years,0):20];
+ const tech=long&&/^20\d\d$/.test(period)&&isTechnology(detail!);
+ const yearsTo2030=(Date.parse('2030-12-31')-Date.parse(date))/86400000/365.25;
+ // Use the same annual assumptions at every yearly horizon, anchored to 2030.
+ const techGrowth=tech&&yearsTo2030>0?requiredGrowth(price,price*6,yearsTo2030,-3):null;
+ const techStretch=tech&&yearsTo2030>0?requiredGrowth(price,price*7,yearsTo2030,0):null;
+ const target=techGrowth!==null?growthPrice(price,years,techGrowth,-3):period==='2030'?upside2030[detail!.symbol]||null:null;
+ const stretch=techStretch!==null?growthPrice(price,years,techStretch,0):target?Math.ceil(target*1.25/50)*50:null;
+ const defaultGrowth=techGrowth??(target?requiredGrowth(price,target,years,-3):10);
+ const growthRates=[-5,defaultGrowth,techStretch??(stretch?requiredGrowth(price,stretch,years,0):20)];
  const valuationRates=[-5,-3,0];
  if(growth!==undefined)growthRates[scenarioIndex]=growth;valuationRates[scenarioIndex]=valuation;
  const labels=target?['Downside illustration','Upside scenario','Stretch scenario']:scenarios.map(s=>s.name);

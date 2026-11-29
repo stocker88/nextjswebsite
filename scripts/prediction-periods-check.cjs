@@ -21,7 +21,7 @@ const urls=p.scenarioStocks.flatMap(s=>p.periods.map(h=>p.periodPath(s,h.id)));a
 assert(urls.every(u=>/^\/prediction\/.+-stock-price-prediction\/(today|tomorrow|next-week|next-month|20\d\d)\/$/.test(u)));
 console.log('Prediction periods: 36 unique routes; model math, stale/future dates, insufficient history and possible split guards passed.');
 
-for(const [symbol,target] of Object.entries(p.upside2030)){const m=p.projection({...detail,symbol},'2030','2026-11-24');assert(Math.abs(m.values[1]-target)<1e-6);assert(m.values[0]<detail.price,'Upside goal must not become a floor');assert(m.values[2]>target);assert.equal(m.labels[1],'Upside scenario');assert.equal(p.projection({...detail,symbol},'2030','2026-11-24',0,0).values[1],100);}
+for(const [symbol,target] of Object.entries(p.upside2030)){const m=p.projection({...detail,symbol},'2030','2026-11-24');assert(Math.abs(m.values[1]-(p.isTechnology({symbol})?detail.price*6:target))<1e-6);assert(m.values[0]<detail.price,'Upside goal must not become a floor');assert(m.values[2]>m.values[1]);assert.equal(m.labels[1],'Upside scenario');assert.equal(p.projection({...detail,symbol},'2030','2026-11-24',0,0).values[1],100);}
 console.log('2030 upside goals: reverse-calculated growth, independent downside, stretch and slider overrides passed.');
 
 const cache=require('../lib/prediction-cache-server.ts');
@@ -51,3 +51,23 @@ for(const index of [0,1,2]){
  assert(Math.abs(eps*multiple-adjusted.values[index])<1e-8);
 }
 console.log('All scenario controls preserve other cases; projected EPS × P/E reconciles to price.');
+
+const tech={...detail,symbol:'SNDK',sector:'Technology'};
+const tech2030=p.projection(tech,'2030','2026-11-24');
+assert(Math.abs(tech2030.values[1]-600)<1e-8);
+assert(Math.abs(tech2030.values[2]-700)<1e-8);
+for(const year of ['2027','2028','2029']){
+ const earlier=p.projection(tech,year,'2026-11-24');
+ assert(Math.abs(earlier.growthRates[1]-tech2030.growthRates[1])<1e-8);
+ assert(Math.abs(earlier.growthRates[2]-tech2030.growthRates[2])<1e-8);
+ assert(earlier.values[2]<tech2030.values[2]);
+ assert.equal(earlier.values[0],p.projection({...detail,sector:'Healthcare'},year,'2026-11-24').values[0]);
+}
+for(const period of ['next-week','next-month'])assert.deepEqual(p.projection(tech,period,'2026-11-24').values,p.projection(detail,period,'2026-11-24').values);
+const seo=require('../lib/prediction-seo.ts');
+for(const language of ['en','es','de','fr','ja','ko']){
+ const result=seo.predictionSeo('SanDisk','SNDK','2030',language,597.52);
+ assert(result.title.includes('$600'));assert(!result.description.includes('$600'));
+ assert(!seo.predictionSeo('SanDisk','SNDK','2030',language).title.includes('$'));
+}
+console.log('Technology 6x/7x endpoints, yearly compounding, unchanged downside and short horizons, and six-language rounded SEO passed.');
