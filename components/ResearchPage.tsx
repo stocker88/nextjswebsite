@@ -17,7 +17,7 @@ export default function ResearchPage({title, path, children, description = title
   const stockDirectory = /^\/stocks(?:\/page\/\d+)?(?:\?|\/?$)/.test(basePath);
   return <>
     <Head>
-      <title>{`${title} | Stocks To Buy Now Research`}</title>
+      <title>{basePath.startsWith('/prediction/')?title:`${title} | Stocks To Buy Now Research`}</title>
       <meta name="description" content={description} />
       <link key="canonical" rel="canonical" href={`https://www.stockstobuynow.ai${path}`} />
       <meta name="robots" content={noindex ? "noindex,follow" : "index,follow,max-image-preview:large"} />

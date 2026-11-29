@@ -67,7 +67,10 @@ for(const period of ['next-week','next-month'])assert.deepEqual(p.projection(tec
 const seo=require('../lib/prediction-seo.ts');
 for(const language of ['en','es','de','fr','ja','ko']){
  const result=seo.predictionSeo('SanDisk','SNDK','2030',language,597.52);
- assert(result.title.includes('$600'));assert(!result.description.includes('$600'));
+ assert(!result.title.includes('$'));assert(result.description.includes('$600'));
+ assert(!result.title.includes('Updated Daily'));
  assert(!seo.predictionSeo('SanDisk','SNDK','2030',language).title.includes('$'));
 }
 console.log('Technology 6x/7x endpoints, yearly compounding, unchanged downside and short horizons, and six-language rounded SEO passed.');
+
+assert.equal(seo.predictionSeo('Micron Technology','MU','2030','en',2500).title,'Micron Technology (MU) Stock Price Prediction 2030');
