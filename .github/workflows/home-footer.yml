@@ -22,9 +22,9 @@ jobs:
       - name: Snapshot pages that must stay unchanged
         run: |
           python3 - <<'PY'
-          import urllib.request,json,hashlib
+          import subprocess,json,hashlib
           paths=['/legal/','/research/leopold-aschenbrenner/','/prediction/nebius-n-v-nbis-stock-price-prediction/2030/']
-          json.dump({p:hashlib.sha256(urllib.request.urlopen('https://www.stockstobuynow.ai'+p).read()).hexdigest() for p in paths},open('/tmp/unchanged-pages.json','w'))
+          json.dump({p:hashlib.sha256(subprocess.check_output(['curl','--retry','3','--compressed','-fsSL','https://www.stockstobuynow.ai'+p])).hexdigest() for p in paths},open('/tmp/unchanged-pages.json','w'))
           PY
       - name: Publish only homepages and isolated assets
         env:
