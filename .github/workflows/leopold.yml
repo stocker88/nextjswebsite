@@ -1,0 +1,56 @@
+name: Publish Leopold research page only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+      - run: corepack enable && yarn install --frozen-lockfile
+      - run: node scripts/partial/leopold.cjs
+      - run: curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-before.html
+      - name: Publish only the reviewed page and its assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/partial/deploy-leopold.py
+      - name: Verify publication
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,hashlib,time
+          for route,digest in json.load(open('leopold-receipt.json'))['files'].items():
+            for attempt in range(12):
+              try:
+                b=subprocess.check_output(['curl','--compressed','-fsSL','https://www.stockstobuynow.ai'+route])
+                if hashlib.sha256(b).hexdigest()==digest:break
+              except Exception:pass
+              time.sleep(5)
+            else:raise Exception('Live verification failed: '+route)
+          b=subprocess.check_output(['curl','-fsSL','https://www.stockstobuynow.ai/'])
+          assert b==open('/tmp/home-before.html','rb').read(),'Homepage changed'
+          print('All page assets verified; homepage unchanged')
+          PY
+      - name: Submit page sitemap to Google Search Console
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+          GSC_SITEMAP_URL: https://www.stockstobuynow.ai/sitemaps/leopold-research.xml
+        run: node scripts/submit-google-news-sitemap.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: leopold-publication-receipt
+          path: |
+            leopold-receipt.json
+            leopold-before.json

@@ -51,6 +51,7 @@ export async function getServerSideProps({ res, sitemapPart }: any) {
     "/stock-market-heatmap/",
     "/options-activity/",
     "/smart-money/",
+    "/research/leopold-aschenbrenner/",
     "/insider-news/",
     "/politician-trades/",
     "/hedge-fund-activity/",

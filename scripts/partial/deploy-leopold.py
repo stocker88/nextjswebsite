@@ -1,0 +1,60 @@
+"""Add the isolated Leopold page/assets while preserving deployed modules and assets."""
+import os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
+root=pathlib.Path(__file__).resolve().parents[2]
+base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-research'
+def req(path='',data=None,ctype=None):
+ return urllib.request.urlopen(urllib.request.Request(base+path,data=data,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],**({'Content-Type':ctype} if ctype else {})}),timeout=90)
+def api(path):
+ d=json.load(req(path));assert d['success'];return d['result']
+settings=api('/settings');assert settings['bindings']==[{'type':'assets','name':'ASSETS'}],'Unexpected bindings'
+r=req();body=r.read();ctype=r.headers.get('Content-Type','');entry=r.headers.get('cf-entrypoint');parts=[]
+m=email.parser.BytesParser(policy=email.policy.default).parsebytes(('Content-Type: '+ctype+'\r\nMIME-Version: 1.0\r\n\r\n').encode()+body)
+if m.is_multipart():
+ for p in m.iter_parts():parts.append((p.get_param('name',header='content-disposition') or p.get_filename(),p.get_payload(decode=True),p.get_content_type()))
+else:entry=entry or 'previous.mjs';parts=[(entry,body,ctype.split(';')[0])]
+if not entry:
+ candidates=[n for n,b,t in parts if 'javascript' in t];assert len(candidates)==1;entry=candidates[0]
+assert entry in [n for n,b,t in parts]
+fixed=[]
+for n,b,t in parts:
+ if 'javascript' in t:
+  subprocess.run(['node','--input-type=module','--check'],input=b,check=True,capture_output=True)
+  if n==entry:assert re.search(rb'export\s*(?:default|\{[^}]*\bdefault\b)',b),'Entry has no default export'
+  t='application/javascript+module'
+ fixed.append((n,b,t))
+parts=fixed
+# Replacing this exact overlay on repeat runs avoids building wrapper chains.
+old=[b.decode() for n,b,t in parts if n=='leopold-overlay.mjs']
+if old:
+ match=re.search(r'import previous from ("[^"\n]+")',old[0]);assert match
+ entry=json.loads(match[1]).removeprefix('./')
+ parts=[p for p in parts if p[0]!='leopold-overlay.mjs' and not p[0].startswith('leopold-file-')]
+files=sorted(p for p in (root/'leopold-out').rglob('*') if p.is_file());assert files
+imports=[];routes={};receipt={}
+for i,f in enumerate(files):
+ route='/'+str(f.relative_to(root/'leopold-out'));raw=f.read_bytes()
+ if route.endswith('/index.html'):route=route.removesuffix('index.html')
+ assert route=='/research/leopold-aschenbrenner/' or route.startswith('/_leopold-assets/') or route=='/sitemaps/leopold-research.xml'
+ mime='text/html; charset=utf-8' if f.suffix=='.html' else (mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
+ name=f'leopold-file-{i}.bin';imports.append(f'import file{i} from "./{name}";');parts.append((name,gzip.compress(raw,mtime=0),'application/octet-stream'));routes[route]=[i,mime];receipt[route]=hashlib.sha256(raw).hexdigest()
+wrapper='import previous from '+json.dumps('./'+entry)+';\n'+'\n'.join(imports)+'\nconst files=['+','.join('file'+str(i) for i in range(len(files)))+'];\nconst routes='+json.dumps(routes)+''';
+export default {...previous,async fetch(request,env,ctx){
+ const url=new URL(request.url);
+ if(url.pathname==='/research/leopold-aschenbrenner'){url.pathname+='/';return Response.redirect(url.toString(),308);}
+ const item=routes[url.pathname];
+ if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:files[item[0]],{headers:{'Content-Type':item[1],'Content-Encoding':'gzip','Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});}
+ return previous.fetch(request,env,ctx);
+}};'''
+subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)
+meta={k:v for k,v in settings.items() if k in ['bindings','compatibility_date','compatibility_flags','limits','observability','placement','tail_consumers','logpush']}
+meta.update(main_module='leopold-overlay.mjs',keep_assets=True,annotations={'workers/message':'Publish reviewed Leopold research page, isolated assets and sitemap only'})
+parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('leopold-overlay.mjs',wrapper.encode(),'application/javascript+module')]
+assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
+boundary=uuid.uuid4().hex;chunks=[]
+for n,b,t in parts:
+ chunks += [('--'+boundary+'\r\nContent-Disposition: form-data; name="'+n+'"; filename="'+n+'"\r\nContent-Type: '+t+'\r\n\r\n').encode(),b,b'\r\n']
+chunks += [('--'+boundary+'--\r\n').encode()]
+old=api('/deployments');(root/'leopold-before.json').write_text(json.dumps(old))
+r=json.load(req('/versions',b''.join(chunks),'multipart/form-data; boundary='+boundary));assert r['success'];version=r['result']['id']
+r=json.load(req('/deployments',json.dumps({'strategy':'percentage','versions':[{'version_id':version,'percentage':100}]}).encode(),'application/json'));assert r['success']
+(root/'leopold-receipt.json').write_text(json.dumps({'version':version,'files':receipt},indent=2));print('Published page and its assets; preserved previous handlers, routes and static assets:',version)
