@@ -8,6 +8,7 @@ assert.equal(config.assets.directory, './out');
 assert.equal(config.assets.not_found_handling, '404-page');
 assert.equal(config.assets.html_handling, 'auto-trailing-slash');
 assert.equal(config.main, 'worker/prediction-data.mjs');
+assert.ok(config.compatibility_flags?.includes('assets_navigation_has_no_effect'), 'Browser navigation must reach packed prediction pages');
 assert.equal(config.assets.binding, 'ASSETS');
 assert.ok(!config.assets.run_worker_first, 'Existing assets must bypass Worker compute');
 let files = 0, bytes = 0;
