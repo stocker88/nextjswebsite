@@ -7,7 +7,7 @@ for(const lang of locales)for(const page of ['','login/','membership/','ultra/',
  if(lang==='ar')assert.match(html,/<html[^>]*dir="rtl"/);
  assert.ok(html.includes('https://www.stockstobuynow.ai/'+route),'canonical '+route);
  if(page)assert.match(html,/noindex/,'account route must stay private: '+route);
- else {assert.doesNotMatch(html,/<meta name="robots" content="noindex/);for(const alternate of locales)assert.ok(html.includes('hrefLang="'+alternate+'"')||html.includes('hreflang="'+alternate+'"'));}
+ else {assert.match(html,/site-header is-home/,'homepage header '+route);assert.doesNotMatch(html,/<meta name="robots" content="noindex/);for(const alternate of locales)assert.ok(html.includes('hrefLang="'+alternate+'"')||html.includes('hreflang="'+alternate+'"'));}
 }
 const sitemap=fs.readFileSync('core-languages-out/sitemaps/core-languages.xml','utf8');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,10);assert.doesNotMatch(sitemap,/login|membership|account/);

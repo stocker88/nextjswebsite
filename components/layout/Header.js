@@ -1,3 +1,4 @@
+import {englishPath,routePath} from '../../lib/localization/routes';
 import LocalizedContent from '../localization/LocalizedContent';
 import LanguageSelector from '../localization/LanguageSelector';
 import {useSiteLanguage} from '../../lib/localization/use-site-language';
@@ -29,7 +30,7 @@ export default function Header({
   const {t,language,href:localizedHref}=useSiteLanguage();
   const {user:accountUser,ready:accountReady} = useSiteAccount();
   // /s renders the same homepage for social/referral links.
-  const isHomePage = /^\/(?:es\/?|de\/?|fr\/?|ja\/?|ko\/?)?$/.test(pathname) || pathname === '/s';
+  const isHomePage = routePath(englishPath(pathname)) === '/' || pathname === '/s';
   const darkHeader = forceDark || !isHomePage;
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
