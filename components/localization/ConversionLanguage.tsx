@@ -1,5 +1,9 @@
 import {useEffect} from 'react';
 import {useRouter} from 'next/router';
-import {conversionRoutes,languageOf,languagePath,routePath,LANGUAGE_PREFERENCE_KEY} from '../../lib/localization/routes';
-import {clientLanguage} from '../../lib/localization/client-language';
-export default function ConversionLanguage(){const router=useRouter();useEffect(()=>{if(!router.isReady)return;const language=languageOf(router.asPath);if(language!=='en'){try{localStorage.setItem(LANGUAGE_PREFERENCE_KEY,language)}catch{}return;}if((conversionRoutes as readonly string[]).includes(routePath(router.asPath))){const preferred=clientLanguage();if(preferred!=='en')void router.replace(languagePath(router.asPath,preferred));}},[router.isReady,router.asPath]);return null;}
+import {conversionRoutes,languageOf,languagePath,routePath,languages,LANGUAGE_PREFERENCE_KEY,type SiteLanguage} from '../../lib/localization/routes';
+/** Follow an explicit saved choice only. A device mismatch is offered, never forced. */
+export default function ConversionLanguage(){const router=useRouter();useEffect(()=>{
+ if(!router.isReady||languageOf(router.asPath)!=='en'||!(conversionRoutes as readonly string[]).includes(routePath(router.asPath)))return;
+ let saved:string|null=null;try{saved=localStorage.getItem(LANGUAGE_PREFERENCE_KEY)}catch{}
+ if(saved&&saved!=='en'&&languages.includes(saved as SiteLanguage))void router.replace(languagePath(router.asPath,saved as SiteLanguage));
+},[router.isReady,router.asPath]);return null;}

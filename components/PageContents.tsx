@@ -2,7 +2,7 @@ import {useEffect,useState,type RefObject} from 'react';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import styles from '../styles/PageContents.module.css';
 type Entry={id:string;label:string};
-const titles={en:'On this page',es:'En esta página',de:'Auf dieser Seite',fr:'Sur cette page',ja:'このページの内容',ko:'이 페이지의 내용'};
+const titles={en:'On this page',es:'En esta página',de:'Auf dieser Seite',fr:'Sur cette page',ja:'このページの内容',ko:'이 페이지의 내용',it:'In questa pagina',pt:'Nesta página',ar:'في هذه الصفحة',hi:'इस पेज पर'};
 /** Uses the actual rendered headings, so conditional sections and translations stay in sync. */
 export default function PageContents({content,path}:{content:RefObject<HTMLElement>;path:string}){
  const {language}=useSiteLanguage();

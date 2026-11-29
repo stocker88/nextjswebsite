@@ -27,7 +27,7 @@ const Question=load('components/OnboardingQuestion.tsx').default;
 const {onboardingQuestions}=load('lib/profile-onboarding.ts');
 const {UltraMembershipView}=load('components/UltraMembershipPage.tsx');
 const base={signedIn:true,checking:false,error:'',busy:false,period:'annual',accepted:false,showApp:false,onPeriod(){},onAccepted(){},onBuy(){},onRetry(){},onApp(){}};
-for(language of ['en','es','de','fr','ja','ko']){
+for(language of ['en','es','de','fr','ja','ko','it','pt','ar','hi']){
  const html=renderToStaticMarkup(React.createElement(Checkout,{onClose(){}}));
  assert.ok(html.includes(translateText('Go deeper with Pro.',language)));
  assert.ok(html.includes(translateText('Continue to secure checkout ↗',language)));
@@ -39,4 +39,4 @@ for(language of ['en','es','de','fr','ja','ko']){
  const eligible=renderToStaticMarkup(React.createElement(UltraMembershipView,{...base,offer:{route:'stripe_switch',offersAvailable:true,membership:{status:'active',billingVerified:true,hasPro:true,hasUltra:false,ultraPurchaseEligible:true}}}));
  assert.ok(eligible.includes(translateText('Replace your Stripe Pro with Ultra',language)));assert.ok(eligible.includes(translateText('Review my Ultra upgrade →',language)));
 }
-console.log('Six-language checkout, consent, prices, signup progress and Ultra eligibility passed.');
+console.log('Ten-language checkout, consent, prices, signup progress and Ultra eligibility passed.');

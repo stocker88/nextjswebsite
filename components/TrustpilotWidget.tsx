@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 
-// Trustpilot has no Korean widget locale; retain English for that locale.
-const widgetLocales = {en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ja: 'ja-JP', ko: 'en-US'} as const;
+// Use supported Trustpilot UI locales; retain English where a locale is unavailable.
+const widgetLocales = {en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', ja: 'ja-JP', ko: 'en-US', it:'it-IT', pt:'pt-PT', ar:'en-US', hi:'en-US'} as const;
 
 interface TrustProps {
   templateId: string;
