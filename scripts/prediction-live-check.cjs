@@ -16,6 +16,7 @@ async function get(path){
   assert(!/Worker threw exception|Error 1101/.test(html),route);
   assert(html.includes('https://www.stockstobuynow.ai'+route),route+' canonical');
   const data=JSON.parse(html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)[1]);
+  assert.equal(data.buildId,'prediction-'+language+'-v1',route+' must use the current prediction service');
   assert.equal(data.props.pageProps.stock.ticker,symbol);assert.equal(data.props.pageProps.period,year);
   const title=html.match(/<title[^>]*>(.*?)<\/title>/s)[1];assert(!title.includes('$'),route+' title must stay price-free');
   const nav=JSON.parse(await get('/_next/data/'+data.buildId+route.slice(0,-1)+'.json'));assert.equal(nav.pageProps.stock.ticker,symbol);
@@ -23,5 +24,7 @@ async function get(path){
   console.log('PASS',route,'price date',data.props.pageProps.detail?.priceDate);
  }
  for(const path of assets)await get(path);
+ assert(assets.size>0,'Prediction page is missing its essential asset references');
  console.log('PASS',assets.size,'essential scripts and styles');
+ if(language==='en'){const xml=await get('/sitemaps/predictions-2035.xml');assert((xml.match(/<loc>/g)||[]).length>2700,'2035 sitemap unexpectedly incomplete');console.log('PASS English 2035 sitemap');}
 })().catch(e=>{console.error(e);process.exitCode=1});
