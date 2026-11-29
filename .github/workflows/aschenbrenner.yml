@@ -44,3 +44,13 @@ jobs:
           assert home==open('/tmp/home-before.html','rb').read(),'Homepage changed during isolated publication'
           print('Homepage unchanged; only two HTML assets deployed')
           PY
+      - name: Preserve publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aschenbrenner-publication-receipt
+          path: |
+            deployment-before.json
+            deployment-receipt.json
+            aschenbrenner-manifest.json
+          retention-days: 30

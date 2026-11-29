@@ -6,7 +6,7 @@ def api(path):
  d=json.load(req(path));assert d['success'];return d['result']
 settings=api('/settings');bindings=settings.get('bindings',[])
 assert bindings==[{'type':'assets','name':'ASSETS'}] or (len(bindings)==1 and bindings[0]['type']=='assets' and bindings[0]['name']=='ASSETS'), 'Unexpected bindings require review'
-response=req('/content');body=response.read();ctype=response.headers.get('Content-Type','');entry=response.headers.get('cf-entrypoint')
+response=req();body=response.read();ctype=response.headers.get('Content-Type','');entry=response.headers.get('cf-entrypoint')
 message=email.parser.BytesParser(policy=email.policy.default).parsebytes(('Content-Type: '+ctype+'\r\nMIME-Version: 1.0\r\n\r\n').encode()+body)
 parts=[]
 if message.is_multipart():
