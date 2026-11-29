@@ -1,0 +1,55 @@
+name: Publish six homepages only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+      - run: corepack enable && yarn install --frozen-lockfile
+      - run: node scripts/partial/home-footer.cjs
+      - name: Snapshot pages that must stay unchanged
+        run: |
+          python3 - <<'PY'
+          import urllib.request,json,hashlib
+          paths=['/legal/','/research/leopold-aschenbrenner/','/prediction/nebius-n-v-nbis-stock-price-prediction/2030/']
+          json.dump({p:hashlib.sha256(urllib.request.urlopen('https://www.stockstobuynow.ai'+p).read()).hexdigest() for p in paths},open('/tmp/unchanged-pages.json','w'))
+          PY
+      - name: Publish only homepages and isolated assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/partial/deploy-home-footer.py
+      - name: Verify publication and untouched pages
+        run: |
+          python3 - <<'PY'
+          import json,subprocess,hashlib,time
+          receipt=json.load(open('home-footer-receipt.json'))
+          for route,digest in {**receipt['files'],**json.load(open('/tmp/unchanged-pages.json'))}.items():
+            for attempt in range(8):
+              b=subprocess.check_output(['curl','--compressed','-fsSL','https://www.stockstobuynow.ai'+route])
+              if hashlib.sha256(b).hexdigest()==digest:break
+              time.sleep(5)
+            else:raise Exception('Live verification failed: '+route)
+          pdf=subprocess.check_output(['curl','-fsSL','https://www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf'])
+          assert pdf.startswith(b'%PDF-')
+          print('Verified six homepages and all assets; legal, research, prediction pages and PDF preserved')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: home-footer-publication-receipt
+          path: |
+            home-footer-receipt.json
+            home-footer-before.json
