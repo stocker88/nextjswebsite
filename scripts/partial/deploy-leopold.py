@@ -7,29 +7,17 @@ def req(path='',data=None,ctype=None):
 def api(path):
  d=json.load(req(path));assert d['success'];return d['result']
 settings=api('/settings');assert settings['bindings']==[{'type':'assets','name':'ASSETS'}],'Unexpected bindings'
-# Recover from the pinned working deployment using version-controlled handlers.
-# Cloudflare content download fails for this service; do not overwrite a newer release.
-deployments=api('/deployments');active=deployments['deployments'][0]['versions']
-assert active==[{'version_id':'844bdbe0-e183-455c-a1e2-20c7ebe1babf','percentage':100}], 'Live version changed; review before rebuilding handlers'
-parts=[(p.name,p.read_bytes(),'application/javascript+module') for p in [root/'worker/prediction-data.mjs',root/'worker/editorial-pages.mjs']]
-# The checked-in editorial HTML must match production before replacing its wrapper.
-editorial=json.loads((root/'worker/editorial-pages.mjs').read_text().removeprefix('export default ').strip().removesuffix(';'))
-for route,html in editorial.items():
- live=subprocess.check_output(['curl','--compressed','-fsSL','--retry','3','https://www.stockstobuynow.ai'+route])
- assert live==html.encode(), 'Existing editorial page differs: '+route
-pdf=json.loads((root/'data/editorial/aschenbrenner-article.json').read_text())['pdf']
-entry='preserved-pdf.mjs'
-proxy="""import previous from './prediction-data.mjs';
-const pdfPath=PDF_PATH;const pdfSource=PDF_SOURCE;
-export default {...previous,async fetch(request,env,ctx){
- if(new URL(request.url).pathname!==pdfPath)return previous.fetch(request,env,ctx);
- if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});
- const headers=new Headers();for(const k of ['Range','If-Range'])if(request.headers.has(k))headers.set(k,request.headers.get(k));
- const upstream=await fetch(pdfSource,{method:request.method,headers});
- const out=new Headers(upstream.headers);out.set('Content-Type','application/pdf');out.set('Content-Disposition','inline; filename="Situational-Awareness-Letter-5-Q3-2026.pdf"');out.set('X-Content-Type-Options','nosniff');out.set('Cache-Control','public, max-age=3600');
- return new Response(upstream.body,{status:upstream.status,headers:out});
-}};""".replace('PDF_PATH',json.dumps(pdf['path'])).replace('PDF_SOURCE',json.dumps(pdf['sourceUrl']))
-parts.append((entry,proxy.encode(),'application/javascript+module'))
+service=base.replace('/scripts/','/services/');
+service_info=json.load(urllib.request.urlopen(urllib.request.Request(service,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=60));assert service_info['success']
+environment=service_info['result']['default_environment']['environment']
+r=urllib.request.urlopen(urllib.request.Request(service+'/environments/'+environment+'/content/v2',headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=90);body=r.read();ctype=r.headers.get('Content-Type','');entry=r.headers.get('cf-entrypoint');parts=[]
+m=email.parser.BytesParser(policy=email.policy.default).parsebytes(('Content-Type: '+ctype+'\r\nMIME-Version: 1.0\r\n\r\n').encode()+body)
+if m.is_multipart():
+ for p in m.iter_parts():parts.append((p.get_param('name',header='content-disposition') or p.get_filename(),p.get_payload(decode=True),p.get_content_type()))
+else:entry=entry or 'previous.mjs';parts=[(entry,body,ctype.split(';')[0])]
+if not entry:
+ candidates=[n for n,b,t in parts if 'javascript' in t];assert len(candidates)==1;entry=candidates[0]
+assert entry in [n for n,b,t in parts]
 fixed=[]
 for n,b,t in parts:
  if 'javascript' in t or n.endswith(('.mjs','.js')):
