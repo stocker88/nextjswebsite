@@ -7,6 +7,7 @@ import Logo from './partials/Logo';
 import FooterNav from './partials/FooterNav';
 import Link from 'next/link';
 import Container from 'components/container'
+import SocialLinks from './partials/SocialLinks';
 
 const propTypes = {
   topOuterDivider: PropTypes.bool,
@@ -29,6 +30,7 @@ const Footer = ({
   return (
     <LocalizedContent><footer
       {...props}
+      id="site-footer"
       className="professional-footer"
     >
     <Container>
@@ -36,6 +38,7 @@ const Footer = ({
         <div className="footer-brand-block">
           <strong>Stocks To Buy Now Research</strong>
           <span>{t("Market insights, signals and investor education.")}</span>
+          <SocialLinks />
         </div>
 
         <div className="footer-link-block">
@@ -58,8 +61,8 @@ const Footer = ({
         </div>
       </div>
       <div className="footer-disclosure" style={{padding:'24px 0',fontSize:14,lineHeight:1.7}}>
-        <p>{t('Founded by')} <Link href={href("/authors/aness-hussein-ali/")}>Aness Hussein Ali</Link>. {t('Stocks To Buy Now Research provides investment research tools and educational content. Investing involves loss of capital; options can lose their entire premium.')} </p>
-        <p>{t('Education and examination history do not establish current professional registration or regulatory approval of this platform.')} <Link href={href("/methodology/")}>{t("Read our methodology and limitations")}</Link>.</p>
+        <p>{t('Founded by')} <Link href={href("/authors/aness-hussein-ali/")}>Aness Hussein Ali</Link>. {t('Stocks To Buy Now Research provides investment research tools and educational content.')} </p>
+        <p><Link href={href("/methodology/")}>{t("Read our methodology and limitations")}</Link>.</p>
       </div>
       <div className="footer-bottom-line">
         <span>© {new Date().getFullYear()} Stocks To Buy Now Research</span>
