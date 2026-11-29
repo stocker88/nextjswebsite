@@ -1,0 +1,26 @@
+name: Prediction production health
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */8 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: prediction-production-health
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check public navigation across all languages
+        run: node scripts/navigation-routing-check.cjs https://www.stockstobuynow.ai
+      - name: Check prediction content, navigation data and essential assets
+        run: |
+          for language in en es fr de ja ko; do
+            node scripts/prediction-live-check.cjs https://www.stockstobuynow.ai "$language"
+          done

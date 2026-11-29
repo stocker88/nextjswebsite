@@ -35,3 +35,6 @@ public/comparison-data/
 # Isolated phased legal build
 .legal-build/
 legal-out/
+.prediction-build-*/
+prediction-out/
+wrangler.predictions.generated.json
