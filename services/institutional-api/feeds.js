@@ -2,7 +2,9 @@
 const {project,canonical}=require('./core');
 const CATALOG=[
  ['stock_research','primary','Stocks & Options · stock research','enabled','Published stock ideas. A stock idea does not imply a specific option contract.'],
- ['long_option','primary','Long options','pending','Separate long-option contract feed requires a verified publisher source.'],
+ ['index_inclusion','primary','Index inclusion candidates','enabled','Reviewed index-inclusion candidate research, not confirmed index admission.'],
+ ['hedge_fund_signal','primary','Hedge-fund stock signals','enabled','Published stock research based on fund holdings changes; separate from general fund disclosures.'],
+ ['long_option','primary','Long options','pending','The three Options Prediction choices: Ambitious, High Risk and Speculative. Verified contract publication is not connected yet.'],
  ['admin_stock','primary','Admin Insights · stocks','pending','Admin stock posts and replies require verified publisher records.'],
  ['admin_option','primary','Admin Insights · options','pending','Admin option posts and replies require verified publisher records.'],
  ['ultra_option','primary','Ultra Options','enabled','Published Ultra contracts, premiums, expiries and research.'],
@@ -29,13 +31,20 @@ function projections(source,id,d){
   if(d.channel!=='ultra'||d.assetType!=='option'||!symbols([d.symbol]).length||!['call','put'].includes(d.side))return [];
   return [base('ultra_option','ultra:'+id,{asset_class:'options',symbols:symbols([d.symbol]),title:str(d.title,500),research:str(d.body),published_at:ts(d.createdAt),updated_at:ts(d.updatedAt),reference_price:num(d.entrySpot),premium_status:str(d.premiumStatus,50)||'recorded',option_legs:[{symbol:d.symbol,type:d.side,strike:num(d.strike),premium:d.premiumStatus==='pending'?null:num(d.premium),expiry:str(d.expiry,10)}],calendar_event:d.calendarEvent?pick(d.calendarEvent,['kind','date','title']):null})];
  }
+ if(source==='indexCandidates'){
+  const r=d.report;
+  if(d.reviewed!==true||d.isMuted===true||d.isCurrent===false||d.researchSource!=='index-candidates-v1'||!r||r.id!==id||!symbols([r.symbol]).length||!r.title||!r.text)return [];
+  return [base('index_inclusion','indexCandidates:'+id,{symbols:symbols([r.symbol]),title:str(r.title,500),research:str(r.text),published_at:ts(d.reviewedAt),as_of:ts(r.asOf),candidate_status:'candidate',company_name:str(r.companyName,200),market_cap:num(r.marketCap),indexes:(Array.isArray(r.indexes)?r.indexes:[]).slice(0,20).map(v=>typeof v==='string'?str(v,200):pick(v,['id','name','index','status','reason','score','eligible','announcementDate','effectiveDate'])),sources:(r.sources||[]).slice(0,100).map(v=>typeof v==='string'?{url:str(v,2000)}:pick(v,['title','url']))})];
+ }
  // Rumor collection is client-writable in current live rules; fail closed.
  if(source==='rumors')return [];
  if(source==='smartMoney'){
   if(d.status!=='published'||d.noActivity===true)return [];
   const map={insiders:'insider_activity',funds:'fund_activity',politicians:'politician_activity',insider_buys:'insider_activity',insider_sales:'insider_activity',fund_activity:'fund_activity',politician_activity:'politician_activity'};
   const category=map[d.signalCategory]||map[d.kind];if(!category)return [];
-  return [base(category,'smartMoney:'+id,{symbols:symbols(d.symbols),title:str(d.title,500),research:[str(d.summary),...(d.sections||[]).slice(0,20).map(s=>[str(s.heading,200),str(s.text,5000)].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n').slice(0,24000),published_at:ts(d.publishedAt),updated_at:ts(d.updatedAt),disclosures:(d.rows||[]).slice(0,100).map(r=>pick(r,['symbol','company','investor','role','action','eventDate','filedDate','period','amount','value','shares','previousShares','changeShares','weight','securityType','sourceUrl'])),sources:(d.sources||[]).slice(0,100).map(s=>pick(s,['title','url']))})];
+  const output=[base(category,'smartMoney:'+id,{symbols:symbols(d.symbols),title:str(d.title,500),research:[str(d.summary),...(d.sections||[]).slice(0,20).map(s=>[str(s.heading,200),str(s.text,5000)].filter(Boolean).join('\n'))].filter(Boolean).join('\n\n').slice(0,24000),published_at:ts(d.publishedAt),updated_at:ts(d.updatedAt),disclosures:(d.rows||[]).slice(0,100).map(r=>pick(r,['symbol','company','investor','role','action','eventDate','filedDate','period','amount','value','shares','previousShares','changeShares','weight','securityType','sourceUrl'])),sources:(d.sources||[]).slice(0,100).map(s=>pick(s,['title','url']))})];
+  if(d.signalCategory==='funds'&&d.signal&&d.kind==='fund_activity')output.push({...output[0],id:'hedgeFundSignal:'+id,category:'hedge_fund_signal',group:'primary',disclosure_signal:pick(d.signal,['label','investors','records','filedDate'])});
+  return output;
  }
  if(source==='earnings'){
   let values;try{values=typeof d.aiEarnings==='string'?JSON.parse(d.aiEarnings):d.aiEarnings}catch{return []}if(!values||Array.isArray(values))return [];

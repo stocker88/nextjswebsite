@@ -4,6 +4,7 @@ admin.initializeApp();const db=admin.firestore();
 const {ROOT,POLICY,sha,canonical,project,cursor,paidSubscription,newKey,limit}=require('./core');
 const catalog=require('./stripe-catalog.json');
 const {CATALOG,changes,filters,pageEvents}=require('./feeds');
+const {calendar}=require('./calendar');
 const root=db.doc(ROOT),site='https://www.stockstobuynow.ai',endpoint='/institutional-api/';
 const fail=(code,message)=>{throw new functions.https.HttpsError(code,message)};
 async function stripe(path,method='GET',fields,idem){
@@ -40,6 +41,7 @@ async function capture(collection,change,context){
  }
 }
 const trigger=(source,path=source+'/{id}')=>functions.runWith({timeoutSeconds:540,memory:'512MB',maxInstances:3,failurePolicy:true}).firestore.document(path).onWrite((change,context)=>capture(source,change,context));
+exports.captureInstitutionalIndex=trigger('indexCandidates','indexcandidatesposts/{id}');
 exports.captureInstitutionalStock=trigger('stocksToBuyAnalyst');
 // Legacy community sources remain rejected, including forged admin author labels.
 exports.captureInstitutionalOption=trigger('posts');
@@ -53,7 +55,7 @@ const runtime={secrets:['firestore-stripe-payments-STRIPE_API_KEY'],timeoutSecon
 exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async(req,res)=>{
  res.set({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
  if(req.method!=='GET')return res.status(405).json({error:'method_not_allowed'});
- if(!['/v1/events','/v1/events/','/v1/catalog','/v1/catalog/'].includes(req.path))return res.status(404).json({error:'not_found'});
+ if(!['/v1/events','/v1/events/','/v1/catalog','/v1/catalog/','/v1/calendar','/v1/calendar/'].includes(req.path))return res.status(404).json({error:'not_found'});
  try{
   const token=(req.headers.authorization||'').match(/^Bearer (stbn_live_[a-f0-9]{64})$/)?.[1];
   if(!token)return res.status(401).json({error:'invalid_api_key'});
@@ -69,6 +71,7 @@ exports.institutionalSignalsApi=functions.runWith(runtime).https.onRequest(async
   const org=await getOrg(key.uid),subscription=await verified(key.uid,org);
   if(!subscription)return res.status(403).json({error:'active_paid_subscription_required'});
   if(req.path.replace(/\/$/,'')==='/v1/catalog')return res.json({schema_version:'1',categories:CATALOG,delivery:'rest_polling',poll_interval_seconds:5,max_page_size:100});
+  if(req.path.replace(/\/$/,'')==='/v1/calendar')return res.json(calendar(req.query));
   const selection=filters(req.query),after=cursor(req.query.after,org.fromSequence||0),count=limit(req.query.limit);
   // Scan a bounded ordered page so any combination of filters needs no new index.
   const docs=await root.collection('events').orderBy('sequence').startAfter(after).limit(501).get();

@@ -7,11 +7,25 @@
     "description": "Published stock ideas. A stock idea does not imply a specific option contract."
   },
   {
+    "id": "index_inclusion",
+    "group": "primary",
+    "label": "Index inclusion candidates",
+    "status": "enabled",
+    "description": "Reviewed index-inclusion candidate research, not confirmed index admission."
+  },
+  {
+    "id": "hedge_fund_signal",
+    "group": "primary",
+    "label": "Hedge-fund stock signals",
+    "status": "enabled",
+    "description": "Published stock research based on fund holdings changes; separate from general fund disclosures."
+  },
+  {
     "id": "long_option",
     "group": "primary",
     "label": "Long options",
     "status": "pending",
-    "description": "Separate long-option contract feed requires a verified publisher source."
+    "description": "The three Options Prediction choices: Ambitious, High Risk and Speculative. Verified contract publication is not connected yet."
   },
   {
     "id": "admin_stock",

@@ -1,6 +1,6 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {projections,changes,filters,pageEvents,CATALOG}=require('../feeds');
-test('feed catalog and strict filters distinguish connected from pending sources',()=>{assert.equal(CATALOG.filter(x=>x.status==='enabled').length,7);for(const q of [{categories:'wrong'},{categories:'admin_option'},{symbols:'X/secret'},{categories:['stock_research']},{group:'pro'}])assert.throws(()=>filters(q));assert.deepEqual(filters({categories:'ultra_option,stock_research',symbols:'mu,MU'}).symbols,['MU']);});
+test('feed catalog and strict filters distinguish connected from pending sources',()=>{assert.equal(CATALOG.filter(x=>x.status==='enabled').length,9);for(const q of [{categories:'wrong'},{categories:'admin_option'},{symbols:'X/secret'},{categories:['stock_research']},{group:'pro'}])assert.throws(()=>filters(q));assert.deepEqual(filters({categories:'ultra_option,stock_research',symbols:'mu,MU'}).symbols,['MU']);});
 test('Ultra contract fields are structured and pending premium is never executable price',()=>{const d={channel:'ultra',assetType:'option',symbol:'MU',side:'call',strike:100,premium:7,expiry:'2027-01-15',body:'research',createdAt:1700000000000,premiumStatus:'pending',authorId:'private',pushToken:'secret'};const [s]=projections('ultra','a',d);assert.equal(s.option_legs[0].premium,null);assert.equal(s.category,'ultra_option');assert(!JSON.stringify(s).includes('private'));assert.equal(projections('posts','a',{...d,isOptionSignal:true}).length,0);assert.equal(projections('ultra','a',{...d,isDraft:true}).length,0);});
 test('earnings table becomes independent ticker events, with explicit percent unit',()=>{const old={aiEarnings:'{"MU":5,"NVDA":3}',dateUnix:1700000000};const next={...old,aiEarnings:'{"MU":6,"MSFT":4}'};const d=changes('earnings','current',old,next);assert.equal(d.length,3);assert.equal(d.find(x=>x.after?.symbols[0]==='MU').after.estimated_eps_surprise_pct,6);assert(d.some(x=>x.before?.symbols[0]==='NVDA'&&!x.after));});
 test('each Smart Money disclosure category has its own filter and no account data',()=>{for(const [kind,expected] of [['insider_buys','insider_activity'],['fund_activity','fund_activity'],['politician_activity','politician_activity']]){const [s]=projections('smartMoney','a',{status:'published',kind,symbols:['MU'],rows:[{investor:'Public filer',symbol:'MU',uid:'private',pushToken:'secret'}]});assert.equal(s.category,expected);assert(!JSON.stringify(s).includes('secret'));}assert.equal(projections('smartMoney','a',{status:'draft'}).length,0);});
@@ -8,3 +8,20 @@ test('filtered pagination advances across nonmatches and never skips matches aft
 test('removals and category changes match previous routing as well as current routing',()=>{const e={sequence:1,cursor:'1',id:'x',categories:['insider_activity','fund_activity'],symbols:['MU','NVDA'],signal:{category:'fund_activity',symbols:['NVDA']}};assert.equal(pageEvents([e],0,100,filters({categories:'insider_activity',symbols:'MU'})).data.length,1);});
 test('published category documentation matches the runtime catalog',()=>{assert.deepEqual(require('../../../public/institutional-api/categories.json'),CATALOG);assert.deepEqual(require('../../../data/institutional-categories.json'),CATALOG)});
 test('unavailable source reports do not fabricate mass removals',()=>{assert.deepEqual(changes('unusual','current',{version:1,status:'ready',candidates:[{id:'c',symbol:'MU'}]},{status:'unavailable'}),[]);assert.deepEqual(changes('earnings','current',{aiEarnings:'{"MU":3}'},{aiEarnings:'broken'}),[]);assert.deepEqual(projections('rumors','fake',{title:'Fake',tickers:['MU']}),[])});
+test('index research requires reviewed protected records and respects withdrawal',()=>{
+ const d={reviewed:true,reviewedAt:1700000000000,researchSource:'index-candidates-v1',report:{id:'a',symbol:'MU',title:'Candidate research',text:'Evidence',indexes:['S&P 500'],sources:[{url:'https://example.com'}]}};
+ const [s]=projections('indexCandidates','a',d);assert.equal(s.category,'index_inclusion');assert.equal(s.candidate_status,'candidate');
+ for(const override of [{reviewed:false},{isMuted:true},{isCurrent:false},{isDeleted:true}])assert.equal(projections('indexCandidates','a',{...d,...override}).length,0);
+ assert.equal(changes('indexCandidates','a',d,{...d,isMuted:true})[0].after,null);
+ assert.equal(projections('posts','a',d).length,0);
+});
+test('fund signals have a separate query without dropping the existing fund disclosure feed',()=>{
+ const d={status:'published',kind:'fund_activity',signalCategory:'funds',symbols:['MU'],signal:{label:'Fund additions',investors:2,records:3,filedDate:'2026-11-12',private:'secret'}};
+ const a=projections('smartMoney','a',d);assert.deepEqual(a.map(x=>x.category),['fund_activity','hedge_fund_signal']);assert.notEqual(a[0].id,a[1].id);assert(!JSON.stringify(a).includes('secret'));
+ assert.equal(projections('smartMoney','a',{...d,signal:undefined}).length,1);
+});
+test('calendar supports independent index/date queries and identifies saved coverage',()=>{
+ const {calendar}=require('../calendar');const c=calendar({category:'indices',from:'2026-11-01',to:'2027-03-31'});
+ assert(c.data.length>0);assert(c.data.every(e=>e.category==='indices'&&e.date>='2026-11-01'));assert.equal(c.basis,'saved_app_schedule');assert(c.checked);
+ for(const q of [{category:'invalid'},{from:'2026-02-30'},{from:'2026-12-01',to:'2026-11-01'}])assert.throws(()=>calendar(q));
+});

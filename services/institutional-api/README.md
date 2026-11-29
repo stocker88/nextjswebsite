@@ -41,3 +41,15 @@ Seven categories are connected. Each source change is projected into safe per-it
 Queries support `categories`, `symbols`, `group`; omitted filters receive all connected categories. The server scans up to 500 ordered events and advances the cursor across nonmatches, avoiding combinatorial indexes and stalled filtered cursors. Category/ticker routing includes before-and-after labels to deliver reclassifications to previous subscribers. Catalog access is authenticated and billing-checked like events. Legacy untyped events are stock research for filtering. Rate limits are unchanged.
 
 Run `node --test services/institutional-api/test/*.test.js`. Keep runtime catalog, `data/institutional-categories.json` and the downloadable categories JSON synchronized; tests enforce this. The isolated website build publishes just the API page and its docs. Targeted backend deployment names are passed as arguments to `scripts/deploy.py`.
+
+### Long-option app source traced
+
+The stock signal’s `shared_graph.dart::_openOptionsAnalysis` opens `OptionsPage` for its ticker. The three presets in `options_page.dart` are Ambitious, High Risk and Speculative. Default calls use strike = cached stock price × 0.9, × 1.0 and × 1.3 respectively. The first two use the third Friday three calendar months ahead; Speculative uses the device date + 7 days. These are editable client-side setup values, not a saved set of exchange-listed contracts. Premium starts blank. The admin-only draft action separately resolves the closest quoted contract through `adminUltraDraftQuote`; it does not publish all three automatically.
+
+Keep `long_option` pending until a protected publisher persists the resolved three alternatives with contract identifiers, premiums and their quote basis, as-of time, profile labels and parent stock signal. Do not emit theoretical strikes as listed contracts or treat three alternative profiles as three legs of one order.
+
+## Index, fund-signal and calendar release
+
+`captureInstitutionalIndex` reads protected `indexcandidatesposts/{id}`. Require reviewed, current, non-muted reports with matching identity. Hidden or withdrawn records yield removals. The existing Smart Money capture emits an additional `hedge_fund_signal` only for published fund signal articles with structured signal metadata; ordinary fund disclosure articles stay `fund_activity`. Nine event categories are connected.
+
+`GET /v1/calendar` uses the same bearer/paid/rate checks as events. `market-calendar.json` is the app’s matching saved schedule from backend `src/autoreplies/marketCalendarSnapshot.json`, also represented in Flutter `config/market_events.dart`. Keep these synchronized when calendar schedules change and deploy the API function. It is deliberately labelled saved with coverage/checked dates, not live. No publisher notifications, app access rules or visibility changed.

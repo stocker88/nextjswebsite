@@ -12,9 +12,9 @@ if b is None:b={'role':'roles/secretmanager.secretAccessor','members':[]};p.setd
 if member not in b['members']:b['members'].append(member);api(secret+':setIamPolicy',{'policy':p});print('Runtime secret access configured.',flush=True)
 source=pathlib.Path(__file__).resolve().parents[1];buf=io.BytesIO()
 with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
- for name in ['package.json','package-lock.json','index.js','core.js','feeds.js','stripe-catalog.json']:z.write(source/name,name)
+ for name in ['package.json','package-lock.json','index.js','core.js','feeds.js','calendar.js','market-calendar.json','stripe-catalog.json']:z.write(source/name,name)
 base='https://cloudfunctions.googleapis.com/v1/'
-for name,collection in [('captureInstitutionalStock','stocksToBuyAnalyst'),('captureInstitutionalOption','posts'),('captureInstitutionalOptionFeed','posts_options'),('captureInstitutionalUltra','ultra/{id}'),('captureInstitutionalSmartMoney','adminMarketRecaps/smartMoney/articles/{id}'),('captureInstitutionalEarnings','adminSignalSources/earningsPrediction/snapshots/lastGood'),('captureInstitutionalUnusual','optionsActivity/intelligence'),('institutionalSignalsApi',None),('institutionalAccount',None)]:
+for name,collection in [('captureInstitutionalIndex','indexcandidatesposts/{id}'),('captureInstitutionalStock','stocksToBuyAnalyst'),('captureInstitutionalOption','posts'),('captureInstitutionalOptionFeed','posts_options'),('captureInstitutionalUltra','ultra/{id}'),('captureInstitutionalSmartMoney','adminMarketRecaps/smartMoney/articles/{id}'),('captureInstitutionalEarnings','adminSignalSources/earningsPrediction/snapshots/lastGood'),('captureInstitutionalUnusual','optionsActivity/intelligence'),('institutionalSignalsApi',None),('institutionalAccount',None)]:
  if len(sys.argv)>1 and name not in sys.argv[1:]:continue
  resource=LOC+'/functions/'+name
  upload=api(base+LOC+'/functions:generateUploadUrl',{})['uploadUrl']

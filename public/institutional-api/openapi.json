@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Stocks to Buy Now Research Institutional Signals API",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Paid REST event feed. Filter connected categories independently or together. See README.md for cursor recovery and category field semantics."
   },
   "servers": [
@@ -409,6 +409,64 @@
           },
           "503": {
             "description": "Temporarily unavailable"
+          }
+        }
+      }
+    },
+    "/v1/calendar": {
+      "get": {
+        "summary": "Read the saved app market calendar",
+        "description": "Paid access required. Saved schedule, not a live feed. Returns coverage and checked dates. No cursor.",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "indices",
+                "macro",
+                "fed",
+                "filings",
+                "trading"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Calendar: schema_version, basis, checked, coverage, categories, data"
+          },
+          "400": {
+            "description": "Invalid filter"
+          },
+          "401": {
+            "description": "Invalid API key"
+          },
+          "403": {
+            "description": "Active paid subscription required"
+          },
+          "429": {
+            "description": "Rate limited"
+          },
+          "503": {
+            "description": "Service unavailable"
           }
         }
       }
