@@ -52,6 +52,7 @@ export async function getServerSideProps({ res, sitemapPart }: any) {
     "/options-activity/",
     "/smart-money/",
     "/research/leopold-aschenbrenner/",
+    "/research/has-the-sp-500-ever-lost-money-over-20-years/",
     "/insider-news/",
     "/politician-trades/",
     "/hedge-fund-activity/",

@@ -1,0 +1,427 @@
+{
+  "source": "https://shillerdata.com/",
+  "workbookSha256": "89c5c210ae1ddd9b22bd2ad1d732ace653675060babf29891d7bd54526f506d7",
+  "retrieved": "2026-11-29",
+  "firstMonth": "1871-01",
+  "lastMonth": "2025-12",
+  "longHistory": [
+    {
+      "years": 5,
+      "count": 1800,
+      "price": {
+        "losses": 525,
+        "worst": {
+          "start": "1929-09",
+          "end": "1934-09",
+          "cumulative": -0.71629392971246,
+          "annualized": -0.22272674282817573
+        },
+        "best": {
+          "start": "1924-09",
+          "end": "1929-09",
+          "cumulative": 2.383783783783784,
+          "annualized": 0.2760876951968816
+        },
+        "medianAnnualized": 0.0499771899769913
+      },
+      "total": {
+        "losses": 185,
+        "worst": {
+          "start": "1929-09",
+          "end": "1934-09",
+          "cumulative": -0.6133967937538491,
+          "annualized": -0.17309981271149566
+        },
+        "best": {
+          "start": "1924-09",
+          "end": "1929-09",
+          "cumulative": 3.265377693173659,
+          "annualized": 0.33656935290957946
+        },
+        "medianAnnualized": 0.09763960212939404
+      },
+      "real": {
+        "losses": 337,
+        "worst": {
+          "start": "1929-09",
+          "end": "1934-09",
+          "cumulative": -0.5082179802898227,
+          "annualized": -0.13233010504444642
+        },
+        "best": {
+          "start": "1924-09",
+          "end": "1929-09",
+          "cumulative": 3.216066968397085,
+          "annualized": 0.333464628650308
+        },
+        "medianAnnualized": 0.07370461525517302
+      }
+    },
+    {
+      "years": 10,
+      "count": 1740,
+      "price": {
+        "losses": 330,
+        "worst": {
+          "start": "1929-08",
+          "end": "1939-08",
+          "cumulative": -0.6166112956810632,
+          "annualized": -0.09141841296554598
+        },
+        "best": {
+          "start": "1990-09",
+          "end": "2000-09",
+          "cumulative": 3.6544180590342723,
+          "annualized": 0.16623625663515562
+        },
+        "medianAnnualized": 0.04418382823186595
+      },
+      "total": {
+        "losses": 51,
+        "worst": {
+          "start": "1929-08",
+          "end": "1939-08",
+          "cumulative": -0.33664315409201706,
+          "annualized": -0.04021331318669408
+        },
+        "best": {
+          "start": "1949-06",
+          "end": "1959-06",
+          "cumulative": 5.823847115709682,
+          "annualized": 0.211721820910995
+        },
+        "medianAnnualized": 0.08714516631865332
+      },
+      "real": {
+        "losses": 193,
+        "worst": {
+          "start": "1999-03",
+          "end": "2009-03",
+          "cumulative": -0.45700752794314314,
+          "annualized": -0.05923883583466549
+        },
+        "best": {
+          "start": "1920-05",
+          "end": "1930-05",
+          "cumulative": 5.170334199648406,
+          "annualized": 0.19958456398027846
+        },
+        "medianAnnualized": 0.07012120002100586
+      }
+    },
+    {
+      "years": 20,
+      "count": 1620,
+      "price": {
+        "losses": 107,
+        "worst": {
+          "start": "1929-09",
+          "end": "1949-09",
+          "cumulative": -0.505111821086262,
+          "annualized": -0.034559854357983366
+        },
+        "best": {
+          "start": "1980-04",
+          "end": "2000-04",
+          "cumulative": 13.187961165048543,
+          "annualized": 0.14181567181370736
+        },
+        "medianAnnualized": 0.04086965812278198
+      },
+      "total": {
+        "losses": 0,
+        "worst": {
+          "start": "1929-09",
+          "end": "1949-09",
+          "cumulative": 0.4999907948335498,
+          "annualized": 0.020479840525550852
+        },
+        "best": {
+          "start": "1980-04",
+          "end": "2000-04",
+          "cumulative": 26.154255334442396,
+          "annualized": 0.1794835679703759
+        },
+        "medianAnnualized": 0.08146742683115915
+      },
+      "real": {
+        "losses": 1,
+        "worst": {
+          "start": "1901-06",
+          "end": "1921-06",
+          "cumulative": -0.04328923618449265,
+          "annualized": -0.0022102620345703095
+        },
+        "best": {
+          "start": "1980-04",
+          "end": "2000-04",
+          "cumulative": 11.840015657266981,
+          "annualized": 0.13613065385710477
+        },
+        "medianAnnualized": 0.06812573070637462
+      }
+    },
+    {
+      "years": 30,
+      "count": 1500,
+      "price": {
+        "losses": 27,
+        "worst": {
+          "start": "1902-06",
+          "end": "1932-06",
+          "cumulative": -0.43281807372175984,
+          "annualized": -0.018724973636172315
+        },
+        "best": {
+          "start": "1970-07",
+          "end": "2000-07",
+          "cumulative": 18.45324881141046,
+          "annualized": 0.10399321610550105
+        },
+        "medianAnnualized": 0.0542897035229305
+      },
+      "total": {
+        "losses": 0,
+        "worst": {
+          "start": "1902-06",
+          "end": "1932-06",
+          "cumulative": 1.9189387034100989,
+          "annualized": 0.03635249946689556
+        },
+        "best": {
+          "start": "1970-07",
+          "end": "2000-07",
+          "cumulative": 54.42146706973101,
+          "annualized": 0.14320101294901577
+        },
+        "medianAnnualized": 0.09924375907300398
+      },
+      "real": {
+        "losses": 0,
+        "worst": {
+          "start": "1902-06",
+          "end": "1932-06",
+          "cumulative": 0.7561953640986707,
+          "annualized": 0.018948953352334597
+        },
+        "best": {
+          "start": "1932-06",
+          "end": "1962-06",
+          "cumulative": 22.8644573960375,
+          "annualized": 0.11153988804714188
+        },
+        "medianAnnualized": 0.06764180658835817
+      }
+    }
+  ],
+  "sinceLaunch": [
+    {
+      "years": 5,
+      "count": 766,
+      "price": {
+        "losses": 137,
+        "worst": {
+          "start": "2004-03",
+          "end": "2009-03",
+          "cumulative": -0.3263848111176355,
+          "annualized": -0.07597786638492166
+        },
+        "best": {
+          "start": "1994-12",
+          "end": "1999-12",
+          "cumulative": 2.138645400821635,
+          "annualized": 0.25703812734593123
+        },
+        "medianAnnualized": 0.08355131229930957
+      },
+      "total": {
+        "losses": 65,
+        "worst": {
+          "start": "2004-03",
+          "end": "2009-03",
+          "cumulative": -0.2568096035925529,
+          "annualized": -0.0576331121672633
+        },
+        "best": {
+          "start": "1982-08",
+          "end": "1987-08",
+          "cumulative": 2.6718769289213142,
+          "annualized": 0.2971124364689728
+        },
+        "medianAnnualized": 0.11284296455120968
+      },
+      "real": {
+        "losses": 189,
+        "worst": {
+          "start": "1969-09",
+          "end": "1974-09",
+          "cumulative": -0.3754236683463773,
+          "annualized": -0.08984134243110509
+        },
+        "best": {
+          "start": "1982-08",
+          "end": "1987-08",
+          "cumulative": 2.135859929681927,
+          "annualized": 0.2568149299713691
+        },
+        "medianAnnualized": 0.07670205221949877
+      }
+    },
+    {
+      "years": 10,
+      "count": 706,
+      "price": {
+        "losses": 59,
+        "worst": {
+          "start": "1999-03",
+          "end": "2009-03",
+          "cumulative": -0.40925830563487986,
+          "annualized": -0.05127627239903232
+        },
+        "best": {
+          "start": "1990-09",
+          "end": "2000-09",
+          "cumulative": 3.6544180590342723,
+          "annualized": 0.16623625663515562
+        },
+        "medianAnnualized": 0.07493609078211216
+      },
+      "total": {
+        "losses": 23,
+        "worst": {
+          "start": "1999-03",
+          "end": "2009-03",
+          "cumulative": -0.30000372279550314,
+          "annualized": -0.03503941807467137
+        },
+        "best": {
+          "start": "1990-09",
+          "end": "2000-09",
+          "cumulative": 4.8396283463478,
+          "annualized": 0.1929947179246525
+        },
+        "medianAnnualized": 0.10319749275140178
+      },
+      "real": {
+        "losses": 126,
+        "worst": {
+          "start": "1999-03",
+          "end": "2009-03",
+          "cumulative": -0.45700752794314314,
+          "annualized": -0.05923883583466549
+        },
+        "best": {
+          "start": "1990-09",
+          "end": "2000-09",
+          "cumulative": 3.4612474470947205,
+          "annualized": 0.1613032227149107
+        },
+        "medianAnnualized": 0.06802516362457223
+      }
+    },
+    {
+      "years": 20,
+      "count": 586,
+      "price": {
+        "losses": 0,
+        "worst": {
+          "start": "1962-03",
+          "end": "1982-03",
+          "cumulative": 0.5763266467491819,
+          "annualized": 0.023015728425484383
+        },
+        "best": {
+          "start": "1980-04",
+          "end": "2000-04",
+          "cumulative": 13.187961165048543,
+          "annualized": 0.14181567181370736
+        },
+        "medianAnnualized": 0.0682111134041904
+      },
+      "total": {
+        "losses": 0,
+        "worst": {
+          "start": "2000-03",
+          "end": "2020-03",
+          "cumulative": 1.688266304449101,
+          "annualized": 0.05068761836659785
+        },
+        "best": {
+          "start": "1980-04",
+          "end": "2000-04",
+          "cumulative": 26.154255334442396,
+          "annualized": 0.1794835679703759
+        },
+        "medianAnnualized": 0.09687997413261917
+      },
+      "real": {
+        "losses": 0,
+        "worst": {
+          "start": "1962-03",
+          "end": "1982-03",
+          "cumulative": 0.07210547951018409,
+          "annualized": 0.0034872891367894177
+        },
+        "best": {
+          "start": "1980-04",
+          "end": "2000-04",
+          "cumulative": 11.840015657266981,
+          "annualized": 0.13613065385710477
+        },
+        "medianAnnualized": 0.05761070734058704
+      }
+    },
+    {
+      "years": 30,
+      "count": 466,
+      "price": {
+        "losses": 0,
+        "worst": {
+          "start": "1959-01",
+          "end": "1989-01",
+          "cumulative": 4.131247752606976,
+          "annualized": 0.0560247563697458
+        },
+        "best": {
+          "start": "1970-07",
+          "end": "2000-07",
+          "cumulative": 18.45324881141046,
+          "annualized": 0.10399321610550105
+        },
+        "medianAnnualized": 0.07959235241526574
+      },
+      "total": {
+        "losses": 0,
+        "worst": {
+          "start": "1987-08",
+          "end": "2017-08",
+          "cumulative": 13.354285680624903,
+          "annualized": 0.09286383071982596
+        },
+        "best": {
+          "start": "1970-07",
+          "end": "2000-07",
+          "cumulative": 54.42146706973101,
+          "annualized": 0.14320101294901577
+        },
+        "medianAnnualized": 0.10734720923644603
+      },
+      "real": {
+        "losses": 0,
+        "worst": {
+          "start": "1965-01",
+          "end": "1995-01",
+          "cumulative": 2.466088005937331,
+          "annualized": 0.04230459618095894
+        },
+        "best": {
+          "start": "1974-12",
+          "end": "2004-12",
+          "cumulative": 11.808558499160538,
+          "annualized": 0.08872118859762423
+        },
+        "medianAnnualized": 0.07173292234152095
+      }
+    }
+  ]
+}

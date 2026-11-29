@@ -38,3 +38,9 @@ legal-out/
 .prediction-build-*/
 prediction-out/
 wrangler.predictions.generated.json
+
+# Isolated S&P 500 research publication
+.sp500-returns-build/
+sp500-returns-out/
+sp500-returns-receipt.json
+sp500-returns-before.json
