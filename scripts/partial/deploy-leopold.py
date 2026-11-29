@@ -42,7 +42,7 @@ export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);
  if(url.pathname==='/research/leopold-aschenbrenner'){url.pathname+='/';return Response.redirect(url.toString(),308);}
  const item=routes[url.pathname];
- if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:files[item[0]],{headers:{'Content-Type':item[1],'Content-Encoding':'gzip','Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});}
+ if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(files[item[0]]).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':'public, max-age=0, must-revalidate','X-Content-Type-Options':'nosniff'}});}
  return previous.fetch(request,env,ctx);
 }};'''
 subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)
