@@ -52,8 +52,7 @@ async function build(){
  // Output only this section; shared public images and data remain on the existing site.
  for(const e of fs.readdirSync(generated))if(!['__localized','_prediction-assets','sitemaps',language==='en'?'prediction':language,'_headers'].includes(e))fs.rmSync(path.join(generated,e),{recursive:true,force:true});
  const out=path.join(root,'prediction-out');fs.rmSync(out,{recursive:true,force:true});fs.renameSync(generated,out);
- const routes=[{pattern:'www.stockstobuynow.ai'+prefix+'/prediction*',zone_name:'stockstobuynow.ai'},{pattern:'www.stockstobuynow.ai'+assetPrefix+'/*',zone_name:'stockstobuynow.ai'},{pattern:'www.stockstobuynow.ai/_next/data/*'+prefix+'/prediction/*',zone_name:'stockstobuynow.ai'}];
- if(language==='en')routes.push({pattern:'www.stockstobuynow.ai/sitemaps/predictions-2035.xml*',zone_name:'stockstobuynow.ai'});
+ const routes=await require('../prediction-routes.cjs').routesFor(language);
  const preview=!!process.env.PREDICTION_TEST_SLUGS;
  const config={name:'stockstobuynow-predictions-'+(preview?'preview-':'')+language,account_id:'4e00a3eed53a095fe547ea7a997ebc51',main:'worker/predictions-isolated.mjs',compatibility_date:'2026-11-25',compatibility_flags:['assets_navigation_has_no_effect'],workers_dev:true,preview_urls:false,routes:preview?[]:routes,vars:{PREDICTION_LANGUAGE:language},limits:{cpu_ms:200},assets:{directory:'./prediction-out',binding:'ASSETS',html_handling:'auto-trailing-slash',not_found_handling:'none'}};
  fs.writeFileSync(path.join(root,'wrangler.predictions.generated.json'),JSON.stringify(config,null,2));
