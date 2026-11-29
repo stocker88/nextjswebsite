@@ -181,7 +181,10 @@ export default function Header({
               height={38}
               priority
             />
-            <span>Stocks To Buy Now Research</span>
+            <span className={menuStyles.brandText} data-original-language>
+              Stocks To Buy Now
+              <b className={menuStyles.brandResearch}>Research</b>
+            </span>
           </a>
 
           <SiteMenu isOpen={isOpen} onClose={closeMenu} navBasePath={navBasePath} />
