@@ -56,6 +56,22 @@
     {
       "pattern": "www.stockstobuynow.ai/_home-footer-assets/*",
       "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/methodology",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/methodology/",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/track-record-app",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/track-record-app/",
+      "zone_name": "stockstobuynow.ai"
     }
   ],
   "assets": {

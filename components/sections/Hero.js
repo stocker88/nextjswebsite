@@ -91,12 +91,12 @@ const Hero = ({
             <div className="container-xs">
             <br></br>
             <h1 data-motion-intro className="text-3xl md:text-6xl tracking-tighter leading-tight" style={{ color: 'white', lineHeight: 1.2, maxWidth: "800px" }} >
-                Wish someone told you about Nvidia when it was <b>$5 instead of $100</b>?
+                Pick Stocks<br/><span>With Confidence</span>
               </h1>
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
-          <h2  style={{ color: 'white',fontWeight: 600, fontSize: "min(19px,max(17px,3vw))", lineHeight: 1.3, maxWidth: "650px" }} >
-             Real-Time Stock Market Alerts
-            </h2>
+          <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
+              Built by a <strong>former Goldman Sachs trader</strong>, made easy to follow. <strong>Without the FOMO. Without the AI slop.</strong>
+            </p>
             <p className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}>
               Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.
             </p>
@@ -143,6 +143,8 @@ const Hero = ({
     {showScrollCue && <a className="hero-scroll-cue" href="#desktop-product-intro" aria-label="Explore more below" onClick={() => setShowScrollCue(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>}
     <style jsx global>{`
       .hero-scroll-cue{display:none}
+      .mobile-download-hero h1{font-family:inherit;font-weight:400;font-style:normal;font-size:clamp(36px,8.8vw,64px);line-height:1.04!important;letter-spacing:-.055em;margin:20px auto;color:#fff}
+      .mobile-download-hero h1 span{color:#c8edff;font-style:normal}
 
       @media(max-width:1023px){
         .mobile-download-hero{min-height:100vh;min-height:100svh;box-sizing:border-box;border-bottom:0!important;box-shadow:none!important}
@@ -166,7 +168,7 @@ const Hero = ({
         .mobile-download-hero .hero-top-space{padding-top:38px!important}
         .mobile-download-hero .hero-robot{width:104px!important;height:104px!important;border-radius:18px!important;opacity:1!important}
         .mobile-download-hero .hero-content .container-xs>br{display:none}
-        .mobile-download-hero h1{font-size:clamp(27px,6.8vw,36px)!important;line-height:1.16!important;margin:22px auto 0!important;max-width:470px!important}
+        .mobile-download-hero h1{font-size:clamp(30px,8.8vw,36px)!important;line-height:1.04!important;margin:22px auto 0!important;max-width:470px!important}
         .mobile-download-hero h2{font-size:15px!important;line-height:1.4!important;max-width:330px!important;margin:0 auto!important}
         .mobile-download-hero .hero-research-description{font-size:13px!important;max-width:330px!important;margin-top:8px!important}
         .mobile-download-hero .hero-content-space{padding-top:21px!important}

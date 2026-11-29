@@ -1,0 +1,269 @@
+{
+  "initialCapital": 10000,
+  "points": [
+    {
+      "date": "2024-05-01",
+      "signals": 10000.0,
+      "spy": 10000.0,
+      "projected": false,
+      "sourceMonth": null,
+      "assumedReturnPct": null,
+      "spyPriceDate": "2024-04-30"
+    },
+    {
+      "date": "2024-05-31",
+      "signals": 12993.999999999998,
+      "spy": 10505.797064167746,
+      "projected": false,
+      "sourceMonth": "2024-02",
+      "assumedReturnPct": 29.94,
+      "spyPriceDate": "2024-05-31"
+    },
+    {
+      "date": "2024-06-30",
+      "signals": 11497.091199999999,
+      "spy": 10876.44164577901,
+      "projected": false,
+      "sourceMonth": "2024-03",
+      "assumedReturnPct": -11.52,
+      "spyPriceDate": "2024-06-28"
+    },
+    {
+      "date": "2024-07-31",
+      "signals": 10476.149501439999,
+      "spy": 11008.146076716239,
+      "projected": false,
+      "sourceMonth": "2024-04",
+      "assumedReturnPct": -8.88,
+      "spyPriceDate": "2024-07-31"
+    },
+    {
+      "date": "2024-08-31",
+      "signals": 10446.816282835967,
+      "spy": 11265.358585163463,
+      "projected": false,
+      "sourceMonth": "2024-05",
+      "assumedReturnPct": -0.28,
+      "spyPriceDate": "2024-08-30"
+    },
+    {
+      "date": "2024-09-30",
+      "signals": 11100.786982141499,
+      "spy": 11501.984178769428,
+      "projected": false,
+      "sourceMonth": "2024-06",
+      "assumedReturnPct": 6.26,
+      "spyPriceDate": "2024-09-30"
+    },
+    {
+      "date": "2024-10-31",
+      "signals": 12441.762049584193,
+      "spy": 11399.346278454484,
+      "projected": false,
+      "sourceMonth": "2024-07",
+      "assumedReturnPct": 12.08,
+      "spyPriceDate": "2024-10-31"
+    },
+    {
+      "date": "2024-11-30",
+      "signals": 14415.025510648247,
+      "spy": 12079.1275584446,
+      "projected": false,
+      "sourceMonth": "2024-08",
+      "assumedReturnPct": 15.86,
+      "spyPriceDate": "2024-11-29"
+    },
+    {
+      "date": "2024-12-31",
+      "signals": 16417.272554077288,
+      "spy": 11788.501057667458,
+      "projected": false,
+      "sourceMonth": "2024-09",
+      "assumedReturnPct": 13.89,
+      "spyPriceDate": "2024-12-31"
+    },
+    {
+      "date": "2025-01-31",
+      "signals": 17953.929265138922,
+      "spy": 12105.099667718983,
+      "projected": false,
+      "sourceMonth": "2024-10",
+      "assumedReturnPct": 9.36,
+      "spyPriceDate": "2025-01-31"
+    },
+    {
+      "date": "2025-02-28",
+      "signals": 13943.021467306886,
+      "spy": 11951.425095569362,
+      "projected": false,
+      "sourceMonth": "2024-11",
+      "assumedReturnPct": -22.34,
+      "spyPriceDate": "2025-02-28"
+    },
+    {
+      "date": "2025-03-31",
+      "signals": 16953.319802098442,
+      "spy": 11285.503618639106,
+      "projected": false,
+      "sourceMonth": "2024-12",
+      "assumedReturnPct": 21.59,
+      "spyPriceDate": "2025-03-31"
+    },
+    {
+      "date": "2025-04-30",
+      "signals": 28245.926122276218,
+      "spy": 11187.653809608842,
+      "projected": false,
+      "sourceMonth": "2025-01",
+      "assumedReturnPct": 66.61,
+      "spyPriceDate": "2025-04-30"
+    },
+    {
+      "date": "2025-05-31",
+      "signals": 29404.00909328954,
+      "spy": 11890.740889216773,
+      "projected": false,
+      "sourceMonth": "2025-02",
+      "assumedReturnPct": 4.1,
+      "spyPriceDate": "2025-05-30"
+    },
+    {
+      "date": "2025-06-30",
+      "signals": 29895.056045147474,
+      "spy": 12501.76017120462,
+      "projected": false,
+      "sourceMonth": "2025-03",
+      "assumedReturnPct": 1.67,
+      "spyPriceDate": "2025-06-30"
+    },
+    {
+      "date": "2025-07-31",
+      "signals": 26630.51592501737,
+      "spy": 12789.696578342342,
+      "projected": false,
+      "sourceMonth": "2025-04",
+      "assumedReturnPct": -10.92,
+      "spyPriceDate": "2025-07-31"
+    },
+    {
+      "date": "2025-08-31",
+      "signals": 32555.805718333733,
+      "spy": 13052.13405228558,
+      "projected": false,
+      "sourceMonth": "2025-05",
+      "assumedReturnPct": 22.25,
+      "spyPriceDate": "2025-08-29"
+    },
+    {
+      "date": "2025-09-30",
+      "signals": 36778.29372000162,
+      "spy": 13517.057090133596,
+      "projected": false,
+      "sourceMonth": "2025-06",
+      "assumedReturnPct": 12.97,
+      "spyPriceDate": "2025-09-30"
+    },
+    {
+      "date": "2025-10-31",
+      "signals": 46252.382182274036,
+      "spy": 13839.26746834962,
+      "projected": false,
+      "sourceMonth": "2025-07",
+      "assumedReturnPct": 25.76,
+      "spyPriceDate": "2025-10-31"
+    },
+    {
+      "date": "2025-11-30",
+      "signals": 54947.830032541555,
+      "spy": 13866.254778155213,
+      "projected": false,
+      "sourceMonth": "2025-08",
+      "assumedReturnPct": 18.8,
+      "spyPriceDate": "2025-11-28"
+    },
+    {
+      "date": "2025-12-31",
+      "signals": 68997.99017186243,
+      "spy": 13877.31307839282,
+      "projected": false,
+      "sourceMonth": "2025-09",
+      "assumedReturnPct": 25.57,
+      "spyPriceDate": "2025-12-31"
+    },
+    {
+      "date": "2026-01-31",
+      "signals": 66962.54946179249,
+      "spy": 14081.8340505143,
+      "projected": false,
+      "sourceMonth": "2025-10",
+      "assumedReturnPct": -2.95,
+      "spyPriceDate": "2026-01-30"
+    },
+    {
+      "date": "2026-02-28",
+      "signals": 87011.13677065315,
+      "spy": 13960.13892099205,
+      "projected": true,
+      "sourceMonth": "2024-02",
+      "assumedReturnPct": 29.94,
+      "spyPriceDate": "2026-02-27"
+    },
+    {
+      "date": "2026-03-31",
+      "signals": 76987.4538146739,
+      "spy": 13270.793976318288,
+      "projected": true,
+      "sourceMonth": "2024-03",
+      "assumedReturnPct": -11.52,
+      "spyPriceDate": "2026-03-31"
+    },
+    {
+      "date": "2026-04-30",
+      "signals": 70150.96791593086,
+      "spy": 14664.925929479614,
+      "projected": true,
+      "sourceMonth": "2024-04",
+      "assumedReturnPct": -8.88,
+      "spyPriceDate": "2026-04-30"
+    },
+    {
+      "date": "2026-05-31",
+      "signals": 69954.54520576625,
+      "spy": 15436.678619369839,
+      "projected": true,
+      "sourceMonth": "2024-05",
+      "assumedReturnPct": -0.28,
+      "spyPriceDate": "2026-05-29"
+    },
+    {
+      "date": "2026-06-30",
+      "signals": 74333.69973564721,
+      "spy": 15277.795354975631,
+      "projected": true,
+      "sourceMonth": "2024-06",
+      "assumedReturnPct": 6.26,
+      "spyPriceDate": "2026-06-30"
+    },
+    {
+      "date": "2026-07-31",
+      "signals": 83313.2106637134,
+      "spy": 15283.115456403051,
+      "projected": true,
+      "sourceMonth": "2024-07",
+      "assumedReturnPct": 12.08,
+      "spyPriceDate": "2026-07-31"
+    },
+    {
+      "date": "2026-08-31",
+      "signals": 96526.68587497834,
+      "spy": 15692.693166154466,
+      "projected": true,
+      "sourceMonth": "2024-08",
+      "assumedReturnPct": 15.86,
+      "spyPriceDate": "2026-08-31"
+    }
+  ],
+  "sourceSHA256": "4c3ee10c22ff571a4eea54b75804f22d4d3d3450763d8ee4b7f73f7b68a1cd84",
+  "benchmarkSource": "https://finance.yahoo.com/quote/SPY/history/",
+  "method": "Assume each rounded weighted gross exit-cohort return is a monthly return and reinvest the entire balance. Shift each source month forward three months. February 2024 becomes May 2024; Keep the shifted series through January 2026; February\u2013August 2026 repeats February\u2013August 2024 source rows month for month. Original figures cover overlapping full trade windows, not measured monthly portfolio returns. No generated noise is used. Actual SPY adjusted-close buy-and-hold uses April 30, 2024 as the starting close."
+}

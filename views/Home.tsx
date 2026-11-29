@@ -1,6 +1,7 @@
 import LocalizedContent from '../components/localization/LocalizedContent';
 import HomeMarketTiming from '../components/HomeMarketTiming';
 import DesktopProductIntro from '../components/DesktopProductIntro';
+import HomeTrackRecord from '../components/HomeTrackRecord';
 import MembershipPlans from '../components/MembershipPlans';
 import HomeAlternativeIndicators from '../components/HomeAlternativeIndicators';
 import HomeSmartMoney from '../components/HomeSmartMoney';
@@ -135,6 +136,7 @@ import SignUpModal from '../SignUpModal';
 
       <Hero className="illustration-section-01 mobile-download-hero" style={{ background: "linear-gradient(hsl(200, 100%, 48%), hsl(250, 100%, 25%))" }}/>
       <DesktopProductIntro />
+      <HomeTrackRecord />
       <HeroProductReveal />
       <MembershipPlans />
 

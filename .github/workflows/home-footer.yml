@@ -1,4 +1,4 @@
-name: Publish six homepages only
+name: Publish homepages and track record only
 on:
   workflow_dispatch:
 permissions:
@@ -27,13 +27,12 @@ jobs:
           paths=['/legal/','/research/leopold-aschenbrenner/','/prediction/nebius-n-v-nbis-stock-price-prediction/2030/']
           json.dump({p:hashlib.sha256(subprocess.check_output(['curl','--retry','3','--compressed','-fsSL','https://www.stockstobuynow.ai'+p])).hexdigest() for p in paths},open('/tmp/unchanged-pages.json','w'))
           PY
-      - name: Publish only homepages and isolated assets
+      - name: Publish only homepages, track record and isolated assets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          npx --yes wrangler@4.168.0 versions upload --config wrangler.home-footer.jsonc --tag "home-${GITHUB_RUN_ID}"
-          npx --yes wrangler@4.168.0 versions deploy --config wrangler.home-footer.jsonc --version-tag "home-${GITHUB_RUN_ID}" --percentage 100 --yes
+          npx --yes wrangler@4.168.0 deploy --config wrangler.home-footer.jsonc
           python3 - <<'PY2'
           import pathlib,json,hashlib
           root=pathlib.Path('home-footer-out')
