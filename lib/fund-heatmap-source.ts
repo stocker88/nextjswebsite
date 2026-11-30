@@ -1,18 +1,17 @@
 import {publicInvestors,loadPublicInvestor} from './public-investors';
-import {TrackerDetail,TrackerProfile,trackerRequest} from './investor-tracker';
+import type {TrackerDetail,TrackerProfile} from './investor-tracker';
+import {heatmapFundCatalog,mergeHeatmapCatalog} from './heatmap-fund-catalog';
 import situational from '../data/editorial/aschenbrenner-holdings.json';
 import {fundHeatmap,FundPositionType} from './fund-heatmap';
 const snapshotUrl='https://us-central1-stocker-fcda2.cloudfunctions.net/publicInvestorSnapshot';
 export async function loadHeatmapCatalog():Promise<TrackerProfile[]>{
- const response=await fetch(snapshotUrl+'?catalog=1');
+ const response=await fetch(snapshotUrl+'?catalog=1',{signal:AbortSignal.timeout(10000)});
  if(!response.ok)throw Error('Portfolio catalog unavailable');
  const value=await response.json();
- return value.profiles.filter((p:TrackerProfile)=>p.kind==='funds');
+ if(!Array.isArray(value.profiles))throw Error('Invalid portfolio catalog');
+ return mergeHeatmapCatalog(value.profiles);
 }
-export const publicHeatmapFunds:TrackerProfile[]=[
- {id:situational.id,name:situational.name,kind:'funds'},
- ...publicInvestors.filter(p=>p.kind==='funds'),
-];
+export const publicHeatmapFunds:TrackerProfile[]=heatmapFundCatalog;
 export async function loadHeatmapFund(id:string,positionType:FundPositionType='stocks'){
  // Reuse already-public filing evidence, never publish private tracker records.
  if(id===situational.id)return fundHeatmap(situational as unknown as TrackerDetail,positionType);

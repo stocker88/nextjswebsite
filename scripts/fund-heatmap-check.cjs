@@ -8,6 +8,15 @@ function load(file){
  m._compile(ts.transpileModule(fs.readFileSync(name,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,name);return m.exports;
 }
 const {fundHeatmap,fundHeatmapRows}=load('lib/fund-heatmap.ts');
+const {heatmapFundCatalog,mergeHeatmapCatalog}=load('lib/heatmap-fund-catalog.ts');
+assert.equal(heatmapFundCatalog.length,17);
+assert.equal(new Set(heatmapFundCatalog.map(p=>p.id)).size,17);
+assert.ok(heatmapFundCatalog.every(p=>p.name.trim()));
+assert.deepEqual(heatmapFundCatalog.filter(p=>p.positions.options).map(p=>p.id),['situational','citadel','scion','fisher','point72']);
+const refreshed=mergeHeatmapCatalog([{id:'citadel',name:'Citadel',kind:'funds',positions:{stocks:true,options:false,calls:false,puts:false}},{id:'blank',name:' ',kind:'funds'}]);
+assert.equal(refreshed.length,17);
+assert.equal(refreshed.find(p=>p.id==='citadel').positions.options,false);
+assert.ok(refreshed.some(p=>p.id==='situational'));
 const fund=fundHeatmap({id:'test',name:'Test',history:[{period:'2026-06-30',rows:[{symbol:'OLD',value:10}]},{period:'2026-09-30',rows:[{symbol:'NVDA',value:20},{symbol:'NVDA',value:30},{symbol:'BRK.B',value:40},{symbol:'CALL',value:100,securityType:'Call'},{symbol:'BAD',value:-1}]}]});
 assert.deepEqual(fund.weights,{NVDA:50,'BRK-B':40});assert.equal(fund.period,'2026-09-30');
 const quotes=[{symbol:'NVDA',weight:1,changes:{day:3,month:8},asOf:'2026-11-30'}];

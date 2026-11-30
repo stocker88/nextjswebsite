@@ -1,5 +1,5 @@
 import {useRef,useState} from 'react';
-import {TrackerProfile,trackerRequest} from '../../lib/investor-tracker';
+import type {TrackerProfile} from '../../lib/investor-tracker';
 import {FundHeatmap,FundPositionType} from '../../lib/fund-heatmap';
 import {publicHeatmapFunds,loadHeatmapFund,loadHeatmapCatalog} from '../../lib/fund-heatmap-source';
 import styles from './FundHeatmapPicker.module.css';
@@ -10,7 +10,6 @@ export default function FundHeatmapPicker({value,onChange}:{value:FundHeatmap|nu
  const close=()=>{request.current++;dialog.current?.close();setBusy(false);button.current?.focus()};
  async function open(){
   dialog.current?.showModal();setQuery('');setError('');
-  if(profiles.length>publicHeatmapFunds.length)return;
   const sequence=++request.current;
   try{const result=await loadHeatmapCatalog();if(sequence===request.current)setProfiles(result);}
   catch{/* Public filing portfolios remain available without private access. */}
