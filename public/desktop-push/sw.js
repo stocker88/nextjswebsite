@@ -10,5 +10,7 @@ self.addEventListener('push',event=>{
 self.addEventListener('notificationclick',event=>{
  event.notification.close();const id=event.notification.data?.id;
  if(!/^[a-f0-9]{64}$/.test(id||''))return;
- event.waitUntil(self.clients.openWindow(self.location.origin+(event.notification.data?.guest===true?'/?from=stock-alert#product-reveal':'/account/?desktopAlert='+id)));
+ // Both guest and member clicks resolve the stored job after sign-in and
+ // server-side access checks. Never navigate to an arbitrary payload URL.
+ event.waitUntil(self.clients.openWindow(self.location.origin+'/account/?desktopAlert='+id));
 });

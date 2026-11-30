@@ -3,9 +3,9 @@ import type {User} from 'firebase/auth';
 import {useRouter} from 'next/router';
 import {desktopPushCall,desktopPushSupported,needsHomeScreenPush,pushRegistration,stopDesktopPush,PUSH_OWNER} from '../lib/desktop-push';
 import {rememberDesktopThread} from '../lib/desktop-access';
+import {desktopAlertRoute,type DesktopAlert as Alert} from '../lib/desktop-alert-route';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import s from '../styles/DesktopPush.module.css';
-type Alert={closed?:boolean;message?:string;title?:string;body?:string;postId?:string;ultraPostId?:string;topic?:string;href?:string};
 export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed:boolean}){
  const {t}=useSiteLanguage(),router=useRouter();
  const [homeScreenHelp,setHomeScreenHelp]=useState(false);
@@ -45,7 +45,15 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
  },[user?.uid,allowed]);
  useEffect(()=>{
   const id=router.query.desktopAlert;if(!user||!allowed||typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))return;
-  let active=true;void desktopPushCall<Alert>({action:'open',id}).then(value=>{if(active)setAlert(value)}).catch(()=>{if(active)setAlert({closed:true,message:'This alert is unavailable for this account, or your membership could not be verified. Please try again.'})});
+  let active=true;void desktopPushCall<Alert>({action:'open',id}).then(value=>{
+   if(!active)return;
+   const destination=desktopAlertRoute(value);
+   if(destination){
+    if(value.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(value.postId));
+    window.location.replace(destination);return;
+   }
+   setAlert(value);
+  }).catch(()=>{if(active)setAlert({closed:true,message:'This alert is unavailable for this account, or your membership could not be verified. Please try again.'})});
   return()=>{active=false};
  },[user?.uid,allowed,router.query.desktopAlert]);
  async function enable(){
