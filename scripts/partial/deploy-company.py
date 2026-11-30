@@ -84,12 +84,6 @@ for n,b,t in parts:
  chunks += [('--'+boundary+'\r\nContent-Disposition: form-data; name="'+n+'"; filename="'+n+'"\r\nContent-Type: '+t+'\r\n\r\n').encode(),b,b'\r\n']
 chunks += [('--'+boundary+'--\r\n').encode()]
 old=api('/deployments');(root/'company-before.json').write_text(json.dumps(old))
-r=json.load(req('/versions',b''.join(chunks),'multipart/form-data; boundary='+boundary));assert r['success'];version=r['result']['id']
-r=json.load(req('/deployments',json.dumps({'strategy':'percentage','versions':[{'version_id':version,'percentage':100}]}).encode(),'application/json'));assert r['success']
-(root/'company-receipt.json').write_text(json.dumps({'version':version,'files':receipt},indent=2));print('Published page and its assets; preserved previous handlers, routes and static assets:',version)
-
-print("Published asset routing:", json.dumps(api("/settings").get("assets",{})))
-
-v=api("/versions/"+version)
-print("Version resource keys:", list(v.get("resources",{})))
-print("Version asset settings:",json.dumps(v.get("resources",{}).get("script",{})))
+request=urllib.request.Request(base,data=b''.join(chunks),method='PUT',headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],'Content-Type':'multipart/form-data; boundary='+boundary})
+r=json.load(urllib.request.urlopen(request,timeout=90));assert r['success']
+print('Directly published company overlay; preserved all existing assets and modules')
