@@ -48,7 +48,7 @@ export default function NotificationPost(){
    setResult(previous=>{if(previous?.uid!==uid)return previous;if(next.closed)return {uid,value:next};const comments=[...(previous.value.comments||[]),...(next.comments||[])];return {uid,value:{...next,comments:comments.filter((c,i)=>comments.findIndex(x=>x.id===c.id)===i)}}});
   }catch{setMoreError('Could not load more comments. Please try again.');}finally{setLoadingMore(false);}
  }
- return <><Head><title>{article?.author?article.author+' · ':''}Research discussion | Stocks to Buy Now Research</title><meta name="robots" content="noindex,nofollow"/></Head><Header homeHref="/" navBasePath="/" forceDark hideAppDownload/>
+ return <><style jsx global>{`body { background: #080e19 !important; }`}</style><Head><title>{article?.author?article.author+' · ':''}Research discussion | Stocks to Buy Now Research</title><meta name="robots" content="noindex,nofollow"/></Head><Header homeHref="/" navBasePath="/" forceDark hideAppDownload/>
  <main className={s.page}><Link href="/">← Back to home</Link>
  {!ready?<p role="status">Checking your account…</p>:!user?<section className={s.post}><h1>Sign in to open this post</h1><p>Use the same account as the app. Your membership and alert access rules apply.</p><Link href={accountLoginUrl(location||'/account/')}>Sign in →</Link></section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
  <h1 className={s.title}>Post & discussion</h1><PostContent post={article}/>
