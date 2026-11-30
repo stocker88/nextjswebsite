@@ -13,6 +13,8 @@ assert.deepEqual(fund.weights,{NVDA:50,'BRK-B':40});assert.equal(fund.period,'20
 const quotes=[{symbol:'NVDA',weight:1,changes:{day:3,month:8},asOf:'2026-11-30'}];
 const rows=fundHeatmapRows(fund,quotes);assert.equal(rows.length,2);assert.equal(rows[0].weight,50);assert.equal(rows[0].changes.day,3);assert.equal(rows[1].changes.day,null);assert.equal(rows[1].weight,40);assert.equal(quotes[0].weight,1);
 const situational=fundHeatmap(require('../data/editorial/aschenbrenner-holdings.json'));
+assert.equal(fundHeatmapRows(fund,[{...quotes[0],changes:{day:null,month:null}},...quotes])[0].changes.day,3);
+assert.equal(fundHeatmapRows(fund,[...quotes,{...quotes[0],changes:{day:null,month:null}}])[0].changes.day,3);
 assert.equal(situational.id,'situational');assert.equal(situational.period,'2026-09-30');assert.ok(Object.keys(situational.weights).length>0);
 const detail=require('../data/editorial/aschenbrenner-holdings.json');
 const calls=fundHeatmap(detail,'calls');

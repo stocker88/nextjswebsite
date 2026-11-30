@@ -21,7 +21,12 @@ export function fundPosition(fund:FundHeatmap,positionType:FundPositionType):Fun
 }
 export function fundHeatmapRows(fund:FundHeatmap,quotes:HeatStock[]):HeatStock[]{
  const lookup=new Map<string,HeatStock>();
- for(const row of quotes)if(!lookup.has(symbolKey(row.symbol)))lookup.set(symbolKey(row.symbol),row);
+ for(const row of quotes){
+  const key=symbolKey(row.symbol),old=lookup.get(key);
+  // Prefer the newest session, then usable performance over an empty placeholder.
+  const score=(r:HeatStock)=>Object.values(r.changes||{}).filter(Number.isFinite).length;
+  if(!old||(row.asOf||'')>(old.asOf||'')||(row.asOf===old.asOf&&(score(row)>score(old)||(score(row)===score(old)&&(row.quoteAsOf||'')>(old.quoteAsOf||'')))))lookup.set(key,row);
+ }
  return Object.entries(fund.weights).map(([symbol,weight])=>{
   const quote=lookup.get(symbol);
   return quote?{...quote,weight}:{symbol,weight,name:symbol,sector:'Other',industry:'Uncovered holdings',marketCap:0,price:0,asOf:'',sourceUpdatedAt:null,changes:Object.fromEntries(PERIOD_OPTIONS.map(p=>[p.value,null])) as HeatStock['changes']};
