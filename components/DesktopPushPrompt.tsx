@@ -14,14 +14,15 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
   let active=true;
   const sync=async()=>{
    const owner=localStorage.getItem(PUSH_OWNER);
-   if(owner&&owner!==user?.uid){await stopDesktopPush().catch(()=>{});}
-   if(!user||!allowed||!active){setVisible(false);return;}
+   const expected=user?.uid||'guest';
+   if(owner&&owner!==expected&&!(owner==='guest'&&user&&allowed)){await stopDesktopPush().catch(()=>{});}
+   if(!allowed||!active){setVisible(false);return;}
    const config=await desktopPushCall<{publicKey:string}>({action:'config'});if(!active)return;setKey(config.publicKey);
-   if(owner===user.uid&&Notification.permission==='granted'){
+   if((owner===expected||(owner==='guest'&&user))&&Notification.permission==='granted'){
     const r=await pushRegistration(),sub=await r.pushManager.getSubscription();
-    if(sub){if(!active)return;const {getSiteAuth}=await import('../lib/site-auth');if(!active||(await getSiteAuth()).currentUser?.uid!==user.uid)return;await desktopPushCall({action:'enable',subscription:sub.toJSON()});if(active)setEnabled(true);return;}
+    if(sub){if(!active)return;const {getSiteAuth}=await import('../lib/site-auth');if(!active||(await getSiteAuth()).currentUser?.uid!==user?.uid)return;await desktopPushCall({action:'enable',subscription:sub.toJSON()});if(active){localStorage.setItem(PUSH_OWNER,expected);setEnabled(true);setVisible(false);}return;}
    }
-   const dismissed=Number(localStorage.getItem('stbn.push.dismissed:'+user.uid)||0);
+   const dismissed=Number(localStorage.getItem('stbn.push.dismissed:'+expected)||0);
    if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>30*86400000);
   };
   void sync().catch(()=>{/* Optional notifications never block account access. */});
@@ -34,7 +35,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
   return()=>{active=false};
  },[user?.uid,allowed,router.query.desktopAlert]);
  async function enable(){
-  if(!user||!key)return;setBusy(true);setMessage('');const uid=user.uid;
+  if(!key)return;setBusy(true);setMessage('');const uid=user?.uid;
   try{
    const permission=await Notification.requestPermission();
    if(permission!=='granted'){setMessage(t('Notifications are blocked. You can change this in your browser’s site settings.'));return;}
@@ -42,10 +43,10 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const bytes=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
    const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
    const {getSiteAuth}=await import('../lib/site-auth');if((await getSiteAuth()).currentUser?.uid!==uid){await sub.unsubscribe();return;}
-   await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid);setEnabled(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
+   await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid||'guest');setEnabled(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
   }catch{setMessage(t('Could not enable notifications. Please try again.'));}finally{setBusy(false);}
  }
- function dismiss(){if(user)localStorage.setItem('stbn.push.dismissed:'+user.uid,String(Date.now()));setVisible(false);}
- if(!allowed||!user)return null;
- return <>{visible&&!enabled&&<section className={s.prompt} aria-label={t('Desktop notifications')}><strong>{t('Stay up to date with your alerts')}</strong><p>{t('Receive browser notifications based on your membership and app notification preferences.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
+ function dismiss(){localStorage.setItem('stbn.push.dismissed:'+(user?.uid||'guest'),String(Date.now()));setVisible(false);}
+ if(!allowed)return null;
+ return <>{visible&&!enabled&&<section className={s.prompt} aria-label={t('Browser notifications')}><strong>{t('Get live stocks-to-buy alerts')}</strong><p>{user?t('Receive browser notifications based on your membership and app notification preferences.'):t('Get market insights, results and updates. No account needed. Enable alerts to receive browser notifications.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
 }

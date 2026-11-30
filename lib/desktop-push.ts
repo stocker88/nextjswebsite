@@ -1,10 +1,13 @@
 import {getSiteAuth} from './site-auth';
 export const PUSH_WORKER='/_core-language-assets/desktop-push/sw.js';
 export const PUSH_OWNER='stbn.desktopPush.owner.v1';
+export const PUSH_GUEST_TOKEN='stbn.push.guestToken.v1';
+export function guestPushToken(){let token=localStorage.getItem(PUSH_GUEST_TOKEN);if(!token){token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem(PUSH_GUEST_TOKEN,token);}return token;}
 export async function desktopPushCall<T=Record<string,unknown>>(data:Record<string,unknown>):Promise<T>{
- const auth=await getSiteAuth();if(!auth.currentUser)throw new Error('Please sign in.');
+ const auth=await getSiteAuth();
  const {getFunctions,httpsCallable}=await import('firebase/functions');
- return (await httpsCallable<Record<string,unknown>,T>(getFunctions(auth.app),'desktopPush')(data)).data;
+ const payload=['enable','disable'].includes(String(data.action))?{...data,guestToken:guestPushToken()}:data;
+ return (await httpsCallable<Record<string,unknown>,T>(getFunctions(auth.app),'desktopPush')(payload)).data;
 }
 export function desktopPushSupported(){return typeof window!=='undefined'&&window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
 export async function pushRegistration(){
