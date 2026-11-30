@@ -87,3 +87,5 @@ old=api('/deployments');(root/'company-before.json').write_text(json.dumps(old))
 r=json.load(req('/versions',b''.join(chunks),'multipart/form-data; boundary='+boundary));assert r['success'];version=r['result']['id']
 r=json.load(req('/deployments',json.dumps({'strategy':'percentage','versions':[{'version_id':version,'percentage':100}]}).encode(),'application/json'));assert r['success']
 (root/'company-receipt.json').write_text(json.dumps({'version':version,'files':receipt},indent=2));print('Published page and its assets; preserved previous handlers, routes and static assets:',version)
+
+print("Published asset routing:", json.dumps(api("/settings").get("assets",{})))
