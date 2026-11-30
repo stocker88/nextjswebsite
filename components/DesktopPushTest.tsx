@@ -16,6 +16,7 @@ export default function DesktopPushTest({onClose}:{onClose:()=>void}){
    const registration=await pushRegistration();
    await registration.showNotification(t('Stocks to Buy Now · Test notification'),{
     body:t('If you can see this notification, return to the website and choose “Yes, I saw it”.'),
+    icon:'/_core-language-assets/desktop-push/icon.png',
     tag:'stbn-display-test-'+crypto.randomUUID(),
    });
    setState('ask');

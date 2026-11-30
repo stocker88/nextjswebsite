@@ -4,6 +4,14 @@
  * Dedicated scope leaves the Flutter app worker unchanged.
  */
 const PUSH_API='https://us-central1-stocker-fcda2.cloudfunctions.net/desktopPush';
+const BRAND_ICON='/_core-language-assets/desktop-push/icon.png';
+function notificationMedia(payload){
+ const n=payload.notification||{},d=payload.data||{};
+ function https(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&u.href.length<=2048?u.href:'';}catch{return '';}}
+ const image=https(n.image)||https(payload.image)||https(d.imageUrl);
+ const icon=https(d.thumbnailUrl)||https(n.icon)||image||BRAND_ICON;
+ return {icon,...(image?{image}:{})};
+}
 const PUBLIC_TOPICS=['everyone','results','insights'];
 self.addEventListener('install',()=>self.skipWaiting());
 function campaignTopic(payload){
@@ -14,14 +22,14 @@ function campaignTopic(payload){
 }
 function normalizePush(payload){
  if(!payload||typeof payload!=='object')return null;
- if(/^[a-f0-9]{64}$/.test(payload.id||''))return {id:payload.id,title:String(payload.title||'Stocks To Buy Now Research').slice(0,160),body:String(payload.body||'').slice(0,500),native:true};
+ if(/^[a-f0-9]{64}$/.test(payload.id||''))return {id:payload.id,title:String(payload.title||'Stocks To Buy Now Research').slice(0,160),body:String(payload.body||'').slice(0,500),native:true,...notificationMedia(payload)};
  if(!payload.fcmMessageId||!['269261832880','/topics/web_general'].includes(payload.from))return null;
  const topic=campaignTopic(payload),n=payload.notification||{},d=payload.data||{};
  if(!topic||typeof n.title!=='string'||!n.title.trim())return null;
  // Stored alert IDs still require the recipient receipt and current membership
  // on open. Arbitrary campaign URLs cannot bypass access checks.
  const alertId=/^[a-f0-9]{64}$/.test(d.desktopAlert||'')?d.desktopAlert:null;
- return {id:alertId||'fcm:'+String(payload.fcmMessageId).slice(0,250),alertId,topic,native:false,title:n.title.slice(0,160),body:String(n.body||'').slice(0,500)};
+ return {id:alertId||'fcm:'+String(payload.fcmMessageId).slice(0,250),alertId,topic,native:false,title:n.title.slice(0,160),body:String(n.body||'').slice(0,500),...notificationMedia(payload)};
 }
 async function campaignAllowed(topic){
  try{
@@ -52,7 +60,7 @@ async function displayPush(message){
  if(!message.native&&!await campaignAllowed(message.topic))return;
  if(!await reserveNotification(message))return;
  await self.registration.showNotification(message.title,{
-  body:message.body,tag:'stbn-'+message.id,data:{id:message.native?message.id:message.alertId,campaign:!message.native},renotify:false
+  body:message.body,icon:message.icon,...(message.image?{image:message.image}:{}),tag:'stbn-'+message.id,data:{id:message.native?message.id:message.alertId,campaign:!message.native},renotify:false
  });
 }
 self.addEventListener('push',event=>{

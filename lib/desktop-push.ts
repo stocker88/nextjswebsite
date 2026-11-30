@@ -20,7 +20,7 @@ export function needsHomeScreenPush(){
 export async function pushRegistration(){
  // Keep the scope/subscription, but force older Safari handlers off immutable
  // asset caches. The revision changes the script URL, not the worker scope.
- const r=await navigator.serviceWorker.register(PUSH_WORKER+'?v=20261130-insight-routing-2',{updateViaCache:'none'});
+ const r=await navigator.serviceWorker.register(PUSH_WORKER+'?v=20261130-notification-images-3',{updateViaCache:'none'});
  if(r.active)await r.update();
  if(!r.active)await new Promise<void>((resolve,reject)=>{
   const worker=r.installing||r.waiting;if(!worker){reject(new Error('Browser notifications could not start.'));return;}

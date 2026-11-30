@@ -3,7 +3,7 @@ const {indexedDB}=require('fake-indexeddb'),{webcrypto:crypto}=require('node:cry
 const handlers={},shown=[],opened=[];
 let campaignAllowed=true;
 const self={location:{origin:'https://www.stockstobuynow.ai'},addEventListener:(name,fn)=>handlers[name]=fn,skipWaiting:()=>{},registration:{showNotification:async(...a)=>shown.push(a),pushManager:{getSubscription:async()=>({toJSON:()=>({endpoint:'test'})})}},clients:{openWindow:async url=>opened.push(url)}};
-const scope=vm.createContext({self,indexedDB,crypto,TextEncoder,fetch:async()=>({ok:true,json:async()=>({result:{allowed:campaignAllowed}})})});
+const scope=vm.createContext({self,indexedDB,crypto,TextEncoder,URL,fetch:async()=>({ok:true,json:async()=>({result:{allowed:campaignAllowed}})})});
 vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
 (async()=>{
  const id='a'.repeat(64),pending=[];
@@ -23,6 +23,14 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.equal(shown.length,2,'server preference denial is respected');campaignAllowed=true;
  await push({...campaign,fcmMessageId:'c7',data:{topic:'insights'},notification:{title:'Allowed insight'}});
  assert.equal(shown.length,3);
+ assert.equal(shown.at(-1)[1].icon,'/_core-language-assets/desktop-push/icon.png');
+ await push({...campaign,fcmMessageId:'image1',notification:{title:'Picture test',image:'https://example.com/report.png'}});
+ assert.equal(shown.at(-1)[1].icon,'https://example.com/report.png');
+ assert.equal(shown.at(-1)[1].image,'https://example.com/report.png');
+ await push({...campaign,fcmMessageId:'image2',notification:{title:'Unsafe image test',image:'javascript:alert(1)',icon:'http://example.com/icon.png'}});
+ assert.equal(shown.at(-1)[1].icon,'/_core-language-assets/desktop-push/icon.png');
+ assert.equal(shown.at(-1)[1].image,undefined);
+
  handlers.notificationclick({notification:{close:()=>{},data:{id,url:'https://evil.test'}},waitUntil:p=>pending.push(p)});
  await Promise.all(pending);assert.equal(opened[0],'https://www.stockstobuynow.ai/account/?desktopAlert='+id);
  handlers.push({data:{json:()=>({id:'bad'})},waitUntil:()=>assert.fail()});
@@ -74,9 +82,10 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.match(fs.readFileSync('worker/home-footer.mjs','utf8'),/no-store, max-age=0/);
  assert.doesNotMatch(fs.readFileSync('public/desktop-push/sw.js','utf8'),/importScripts\(/);
  // Re-evaluate the worker with the same IndexedDB: message IDs survive restart.
- vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),vm.createContext({self,indexedDB,crypto,TextEncoder,fetch:scope.fetch}));
+ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),vm.createContext({self,indexedDB,crypto,TextEncoder,URL,fetch:scope.fetch}));
  await push({...campaign,fcmMessageId:'c7',data:{topic:'insights'},notification:{title:'Allowed insight'}});
- assert.equal(shown.length,3);
+ assert.equal(shown.length,5);
+
 const readerSource=fs.readFileSync('pages/notification-post.tsx','utf8');
 assert(readerSource.includes("action:'open',id,read:true"));
 assert(readerSource.includes('skipHtml'));
