@@ -2,7 +2,7 @@ export const careerLocations = ["Remote", "New York", "London", "Paris", "Dubai"
 export const careerRoles = [
   {
     "slug": "equity-research-analyst",
-    "title": "Equity Research Analyst",
+    "title": "Equity Research Stock Analyst",
     "team": "Research & markets",
     "summary": "Turn company filings, earnings and valuation work into clear stock research for the app.",
     "responsibilities": [
