@@ -11,7 +11,7 @@ vm.runInNewContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),{self});
  handlers.push({data:{json:()=>({id:'bad'})},waitUntil:()=>assert.fail()});
  const provider=fs.readFileSync('components/SiteAccount.tsx','utf8'),prompt=fs.readFileSync('components/DesktopPushPrompt.tsx','utf8');
  assert.match(provider,/state.ready&&<DesktopPushPrompt/);
- assert.match(prompt,/owner!==expected/);assert.match(prompt,/30\*86400000/);
+ assert.match(prompt,/owner!==expected/);assert.match(prompt,/Date.now\(\)-dismissed>=86400000/);
  assert.match(prompt,/user\?\.uid\|\|'guest'/);
  handlers.notificationclick({notification:{close:()=>{},data:{id,guest:true}},waitUntil:p=>pending.push(p)});
  await Promise.all(pending);assert.equal(opened[1],'https://www.stockstobuynow.ai/?from=stock-alert#product-reveal');

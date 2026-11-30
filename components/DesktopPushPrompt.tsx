@@ -30,7 +30,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
     if(sub){if(!active)return;const {getSiteAuth}=await import('../lib/site-auth');if(!active||(await getSiteAuth()).currentUser?.uid!==user?.uid)return;await desktopPushCall({action:'enable',subscription:sub.toJSON()});if(active){localStorage.setItem(PUSH_OWNER,expected);setEnabled(true);setVisible(false);}return;}
    }
    const dismissed=Number(localStorage.getItem('stbn.push.dismissed:'+expected)||0);
-   if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>30*86400000);
+   if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>=86400000);
   };
   void sync().catch(()=>{/* Optional notifications never block account access. */});
   const manage=()=>{setEnabled(false);setMessage('');setVisible(true);};window.addEventListener('manage-desktop-push',manage);
