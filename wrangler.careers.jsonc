@@ -16,5 +16,31 @@
   "main": "services/careers/proxy.mjs",
   "vars": {
     "CAREERS_FUNCTION_URL": "https://us-central1-stocker-fcda2.cloudfunctions.net/careersIntake"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "www.stockstobuynow.ai/company",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/company/",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/company/culture",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/company/culture/",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/company/careers*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/_careers-assets/*",
+      "zone_name": "stockstobuynow.ai"
+    }
+  ]
 }
