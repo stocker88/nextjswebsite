@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSignalsApi"
+      "url": "https://www.stockstobuynow.ai/institutional-api"
     }
   ],
   "security": [

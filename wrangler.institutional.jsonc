@@ -7,6 +7,11 @@
   "assets": {
     "directory": "./institutional-out",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
-  }
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/institutional-api/v1/*"
+    ]
+  },
+  "main": "workers/institutional-api.mjs"
 }

@@ -1,7 +1,7 @@
 """Python 3 example. Replace process_event with durable, idempotent storage."""
 import hashlib, json, os, time, urllib.request, urllib.error, urllib.parse
 from pathlib import Path
-API = "https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSignalsApi/v1/events"
+API = "https://www.stockstobuynow.ai/institutional-api/v1/events"
 # Omit these environment variables to receive all connected categories.
 selection = {name: os.environ[env] for name, env in [
     ("categories", "STBN_CATEGORIES"), ("symbols", "STBN_SYMBOLS"), ("group", "STBN_GROUP")

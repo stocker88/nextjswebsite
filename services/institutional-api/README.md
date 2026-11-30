@@ -61,3 +61,7 @@ Keep `long_option` pending until a protected publisher persists the resolved thr
 `captureInstitutionalIndex` reads protected `indexcandidatesposts/{id}`. Require reviewed, current, non-muted reports with matching identity. Hidden or withdrawn records yield removals. The existing Smart Money capture emits an additional `hedge_fund_signal` only for published fund signal articles with structured signal metadata; ordinary fund disclosure articles stay `fund_activity`. Thirteen event categories are connected.
 
 `GET /v1/calendar` uses the same bearer/paid/rate checks as events. `market-calendar.json` is the app’s matching saved schedule from backend `src/autoreplies/marketCalendarSnapshot.json`, also represented in Flutter `config/market_events.dart`. Keep these synchronized when calendar schedules change and deploy the API function. It is deliberately labelled saved with coverage/checked dates, not live. No publisher notifications, app access rules or visibility changed.
+
+## Branded API transport
+
+Public base URL: `https://www.stockstobuynow.ai/institutional-api`. The existing institutional Cloudflare route proxies only GET `/v1/events`, `/v1/signals`, `/v1/catalog` and `/v1/calendar` to the unchanged authenticated Cloud Function. No cookies or arbitrary destination headers are forwarded; responses are never cached. Billing, key validation and per-key limits remain upstream. The original Cloud Function URL remains compatible.

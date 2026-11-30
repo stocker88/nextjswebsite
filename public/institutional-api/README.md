@@ -4,7 +4,7 @@
 
 Subscribe at https://www.stockstobuynow.ai/institutional-api/ and generate a key after payment is verified. Send `Authorization: Bearer YOUR_API_KEY` from your server. Never embed keys in frontend code. All connected categories are included in the institutional plan; “primary” and “supporting” are research groups, not separate Stripe prices.
 
-Base URL: `https://us-central1-stocker-fcda2.cloudfunctions.net/institutionalSignalsApi`
+Base URL: `https://www.stockstobuynow.ai/institutional-api`
 
 - `GET /v1/catalog`: authenticated category names, connection status and descriptions.
 - `GET /v1/events`: new publications, updates and removals in capture order.
