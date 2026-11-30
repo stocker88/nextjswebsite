@@ -7,6 +7,14 @@
   "assets": {
     "directory": "./careers-deploy-out",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "none"
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/company/careers/api/*"
+    ]
+  },
+  "main": "services/careers/proxy.mjs",
+  "vars": {
+    "CAREERS_FUNCTION_URL": "https://us-central1-stocker-fcda2.cloudfunctions.net/careersIntake"
   }
 }

@@ -6,6 +6,11 @@
         "website": [
           "stocker-marketing-website"
         ]
+      },
+      "storage": {
+        "careers-private": [
+          "stocker-fcda2-careers-private"
+        ]
       }
     }
   },

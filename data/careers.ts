@@ -122,13 +122,13 @@ export const careerRoles = [
   },
   {
     "slug": "model-risk",
-    "title": "Risk & Model Validation Analyst",
+    "title": "Independent Model Validation Analyst",
     "team": "Risk & quality",
-    "summary": "Challenge research assumptions and help the team understand model limitations.",
+    "summary": "Independently challenge research models, assumptions and performance claims before and after release.",
     "responsibilities": [
-      "Independently review models, scenarios and performance calculations.",
-      "Run stress tests and investigate unexpected results.",
-      "Document findings and track fixes with research and engineering teams."
+      "Reproduce results and test data leakage, model stability and downside scenarios.",
+      "Evaluate models separately from their developers and document unresolved limitations.",
+      "Track remediation and escalate material findings to decision-makers."
     ],
     "requirements": [
       "Quantitative risk or model-validation experience.",
@@ -268,6 +268,171 @@ export const careerRoles = [
     "requirements": [
       "Strong organisation, written communication and discretion.",
       "Experience supporting a founder, executive or fast-moving team."
+    ]
+  },
+  {
+    "slug": "backend-api-engineer",
+    "title": "Backend / API Engineer",
+    "team": "Product & engineering",
+    "summary": "Build the services connecting accounts, subscriptions and institutional research delivery.",
+    "responsibilities": [
+      "Own authentication, subscription entitlements and secure API access.",
+      "Build reliable event delivery, rate limits and integrations.",
+      "Test failures, retries and access boundaries and maintain clear API documentation."
+    ],
+    "requirements": [
+      "Production backend experience with APIs, databases and authentication.",
+      "Examples of reliable services and thoughtful security and testing decisions."
+    ]
+  },
+  {
+    "slug": "site-reliability-engineer",
+    "title": "Site Reliability Engineer",
+    "team": "Product & engineering",
+    "summary": "Keep the app, website and institutional API dependable as usage grows.",
+    "responsibilities": [
+      "Build monitoring, actionable alerts and service reliability measures.",
+      "Improve deployment safety, rollback and recovery procedures.",
+      "Coordinate incident response and turn incident reviews into lasting improvements."
+    ],
+    "requirements": [
+      "Experience operating cloud services and diagnosing production incidents.",
+      "Strong automation skills and practical knowledge of observability and capacity planning."
+    ]
+  },
+  {
+    "slug": "qa-test-automation-engineer",
+    "title": "QA / Test Automation Engineer",
+    "team": "Product & engineering",
+    "summary": "Catch problems in the journeys customers rely on before releases reach them.",
+    "responsibilities": [
+      "Automate sign-in, subscription, purchase and account-recovery tests.",
+      "Test notifications, API access and website flows across devices.",
+      "Maintain regression coverage and give engineers reproducible bug reports."
+    ],
+    "requirements": [
+      "Experience with automated API, web or mobile testing.",
+      "Ability to prioritise critical flows and investigate intermittent failures."
+    ]
+  },
+  {
+    "slug": "security-engineer",
+    "title": "Security Engineer",
+    "team": "Risk & quality",
+    "summary": "Protect customer accounts, API credentials and private data across the platform.",
+    "responsibilities": [
+      "Review authentication, permissions, secrets and data-handling boundaries.",
+      "Threat-model new features and coordinate vulnerability remediation.",
+      "Improve security monitoring and support incident investigation and response."
+    ],
+    "requirements": [
+      "Application or cloud security experience and practical engineering skills.",
+      "Evidence of identifying risks and delivering usable security improvements."
+    ]
+  },
+  {
+    "slug": "institutional-solutions-engineer",
+    "title": "Institutional Solutions Engineer",
+    "team": "Client & business",
+    "summary": "Help hedge funds and banks integrate the research API into their systems.",
+    "responsibilities": [
+      "Translate client requirements into integration plans and technical demonstrations.",
+      "Build sample integrations and troubleshoot authentication, replay and delivery.",
+      "Work with sales and engineering to improve documentation and onboarding."
+    ],
+    "requirements": [
+      "Experience integrating APIs with Python, JavaScript or another production language.",
+      "Clear technical communication and an understanding of institutional data workflows."
+    ]
+  },
+  {
+    "slug": "institutional-customer-success",
+    "title": "Institutional Customer Success Manager",
+    "team": "Client & business",
+    "summary": "Help institutional customers get value from their subscription after purchase.",
+    "responsibilities": [
+      "Coordinate onboarding, adoption reviews and renewal preparation.",
+      "Track client goals, feedback and unresolved service issues.",
+      "Work with solutions, support and product teams on clear follow-through."
+    ],
+    "requirements": [
+      "Customer success or relationship-management experience with institutional or technical products.",
+      "Strong organisation, communication and ability to turn feedback into action."
+    ]
+  },
+  {
+    "slug": "research-editor-performance-analyst",
+    "title": "Research Editor & Performance Analyst",
+    "team": "Research & markets",
+    "summary": "Make published research clear and performance reporting consistent and complete.",
+    "responsibilities": [
+      "Edit research explanations and verify supporting sources.",
+      "Reconcile return calculations, time periods and benchmark comparisons.",
+      "Review coverage of unsuccessful ideas, corrections and changes to earlier research."
+    ],
+    "requirements": [
+      "Financial editing or investment performance-analysis experience.",
+      "Strong numerical judgement and examples of careful, evidence-based writing."
+    ]
+  },
+  {
+    "slug": "people-hr-manager",
+    "title": "People / HR Manager",
+    "team": "Operations",
+    "summary": "Build clear people processes for a team working across locations.",
+    "responsibilities": [
+      "Coordinate onboarding, employee support and manager guidance.",
+      "Maintain accurate confidential records and consistent people processes.",
+      "Work with local specialists on employment arrangements and policies."
+    ],
+    "requirements": [
+      "People operations or HR experience in a growing organisation.",
+      "Discretion, sound judgement and experience supporting distributed teams."
+    ]
+  },
+  {
+    "slug": "talent-acquisition",
+    "title": "Talent Acquisition Specialist",
+    "team": "Operations",
+    "summary": "Help research, engineering and business teams find and assess candidates.",
+    "responsibilities": [
+      "Build role-specific sourcing plans with hiring managers.",
+      "Coordinate interviews and communicate clearly with applicants.",
+      "Maintain structured assessments and improve the candidate experience."
+    ],
+    "requirements": [
+      "Recruiting experience for technical, financial or specialist roles.",
+      "Strong organisation and careful handling of applicant information."
+    ]
+  },
+  {
+    "slug": "finance-manager",
+    "title": "Finance & FP&A Manager",
+    "team": "Operations",
+    "summary": "Help the company plan spending, understand revenue and manage its finances.",
+    "responsibilities": [
+      "Build budgets, cash forecasts and management reports.",
+      "Reconcile subscription revenue and coordinate accounting and financial controls.",
+      "Support planning decisions with clear assumptions and scenario analysis."
+    ],
+    "requirements": [
+      "Corporate finance, accounting or FP&A experience.",
+      "Strong spreadsheet modelling and an ability to explain financial drivers."
+    ]
+  },
+  {
+    "slug": "legal-counsel",
+    "title": "Legal Counsel",
+    "team": "Operations",
+    "summary": "Support commercial agreements, data rights and the legal work behind the product.",
+    "responsibilities": [
+      "Review institutional API agreements, vendor contracts and licensing terms.",
+      "Advise on privacy, intellectual property and product-related legal questions.",
+      "Coordinate with specialist counsel across relevant jurisdictions."
+    ],
+    "requirements": [
+      "Legal qualification in a relevant jurisdiction and suitable commercial experience.",
+      "Experience with technology or financial-services products and clear practical advice."
     ]
   }
 ];

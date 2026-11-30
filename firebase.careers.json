@@ -1,0 +1,5 @@
+{
+ "functions": [{"source":"services/careers","codebase":"careers","ignore":["node_modules","test","README.md","proxy.mjs"]}],
+ "firestore": [{"database":"careers-private","rules":"services/careers/firestore.rules"}],
+ "storage": [{"target":"careers-private","rules":"services/careers/storage.rules"}]
+}
