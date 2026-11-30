@@ -7,7 +7,7 @@ def api(path,data=None):
 zones=api('/zones?name=stockstobuynow.ai');assert len(zones)==1
 prefix='/zones/'+zones[0]['id']+'/workers/routes'
 routes=api(prefix)
-for pattern in ['www.stockstobuynow.ai/company/careers','www.stockstobuynow.ai/company/careers/','www.stockstobuynow.ai/_careers-assets/*']:
+for pattern in ['www.stockstobuynow.ai/company/careers*','www.stockstobuynow.ai/_careers-assets/*']:
  matches=[r for r in routes if r['pattern']==pattern]
  assert len(matches)<=1
  if matches and matches[0].get('script')=='stockstobuynow-research':continue
