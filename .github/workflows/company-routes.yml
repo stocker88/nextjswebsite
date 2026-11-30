@@ -1,0 +1,14 @@
+name: Connect company page routes
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - name: Route published company pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: python3 scripts/partial/route-careers.py
