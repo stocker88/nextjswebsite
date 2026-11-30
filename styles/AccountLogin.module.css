@@ -2,3 +2,27 @@
 .more{text-align:center;margin:0 0 20px}.moreToggle{border:0;background:transparent;color:#bdc8dd;font:inherit;font-size:12px;padding:10px;cursor:pointer}.moreToggle span{margin-left:8px}.socialIcons{display:flex;justify-content:center;gap:14px;margin-top:12px}.socialIcons button{display:grid;place-items:center;width:46px;height:46px;border:1px solid #7485a855;border-radius:50%;background:#ffffff0a;color:#f1f5ff;cursor:pointer}.socialIcons svg{width:20px;height:20px}.socialIcons button:disabled{opacity:.4;cursor:not-allowed}.more .setupNote{font-size:11px;line-height:1.6;margin:12px auto;max-width:300px}.more button:focus-visible{outline:2px solid #c6a7ff;outline-offset:3px}.linkConfirm{border:1px solid #c6a7ff66;border-radius:14px;padding:16px;margin:14px 0}.linkConfirm button{display:block;width:100%;margin-top:8px;border:1px solid #ffffff33;border-radius:10px;background:#a88be8;color:#10172a;padding:11px;cursor:pointer}.linkConfirm button+button{background:transparent;color:#bdc8dd}
 
 .appBar{color:#f4f6ff;position:absolute;inset:0 0 auto;min-height:72px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 32px;background:#080f22dd;border-bottom:1px solid #ffffff12;z-index:20}@media(max-width:600px){.appBar{padding:14px 20px;min-height:68px}}
+.accountPage{flex-direction:column;justify-content:flex-start;align-items:center;gap:20px;padding-top:100px}
+.accountPage>.back{width:100%;max-width:760px;align-self:center}
+.accountCard{max-width:760px;padding:36px;text-align:left}
+.accountCard h1{font-size:34px;letter-spacing:-1px}
+.accountCard h2{font-size:20px;font-weight:600;line-height:1.35;margin:0 0 10px}
+.accountCard p{margin:8px 0 16px}
+.accountCard .providers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0 12px}
+.accountCard .providers button{background:#1d2c43;color:#eef3ff;border-color:#485b78;text-align:left;justify-content:flex-start;padding:14px 16px}
+.accountCard .providers button:disabled{opacity:.65;cursor:default}
+.accountCard .hint{text-align:left}
+.phonePanel,.settingsPanel{text-align:left;margin:28px 0 0;padding:24px;border:1px solid #ffffff20;border-radius:18px;background:#0b1528;color:#f4f6ff;min-width:0}
+.phonePanel h2,.settingsPanel h2{font-size:20px;line-height:1.35;font-weight:600;margin:0 0 10px}
+.phonePanel p,.settingsPanel p{font-size:14px;line-height:1.65;margin:10px 0 16px;color:#b1c0d9}
+.phonePanel label{display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;color:#dce5f6;margin:20px 0 8px}
+.phonePanel input{box-sizing:border-box;display:block;width:100%;min-height:48px;border:1px solid #61718e;border-radius:10px;background:#162238;color:#fff;padding:12px 14px;font:inherit;font-size:16px;line-height:1.4;color-scheme:dark}
+.phonePanel input::placeholder{color:#94a5bf;opacity:1}
+.phonePanel button,.settingsPanel button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:12px 18px;margin:8px 8px 8px 0;border:1px solid #7199c9;border-radius:10px;background:#2c507d;color:#fff;font:inherit;font-size:14px;font-weight:600;line-height:1.4;cursor:pointer}
+.phonePanel button:hover,.settingsPanel button:hover{background:#375f8f}
+.phonePanel button:disabled,.settingsPanel button:disabled{opacity:.55;cursor:not-allowed}
+.phonePanel input:focus-visible,.phonePanel button:focus-visible,.settingsPanel button:focus-visible{outline:2px solid #c6a7ff;outline-offset:3px}
+.phonePanel .hint{font-size:12px;line-height:1.6;text-align:left;margin:10px 0 16px}
+.phonePanel details{border-top:1px solid #ffffff18;margin-top:18px;padding-top:16px}
+.phonePanel summary{font-size:13px;color:#c3b1ff;cursor:pointer}
+@media(max-width:600px){.accountPage{padding:88px 16px 32px}.accountCard{padding:24px 18px}.accountCard .providers{grid-template-columns:1fr}.phonePanel,.settingsPanel{padding:18px}.phonePanel button,.settingsPanel button{width:100%;margin-right:0}}
