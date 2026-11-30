@@ -9,14 +9,5 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
-  "routes": [
-    {
-      "pattern": "www.stockstobuynow.ai/news/*",
-      "zone_name": "stockstobuynow.ai"
-    },
-    {
-      "pattern": "www.stockstobuynow.ai/_mover-news-assets/*",
-      "zone_name": "stockstobuynow.ai"
-    }
-  ]
+  "routes": []
 }
