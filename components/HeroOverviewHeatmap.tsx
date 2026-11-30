@@ -1,4 +1,6 @@
 import LocalizedContent from './localization/LocalizedContent';
+import FundHeatmapPicker from './heatmap/FundHeatmapPicker';
+import {FundHeatmap,fundHeatmapRows} from '../lib/fund-heatmap';
 import {heroGroupGeometry,heroTileFont,heroTileValue} from '../lib/hero-heatmap-layout';
 import HeatmapShare from './heatmap/HeatmapShare';
 import {stockPageHref} from '../lib/stock-page';
@@ -7,7 +9,9 @@ import {HeatStock, Period, heatColor, percent, periodScale, tile, TileSizing, He
 import styles from '../styles/HeroProductReveal.module.css';
 
 type Props = {maxHeight?:number; rows: HeatStock[]; period: Period; asOf: string; sessionLabel?:string; sharePath?:string; actions?:boolean; details?:boolean; sizing?:TileSizing; grouping?:HeatGrouping; universe?:HeatStock[]; colorblind?:boolean; fixed?:boolean; groupNames?:string[]};
-export default function HeroOverviewHeatmap({rows, period, asOf, sessionLabel, sharePath, actions=true, details=true, sizing="weight", grouping="industry", universe=rows, colorblind=false, fixed=false, groupNames=[], maxHeight}: Props) {
+export default function HeroOverviewHeatmap({rows:marketRows, period, asOf, sessionLabel, sharePath, actions=true, details=true, sizing="weight", grouping="industry", universe=marketRows, colorblind=false, fixed=false, groupNames=[], maxHeight}: Props) {
+  const [fund,setFund]=useState<FundHeatmap|null>(null);
+  const rows=fund?fundHeatmapRows(fund,universe):marketRows;
   const ref = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState(640);
   useEffect(() => {
@@ -27,8 +31,10 @@ export default function HeroOverviewHeatmap({rows, period, asOf, sessionLabel, s
   }, [rows,size,mapHeight,grouping,sizing,universe,fixed,groupNames]);
   const change = (row: HeatStock) => row.asOf === asOf ? row.changes[period] : null;
   return <LocalizedContent><>
-    {actions&&<div style={{display:'flex',justifyContent:'flex-end',marginBottom:10,alignItems:'center',gap:8,flexWrap:'wrap'}}><HeatmapShare rows={rows.map(r=>r.asOf===asOf?r:{...r,changes:{...r.changes,[period]:null}})} period={period} asOf={asOf} sector="all" sizing={sizing} grouping={grouping} universe={universe} sessionLabel={sessionLabel} viewUrl={`https://www.stockstobuynow.ai${sharePath||'/stock-market-heatmap/'}?period=${period}${sharePath?.includes('premarket')?'&session=preMarket':sharePath?.includes('after-hours')?'&session=afterHours':''}`} direction="all" colorblind={colorblind} fixed={fixed} groupNames={groupNames} renderSize={size}/></div>}
-    <div ref={ref} className={styles.overviewMap} style={maxHeight ? {height:mapHeight,aspectRatio:"auto"} : undefined} aria-label={`S&P 500 heatmap, ${rows.length} holdings grouped by ${grouping}`}>
+    {fund&&<p>{fund.name} · Disclosed holdings {fund.period}</p>}
+    {fund&&<p>Disclosed equities · Stock returns, not actual fund performance. Tile size reflects reported holding value.</p>}
+    {actions&&<div style={{display:'flex',justifyContent:'flex-end',marginBottom:10,alignItems:'center',gap:8,flexWrap:'wrap'}}><FundHeatmapPicker value={fund} onChange={setFund}/><HeatmapShare portfolioLabel={fund?`${fund.name} · ${fund.period}`:undefined} rows={rows.map(r=>r.asOf===asOf?r:{...r,changes:{...r.changes,[period]:null}})} period={period} asOf={asOf} sector="all" sizing={sizing} grouping={grouping} universe={universe} sessionLabel={sessionLabel} viewUrl={`https://www.stockstobuynow.ai${sharePath||'/stock-market-heatmap/'}?period=${period}${fund?'&fund='+encodeURIComponent(fund.id):''}${sharePath?.includes('premarket')?'&session=preMarket':sharePath?.includes('after-hours')?'&session=afterHours':''}`} direction="all" colorblind={colorblind} fixed={fixed} groupNames={groupNames} renderSize={size}/></div>}
+    <div ref={ref} className={styles.overviewMap} style={maxHeight ? {height:mapHeight,aspectRatio:"auto"} : undefined} aria-label={`${fund?fund.name:'S&P 500'} heatmap, ${rows.length} holdings grouped by ${grouping}`}>
       {groups.map(groupTile => {
         const {item:group,x,y,width,height}=groupTile;
         const {header,gap,width:w,height:h,cells:stocks}=heroGroupGeometry(groupTile,size,weight);
@@ -46,6 +52,6 @@ export default function HeroOverviewHeatmap({rows, period, asOf, sessionLabel, s
         </div>;
       })}
     </div>
-    {details&&<div className={styles.overviewDetail}><strong>{rows.length} S&P 500 holdings · Sized by index weight</strong><span>Tap a stock to open its company page. Gray means unavailable data.</span></div>}
+    {details&&<div className={styles.overviewDetail}><strong>{rows.length} {fund?'disclosed equity holdings · Sized by reported value':'S&P 500 holdings · Sized by index weight'}</strong><span>Tap a stock to open its company page. Gray means unavailable data.</span></div>}
   </></LocalizedContent>;
 }
