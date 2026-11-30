@@ -15,6 +15,13 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
   const sync=async()=>{
    const owner=localStorage.getItem(PUSH_OWNER);
    const expected=user?.uid||'guest';
+   // Stop guest delivery immediately during account/device verification, but
+   // preserve the browser's consent so it can resume under account rules.
+   if(owner==='guest'&&user&&!allowed){
+    const r=await pushRegistration(),sub=await r.pushManager.getSubscription();
+    if(sub&&active){await desktopPushCall({action:'claim',subscription:sub.toJSON()});if(active)localStorage.setItem(PUSH_OWNER,user.uid);}
+    if(active)setVisible(false);return;
+   }
    if(owner&&owner!==expected&&!(owner==='guest'&&user&&allowed)){await stopDesktopPush().catch(()=>{});}
    if(!allowed||!active){setVisible(false);return;}
    const config=await desktopPushCall<{publicKey:string}>({action:'config'});if(!active)return;setKey(config.publicKey);
