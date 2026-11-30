@@ -6,8 +6,10 @@ import {rememberDesktopThread} from '../lib/desktop-access';
 import {desktopAlertRoute,type DesktopAlert as Alert} from '../lib/desktop-alert-route';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import s from '../styles/DesktopPush.module.css';
+import DesktopPushTest from './DesktopPushTest';
 export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed:boolean}){
  const {t}=useSiteLanguage(),router=useRouter();
+ const [testing,setTesting]=useState(false);
  const [homeScreenHelp,setHomeScreenHelp]=useState(false);
  const [visible,setVisible]=useState(false),[enabled,setEnabled]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[key,setKey]=useState(''),[alert,setAlert]=useState<Alert|null>(null);
  useEffect(()=>{
@@ -40,8 +42,9 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>=86400000);
   };
   void sync().catch(()=>{/* Optional notifications never block account access. */});
+  const test=()=>setTesting(true);window.addEventListener('test-desktop-push',test);
   const manage=()=>{setEnabled(false);setMessage('');setVisible(true);};window.addEventListener('manage-desktop-push',manage);
-  return()=>{active=false;window.removeEventListener('manage-desktop-push',manage);setEnabled(false);};
+  return()=>{active=false;window.removeEventListener('manage-desktop-push',manage);window.removeEventListener('test-desktop-push',test);setTesting(false);setEnabled(false);};
  },[user?.uid,allowed]);
  useEffect(()=>{
   if(router.pathname==='/notification-post')return;
@@ -66,7 +69,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const bytes=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
    const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
    const {getSiteAuth}=await import('../lib/site-auth');if((await getSiteAuth()).currentUser?.uid!==uid){await sub.unsubscribe();return;}
-   await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid||'guest');setEnabled(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
+   await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid||'guest');setEnabled(true);setTesting(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
    // Native delivery remains available if Firebase is temporarily unavailable;
    // refresh registration on the next visit without asking for consent again.
    await registerFirebasePush(r,key,uid).catch(()=>false);
@@ -79,5 +82,5 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
   <button className={s.dismissHint} onClick={dismiss} aria-label={t('Not now')}>×</button>
   <svg className={s.shareArrow} width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3v21m-8-8 8 8 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
  </section>:null;
-return <>{visible&&!enabled&&<section className={s.prompt} aria-label={t('Browser notifications')}><strong>🚨 {t('Get live stocks-to-buy alerts')} 🟢</strong><p>{user?t('Receive browser notifications based on your membership and app notification preferences.'):t('Get market insights, results and updates. No account needed. Enable alerts to receive browser notifications.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
+return <>{testing&&<DesktopPushTest onClose={()=>setTesting(false)}/>} {visible&&!enabled&&!testing&&<section className={s.prompt} aria-label={t('Browser notifications')}><strong>🚨 {t('Get live stocks-to-buy alerts')} 🟢</strong><p>{user?t('Receive browser notifications based on your membership and app notification preferences.'):t('Get market insights, results and updates. No account needed. Enable alerts to receive browser notifications.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
 }
