@@ -25,7 +25,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>30*86400000);
   };
   void sync().catch(()=>{/* Optional notifications never block account access. */});
-  const manage=()=>{setMessage('');setVisible(true);};window.addEventListener('manage-desktop-push',manage);
+  const manage=()=>{setEnabled(false);setMessage('');setVisible(true);};window.addEventListener('manage-desktop-push',manage);
   return()=>{active=false;window.removeEventListener('manage-desktop-push',manage);setEnabled(false);};
  },[user?.uid,allowed]);
  useEffect(()=>{
@@ -42,10 +42,10 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const bytes=Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
    const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
    const {getSiteAuth}=await import('../lib/site-auth');if((await getSiteAuth()).currentUser?.uid!==uid){await sub.unsubscribe();return;}
-   await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid);setEnabled(true);setMessage(t('Desktop notifications enabled. Your membership and app preferences apply.'));
+   await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid);setEnabled(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
   }catch{setMessage(t('Could not enable notifications. Please try again.'));}finally{setBusy(false);}
  }
  function dismiss(){if(user)localStorage.setItem('stbn.push.dismissed:'+user.uid,String(Date.now()));setVisible(false);}
  if(!allowed||!user)return null;
- return <>{visible&&<section className={s.prompt} aria-label={t('Desktop notifications')}><strong>{t('Stay up to date with your alerts')}</strong><p>{t('Receive browser notifications based on your membership and app notification preferences.')}</p>{message&&<p role="status">{message}</p>}<div>{enabled?<button disabled={busy} onClick={()=>{setBusy(true);void stopDesktopPush().then(()=>{setEnabled(false);setMessage(t('Desktop notifications disabled.'));}).catch(()=>setMessage(t('Please try again.'))).finally(()=>setBusy(false));}}>{t('Turn off on this browser')}</button>:<button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button>}<button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
+ return <>{visible&&!enabled&&<section className={s.prompt} aria-label={t('Desktop notifications')}><strong>{t('Stay up to date with your alerts')}</strong><p>{t('Receive browser notifications based on your membership and app notification preferences.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
 }
