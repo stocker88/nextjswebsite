@@ -4,6 +4,7 @@
 
 html {
     scroll-behavior: smooth;
+    background-color: #00a3f5;
 }
 
 /* ==========================================================================
@@ -88,17 +89,16 @@ html[data-site-account="signed-in"] .site-header:not(.is-scrolled) > nav {
     [data-home-motion] { --home-nav-height: 68px; }
 }
 
-/* Safari samples a 2px band 4px inside the viewport and ignores boxes
-   <=10px tall. Keep an 11px box, hiding 5px above the viewport so only
-   6px extends below the safe area, separate from the blurred layer. */
+/* Solid, viewport-aligned tint surface outside the sticky/blurred header.
+   Keep it fully on-screen so Safari can use it for the top status-bar tint. */
 .site-header-edge {
     display: block;
     position: fixed;
     z-index: 1001;
-    top: -5px;
+    top: 0;
     left: 0;
     right: 0;
-    height: calc(env(safe-area-inset-top, 0px) + 11px);
+    height: max(12px, calc(env(safe-area-inset-top, 0px) + 6px));
     background-color: var(--header-edge-color, #00a3f5);
     pointer-events: none;
 }

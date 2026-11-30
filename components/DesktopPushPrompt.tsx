@@ -62,16 +62,10 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
  }
  function dismiss(){try{localStorage.setItem('stbn.push.dismissed:'+(user?.uid||'guest'),String(Date.now()));}finally{setVisible(false);}}
  if(!allowed)return null;
- if(homeScreenHelp)return visible?<section className={s.prompt} aria-label={t('Browser notifications')}>
-  <strong>🚨 {t('Get live stocks-to-buy alerts')} 🟢</strong>
-  <p>{t('On iPhone or iPad, add this website to your Home Screen to enable alerts. No account needed.')}</p>
-  <ol className={s.steps}>
-   <li>{t('Open this website in Safari and tap Share (the square with an arrow).')}</li>
-   <li>{t('Choose Add to Home Screen, then tap Add.')}</li>
-   <li>{t('Open the new Home Screen icon, tap Enable notifications, then Allow.')}</li>
-  </ol>
-  <p>{t('Requires iOS or iPadOS 16.4 or later. Signed-in accounts follow their membership and alert preferences.')}</p>
-  <div><button onClick={dismiss}>{t('Not now')}</button></div>
+ if(homeScreenHelp)return visible?<section className={`${s.prompt} ${s.installHint}`} aria-label={t('Browser notifications')}>
+  <p>{t('Tap')}{' '}<svg className={s.stepIcon} width="18" height="18" viewBox="0 0 24 24" fill="none" role="img" aria-label={t('Menu')}><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>{' → '}<svg className={s.stepIcon} width="18" height="18" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label={t('More options')}><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>{' → '}{t('Share → Add to Home Screen to enable stocks-to-buy now alerts.')}</p>
+  <button className={s.dismissHint} onClick={dismiss} aria-label={t('Not now')}>×</button>
+  <svg className={s.shareArrow} width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M14 3v21m-8-8 8 8 8-8" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
  </section>:null;
 return <>{visible&&!enabled&&<section className={s.prompt} aria-label={t('Browser notifications')}><strong>🚨 {t('Get live stocks-to-buy alerts')} 🟢</strong><p>{user?t('Receive browser notifications based on your membership and app notification preferences.'):t('Get market insights, results and updates. No account needed. Enable alerts to receive browser notifications.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
 }

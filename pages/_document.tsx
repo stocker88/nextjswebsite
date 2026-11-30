@@ -12,7 +12,7 @@ export default function Document(props) {
   return (
     <Html lang={languageOf(props.__NEXT_DATA__?.page || '')} dir={languageOf(props.__NEXT_DATA__?.page || '')==='ar'?'rtl':'ltr'} >
       <Head><script dangerouslySetInnerHTML={{__html:deviceFirstPaint}} /><style dangerouslySetInnerHTML={{__html:devicePresentation}} /><script dangerouslySetInnerHTML={{__html:accountFirstPaint}} /><script dangerouslySetInnerHTML={{__html:`(function(){try{var h=JSON.parse(localStorage.getItem(${JSON.stringify(SITE_ACCOUNT_HINT_KEY)})||'null'),r=document.documentElement;if(r.dataset.siteAccount==='signed-in'&&h&&typeof h.photo==='string'&&h.photo.toLowerCase().startsWith('https://')){r.style.setProperty('--site-account-photo','url('+JSON.stringify(h.photo)+')');r.style.setProperty('--site-account-initials-opacity','0');}}catch(e){}})();`}} /></Head>
-         <body style={{ background: "#121212" }}>
+         <body style={{ background: "#00a3f5" }}>
         <Main />
         <NextScript />
       </body>

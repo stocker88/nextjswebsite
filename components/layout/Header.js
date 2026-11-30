@@ -170,8 +170,8 @@ export default function Header({
   return (
     <LocalizedContent><>
       {browserTheme}
+      <span className="site-header-edge" aria-hidden="true" style={{'--header-edge-color': chromeColor}} />
       <header className={`site-header ${isHomePage ? 'is-home' : ''} ${!isHomePage || isScrolled ? 'is-scrolled' : ''}`} style={{'--header-top-color': bannerColors.top + 'b3', '--header-bottom-color': bannerColors.bottom + 'b3', '--header-edge-color': chromeColor, '--header-surface-color': isOpen ? '#0b1323' : undefined}}>
-        <span className="site-header-edge" aria-hidden="true" />
         <nav className={menuStyles.nav} aria-label="Main navigation">
           <a className={menuStyles.brand} href={localizedHref(homeHref)} onClick={closeMenu}>
             <Image
