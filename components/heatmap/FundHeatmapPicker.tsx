@@ -12,7 +12,7 @@ export default function FundHeatmapPicker({value,onChange}:{value:FundHeatmap|nu
   dialog.current?.showModal();setQuery('');setError('');
   if(profiles.length>publicHeatmapFunds.length)return;
   const sequence=++request.current;
-  try{const result=await loadHeatmapCatalog();if(sequence===request.current)setProfiles([...publicHeatmapFunds,...result.filter(p=>p.kind==='funds'&&!publicHeatmapFunds.some(f=>f.id===p.id))]);}
+  try{const result=await loadHeatmapCatalog();if(sequence===request.current)setProfiles(result);}
   catch{/* Public filing portfolios remain available without private access. */}
   finally{if(sequence===request.current)setBusy(false)}
  }
@@ -29,6 +29,6 @@ export default function FundHeatmapPicker({value,onChange}:{value:FundHeatmap|nu
  {positionType!=='stocks'&&<label>Option positions <select disabled={busy} value={positionType} onChange={e=>{setPositionType(e.target.value as FundPositionType);setError('')}}><option value="options">All</option><option value="calls">Calls</option><option value="puts">Puts</option></select></label>}
  <input autoFocus aria-label="Search funds or managers" placeholder="Search funds or managers" value={query} onChange={e=>setQuery(e.target.value)}/>
  {busy&&<p role="status">Loading holdings…</p>}{error&&<p role="alert">{error} {!profiles.length&&<button onClick={open}>Retry</button>}</p>}
- <div className={styles.list}>{profiles.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())).map(p=><button key={p.id} className={styles.row} disabled={busy} onClick={()=>select(p)}>{p.name} {value?.id===p.id?'✓':''}<small>Latest disclosed holdings</small></button>)}</div>
+ <div className={styles.list}>{profiles.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())&&(positionType==='stocks'||p.positions?.[positionType]===true)).map(p=><button key={p.id} className={styles.row} disabled={busy} onClick={()=>select(p)}>{p.name} {value?.id===p.id?'✓':''}<small>Latest disclosed holdings</small></button>)}</div>
  <p>{positionType==='stocks'?'Tile size: reported equity holding value. Colour: stock returns, not actual fund performance.':'Tile size: disclosed underlying value, not option premium. Colour: underlying stock performance, not option returns. Put returns are not inverted.'} Missing quotes appear grey.</p></dialog></>;
 }
