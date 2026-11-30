@@ -19,6 +19,7 @@ jobs:
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
       - run: node --test services/institutional-api/test/*.test.js
+      - run: node scripts/institutional-analytics-check.cjs && node scripts/analytics-check.cjs
       - run: node scripts/partial/institutional.cjs
       - name: Publish only institutional HTML and assets
         env:

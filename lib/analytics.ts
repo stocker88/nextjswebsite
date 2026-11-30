@@ -1,3 +1,4 @@
+import {analyticsExcluded} from './analytics-preferences';
 import { captureAcquisition, acquisitionCampaign } from './acquisition';
 import ReactGA from 'react-ga4';
 
@@ -22,7 +23,7 @@ export function safeAnalyticsUrl(raw: string): string {
 let initialized = false;
 
 export function initializeAnalytics() {
-  if (initialized || typeof window === 'undefined') return;
+  if (analyticsExcluded() || initialized || typeof window === 'undefined') return;
 
   ReactGA.initialize(GA_MEASUREMENT_ID, {
     gtagOptions: { send_page_view: false },
@@ -32,6 +33,7 @@ export function initializeAnalytics() {
 }
 
 export function trackPageView(path: string) {
+  if(analyticsExcluded())return;
   initializeAnalytics();
   ReactGA.send({
     hitType: 'pageview',
@@ -51,6 +53,7 @@ export function trackAppStoreClick({
   placement,
   linkUrl,
 }: AppStoreClick) {
+  if(analyticsExcluded())return;
   // Explicit CTA handlers and the global anchor listener share this guard.
   const key=store;
   if(lastStoreClick?.key===key&&Date.now()-lastStoreClick.at<500)return;
@@ -70,6 +73,7 @@ export function trackAppStoreClick({
 
 let lastStoreClick:{key:string;at:number}|null=null;
 export function trackAuthentication(method:string,isNewUser:boolean) {
+  if(analyticsExcluded())return;
   try {
     initializeAnalytics();
     ReactGA.event(isNewUser?'sign_up':'login',{method,...acquisitionCampaign(),site_version:SITE_VERSION});

@@ -1,3 +1,6 @@
+import {trackInstitutional} from '../lib/institutional-analytics';
+import InstitutionalSyntax from './InstitutionalSyntax';
+import categories from '../data/institutional-categories.json';
 import {useState} from 'react';
 import s from '../styles/InstitutionalApi.module.css';
 
@@ -63,11 +66,13 @@ console.log('Next cursor:', page.next_cursor);
 console.log('More pages:', page.has_more);`},
 ];
 
-export default function InstitutionalCodeExamples(){
+export default function InstitutionalCodeExamples({category,onCategoryChange}:{category:string;onCategoryChange:(category:string)=>void}){
  const [selected,setSelected]=useState(0),[copied,setCopied]=useState('');
- const example=examples[selected];
- function select(index:number){setSelected(index);setCopied('');}
- return <div className={s.examples}>
+ const example={...examples[selected],code:examples[selected].code.replace(/stock_research/g,category)};
+ const language=(['http','curl','python','javascript'] as const)[selected];
+ function select(index:number){trackInstitutional('language_select',examples[index].label);setSelected(index);setCopied('');}
+ return <div className={s.examples} id="signal-examples">
+  <div className={s.feedPicker}><div><span className={s.methodBadge}>GET</span><span>/v1/events</span></div><label>Research feed <select value={category} onChange={e=>{trackInstitutional('feed_select',e.target.value);onCategoryChange(e.target.value);setCopied('');}}>{categories.filter(c=>c.status==='enabled').map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label></div>
   <div className={s.exampleToolbar}>
    <div role="tablist" aria-label="Stock signal request language" className={s.exampleTabs}>
     {examples.map((item,index)=><button key={item.label} type="button" role="tab" id={`signal-tab-${index}`} aria-controls={`signal-panel-${index}`} aria-selected={selected===index} tabIndex={selected===index?0:-1} onClick={()=>select(index)} onKeyDown={event=>{
@@ -80,12 +85,12 @@ export default function InstitutionalCodeExamples(){
      event.preventDefault();select(next);document.getElementById(`signal-tab-${next}`)?.focus();
     }}>{item.label}</button>)}
    </div>
-   <button type="button" className={s.copyExample} onClick={async()=>{try{await navigator.clipboard.writeText(example.code);setCopied('Copied');}catch{setCopied('Select the code to copy manually.');}}}>Copy code</button>
+   <button type="button" className={s.copyExample} onClick={async()=>{try{await navigator.clipboard.writeText(example.code);trackInstitutional('code_copy',`${category}:${example.label}`);setCopied('Copied');}catch{setCopied('Select the code to copy manually.');}}}>Copy code</button>
   </div>
   <div role="tabpanel" id={`signal-panel-${selected}`} aria-labelledby={`signal-tab-${selected}`} tabIndex={0}>
    <p className={s.exampleNote}>{example.note}</p>
-   <pre className={s.exampleCode}><code>{example.code}</code></pre>
+   <pre className={s.exampleCode}><InstitutionalSyntax code={example.code} language={language} lineNumbers/></pre>
   </div>
-  <div className={s.exampleFooter}><span>GET /v1/events · stock_research</span><span role="status" aria-live="polite">{copied}</span></div>
+  <div className={s.exampleFooter}><span>{examples[selected].label} · {category}</span><span role="status" aria-live="polite">{copied}</span></div>
  </div>;
 }

@@ -7,7 +7,7 @@ const ga = {initialize(){},set(){},event:(...args)=>events.push(args),send(){}};
 const exportsObject = {};
 const context = {exports:exportsObject,process:{env:{}},URL,URLSearchParams,Date,
   window:{location:{pathname:'/learn'}},document:{referrer:''},
-  require:(name)=>name==='react-ga4'?{default:ga,__esModule:true}:{captureAcquisition:(...args)=>captures.push(args),acquisitionCampaign:()=>({utm_source:'instagram',utm_campaign:'test'})}};
+  require:(name)=>name==='./analytics-preferences'?{analyticsExcluded:()=>false}:name==='react-ga4'?{default:ga,__esModule:true}:{captureAcquisition:(...args)=>captures.push(args),acquisitionCampaign:()=>({utm_source:'instagram',utm_campaign:'test'})}};
 vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/analytics.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,esModuleInterop:true}}).outputText,context);
 const api=exportsObject;
 assert.equal(api.appDownloadStore('https://apps.apple.com/us/app/stocker/id1565527320'),'apple');

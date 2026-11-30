@@ -1,3 +1,4 @@
+import {analyticsExcluded} from './analytics-preferences';
 import {browserIdentity} from './browser-identity';
 const ENDPOINT = 'https://us-central1-stocker-fcda2.cloudfunctions.net/recordWebsiteVisit';
 const IDENTITY = 'stocker.acquisition.v1';
@@ -23,6 +24,7 @@ let savedCampaign: Campaign = {};
 const random = (bytes:number) => Array.from(crypto.getRandomValues(new Uint8Array(bytes))).map(n=>n.toString(16).padStart(2,'0')).join('');
 // Anonymous sign-in attempts use the existing token-protected visit endpoint.
 export function recordSignupAttempt(signupEvent:unknown){
+ if(analyticsExcluded())return;
  try{
   const data={...payload(),signupEvent};
   const send=(retry=0)=>void fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),keepalive:true})
@@ -84,6 +86,7 @@ function payload(campaign:Campaign={},store?:'apple'|'google') {
   return {...identity(),browserId:browserIdentity(),sessionId:session(),path:location.pathname,referrer:originalReferrer,...savedCampaign,store};
 }
 export function captureAcquisition(campaign:Campaign={}, store?:'apple'|'google') {
+  if(analyticsExcluded())return;
   if(typeof window==='undefined')return;
   try {
     const data=payload(campaign,store);
@@ -132,6 +135,7 @@ export function attributionLink(raw:string):string {
   }catch(_){return raw;}
 }
 export function installAcquisitionCapture():()=>void {
+  if(analyticsExcluded())return ()=>{};
   captureAcquisition();
   const click=(event:Event)=>{
     const target=event.target instanceof Element?event.target.closest('a'):null;
@@ -155,6 +159,7 @@ export type AcquisitionStatus={saved:boolean;sourceKnown:boolean;needsSourceQues
 const linked=new Map<string,Promise<AcquisitionStatus|undefined>>();
 export const sourceOptions=[['instagram','Instagram'],['facebook','Facebook'],['tikTok','TikTok'],['twitter','X / Twitter'],['google','Google search'],['linkedIn','LinkedIn'],['whatsapp','WhatsApp'],['friend','A friend'],['appStore','App Store / Google Play'],['other','Other'],['notSure','Not sure']] as const;
 export async function linkWebsiteAcquisition(uid:string,reportedSource?:string):Promise<AcquisitionStatus|undefined> {
+  if(analyticsExcluded())return;
   const {getSiteAuth}=await import('./site-auth');
   const auth=await getSiteAuth();
   if(auth.currentUser?.uid!==uid)return;
