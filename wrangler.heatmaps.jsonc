@@ -4,11 +4,75 @@
   "compatibility_date": "2026-11-30",
   "workers_dev": false,
   "preview_urls": false,
-  "assets": {"directory": "./heatmaps-out", "html_handling": "auto-trailing-slash", "not_found_handling": "none"},
+  "assets": {
+    "directory": "./heatmaps-out",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
   "routes": [
-    {"pattern": "www.stockstobuynow.ai/stock-market-heatmap*", "zone_name": "stockstobuynow.ai"},
-    {"pattern": "www.stockstobuynow.ai/premarket-stock-heatmap*", "zone_name": "stockstobuynow.ai"},
-    {"pattern": "www.stockstobuynow.ai/after-hours-stock-heatmap*", "zone_name": "stockstobuynow.ai"},
-    {"pattern": "www.stockstobuynow.ai/_heatmap-assets/*", "zone_name": "stockstobuynow.ai"}
+    {
+      "pattern": "www.stockstobuynow.ai/stock-market-heatmap*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/premarket-stock-heatmap*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/after-hours-stock-heatmap*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/_heatmap-assets/*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/pentagon-pizza-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/fear-and-greed-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/es/pentagon-pizza-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/es/fear-and-greed-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/fr/pentagon-pizza-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/fr/fear-and-greed-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/de/pentagon-pizza-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/de/fear-and-greed-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/ja/pentagon-pizza-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/ja/fear-and-greed-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/ko/pentagon-pizza-index*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/ko/fear-and-greed-index*",
+      "zone_name": "stockstobuynow.ai"
+    }
   ]
 }
