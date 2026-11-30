@@ -1,7 +1,7 @@
 import {useEffect,useState} from 'react';
 import type {User} from 'firebase/auth';
 import {useRouter} from 'next/router';
-import {desktopPushCall,desktopPushSupported,needsHomeScreenPush,pushRegistration,stopDesktopPush,PUSH_OWNER} from '../lib/desktop-push';
+import {desktopPushCall,desktopPushSupported,needsHomeScreenPush,pushRegistration,stopDesktopPush,registerFirebasePush,PUSH_OWNER} from '../lib/desktop-push';
 import {rememberDesktopThread} from '../lib/desktop-access';
 import {desktopAlertRoute,type DesktopAlert as Alert} from '../lib/desktop-alert-route';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
@@ -34,7 +34,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const config=await desktopPushCall<{publicKey:string}>({action:'config'});if(!active)return;setKey(config.publicKey);
    if((owner===expected||(owner==='guest'&&user))&&Notification.permission==='granted'){
     const r=await pushRegistration(),sub=await r.pushManager.getSubscription();
-    if(sub){if(!active)return;const {getSiteAuth}=await import('../lib/site-auth');if(!active||(await getSiteAuth()).currentUser?.uid!==user?.uid)return;await desktopPushCall({action:'enable',subscription:sub.toJSON()});if(active){localStorage.setItem(PUSH_OWNER,expected);setEnabled(true);setVisible(false);}return;}
+    if(sub){if(!active)return;const {getSiteAuth}=await import('../lib/site-auth');if(!active||(await getSiteAuth()).currentUser?.uid!==user?.uid)return;await desktopPushCall({action:'enable',subscription:sub.toJSON()});if(active){localStorage.setItem(PUSH_OWNER,expected);setEnabled(true);setVisible(false);await registerFirebasePush(r,config.publicKey,user?.uid).catch(()=>false);}return;}
    }
    const dismissed=Number(localStorage.getItem('stbn.push.dismissed:'+expected)||0);
    if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>=86400000);
@@ -66,6 +66,9 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const sub=await r.pushManager.getSubscription()||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
    const {getSiteAuth}=await import('../lib/site-auth');if((await getSiteAuth()).currentUser?.uid!==uid){await sub.unsubscribe();return;}
    await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid||'guest');setEnabled(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
+   // Native delivery remains available if Firebase is temporarily unavailable;
+   // refresh registration on the next visit without asking for consent again.
+   await registerFirebasePush(r,key,uid).catch(()=>false);
   }catch{setMessage(t('Could not enable notifications. Please try again.'));}finally{setBusy(false);}
  }
  function dismiss(){try{localStorage.setItem('stbn.push.dismissed:'+(user?.uid||'guest'),String(Date.now()));}finally{setVisible(false);}}

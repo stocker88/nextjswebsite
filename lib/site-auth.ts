@@ -5,7 +5,7 @@ export function getSiteAuth():Promise<Auth>{
  if(typeof window==='undefined')return Promise.reject(new Error('Sign-in is available in the browser.'));
  if(!pending)pending=Promise.all([import('firebase/app'),import('firebase/auth')]).then(([app,auth])=>{
   const existing=app.getApps().find(item=>item.name==='website-account');
-  const instance=existing||app.initializeApp({apiKey:'AIzaSyCa9vdoGvXZqMLKg9jZlK0TDsFi23V2qzU',authDomain:process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN||'auth.stockstobuynow.ai',projectId:'stocker-fcda2',storageBucket:'stocker-fcda2.appspot.com',appId:'1:269261832880:web:4b6affd899a01f5f0cf175'},'website-account');
+  const instance=existing||app.initializeApp({apiKey:'AIzaSyCa9vdoGvXZqMLKg9jZlK0TDsFi23V2qzU',authDomain:process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN||'auth.stockstobuynow.ai',projectId:'stocker-fcda2',messagingSenderId:'269261832880',storageBucket:'stocker-fcda2.appspot.com',appId:'1:269261832880:web:4b6affd899a01f5f0cf175'},'website-account');
   return auth.getAuth(instance);
  }).catch(error=>{pending=undefined;throw error});
  return pending;
