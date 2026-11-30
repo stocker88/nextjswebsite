@@ -4,7 +4,7 @@
     "group": "primary",
     "label": "Stocks & Options · stock research",
     "status": "enabled",
-    "description": "Published stock ideas. A stock idea does not imply a specific option contract."
+    "description": "Published stock ideas."
   },
   {
     "id": "index_inclusion",

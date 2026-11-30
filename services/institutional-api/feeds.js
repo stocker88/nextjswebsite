@@ -1,7 +1,7 @@
 'use strict';
 const {project,canonical}=require('./core');
 const CATALOG=[
- ['stock_research','primary','Stocks & Options · stock research','enabled','Published stock ideas. A stock idea does not imply a specific option contract.'],
+ ['stock_research','primary','Stocks & Options · stock research','enabled','Published stock ideas.'],
  ['index_inclusion','primary','Index inclusion candidates','enabled','Reviewed index-inclusion candidate research, not confirmed index admission.'],
  ['hedge_fund_signal','primary','Hedge-fund stock signals','enabled','Published stock research based on fund holdings changes; separate from general fund disclosures.'],
  ['long_option','primary','Long options','pending','The three Options Prediction choices: Ambitious, High Risk and Speculative. Verified contract publication is not connected yet.'],
