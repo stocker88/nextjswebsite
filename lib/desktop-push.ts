@@ -10,6 +10,12 @@ export async function desktopPushCall<T=Record<string,unknown>>(data:Record<stri
  return (await httpsCallable<Record<string,unknown>,T>(getFunctions(auth.app),'desktopPush')(payload)).data;
 }
 export function desktopPushSupported(){return typeof window!=='undefined'&&window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
+export function needsHomeScreenPush(){
+ if(typeof window==='undefined')return false;
+ const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const standalone=window.matchMedia('(display-mode: standalone)').matches||(navigator as Navigator&{standalone?:boolean}).standalone===true;
+ return ios&&!standalone;
+}
 export async function pushRegistration(){
  const r=await navigator.serviceWorker.register(PUSH_WORKER);
  if(!r.active)await new Promise<void>((resolve,reject)=>{

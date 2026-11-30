@@ -13,6 +13,21 @@ vm.runInNewContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),{self});
  assert.match(provider,/state.ready&&<DesktopPushPrompt/);
  assert.match(prompt,/owner!==expected/);assert.match(prompt,/Date.now\(\)-dismissed>=86400000/);
  assert.match(prompt,/user\?\.uid\|\|'guest'/);
+ const pushSource=fs.readFileSync('lib/desktop-push.ts','utf8');
+ const helper=pushSource.slice(pushSource.indexOf('export function needsHomeScreenPush'),pushSource.indexOf('export async function pushRegistration'));
+ const helperJs=require('typescript').transpile(helper.replace('export ',''));
+ const needsHelp=(ua,platform='',touch=0,display=false,standalone=false)=>vm.runInNewContext(helperJs+';needsHomeScreenPush()',{
+  navigator:{userAgent:ua,platform,maxTouchPoints:touch,standalone},window:{matchMedia:()=>({matches:display})}
+ });
+ assert.equal(needsHelp('iPhone'),true);
+ assert.equal(needsHelp('iPad'),true);
+ assert.equal(needsHelp('Macintosh','MacIntel',5),true);
+ assert.equal(needsHelp('iPhone','',0,true),false);
+ assert.equal(needsHelp('iPhone','',0,false,true),false);
+ assert.equal(needsHelp('Android'),false);
+ assert.equal(needsHelp('Macintosh','MacIntel',0),false);
+ assert.ok(prompt.indexOf('if(needsInstall)')<prompt.indexOf('if(!desktopPushSupported())'));
+ assert.match(prompt,/Choose Add to Home Screen, then tap Add/);
  handlers.notificationclick({notification:{close:()=>{},data:{id,guest:true}},waitUntil:p=>pending.push(p)});
  await Promise.all(pending);assert.equal(opened[1],'https://www.stockstobuynow.ai/?from=stock-alert#product-reveal');
  assert.match(prompt,/Notification.requestPermission\(\)/);

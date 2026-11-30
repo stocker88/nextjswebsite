@@ -1,15 +1,22 @@
 import {useEffect,useState} from 'react';
 import type {User} from 'firebase/auth';
 import {useRouter} from 'next/router';
-import {desktopPushCall,desktopPushSupported,pushRegistration,stopDesktopPush,PUSH_OWNER} from '../lib/desktop-push';
+import {desktopPushCall,desktopPushSupported,needsHomeScreenPush,pushRegistration,stopDesktopPush,PUSH_OWNER} from '../lib/desktop-push';
 import {rememberDesktopThread} from '../lib/desktop-access';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import s from '../styles/DesktopPush.module.css';
 type Alert={closed?:boolean;message?:string;title?:string;body?:string;postId?:string;ultraPostId?:string;topic?:string;href?:string};
 export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed:boolean}){
  const {t}=useSiteLanguage(),router=useRouter();
+ const [homeScreenHelp,setHomeScreenHelp]=useState(false);
  const [visible,setVisible]=useState(false),[enabled,setEnabled]=useState(false),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[key,setKey]=useState(''),[alert,setAlert]=useState<Alert|null>(null);
  useEffect(()=>{
+  const needsInstall=needsHomeScreenPush();setHomeScreenHelp(needsInstall);
+  if(needsInstall){
+   let dismissed=0;try{dismissed=Number(localStorage.getItem('stbn.push.dismissed:'+(user?.uid||'guest'))||0);}catch{/* Instructions also work without storage. */}
+   setVisible(allowed&&Date.now()-dismissed>=86400000);
+   return;
+  }
   if(!desktopPushSupported())return;
   let active=true;
   const sync=async()=>{
@@ -53,7 +60,18 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    await desktopPushCall({action:'enable',subscription:sub.toJSON()});localStorage.setItem(PUSH_OWNER,uid||'guest');setEnabled(true);setVisible(false);window.dispatchEvent(new Event('desktop-push-changed'));
   }catch{setMessage(t('Could not enable notifications. Please try again.'));}finally{setBusy(false);}
  }
- function dismiss(){localStorage.setItem('stbn.push.dismissed:'+(user?.uid||'guest'),String(Date.now()));setVisible(false);}
+ function dismiss(){try{localStorage.setItem('stbn.push.dismissed:'+(user?.uid||'guest'),String(Date.now()));}finally{setVisible(false);}}
  if(!allowed)return null;
+ if(homeScreenHelp)return visible?<section className={s.prompt} aria-label={t('Browser notifications')}>
+  <strong>🚨 {t('Get live stocks-to-buy alerts')} 🟢</strong>
+  <p>{t('On iPhone or iPad, add this website to your Home Screen to enable alerts. No account needed.')}</p>
+  <ol className={s.steps}>
+   <li>{t('Open this website in Safari and tap Share (the square with an arrow).')}</li>
+   <li>{t('Choose Add to Home Screen, then tap Add.')}</li>
+   <li>{t('Open the new Home Screen icon, tap Enable notifications, then Allow.')}</li>
+  </ol>
+  <p>{t('Requires iOS or iPadOS 16.4 or later. Signed-in accounts follow their membership and alert preferences.')}</p>
+  <div><button onClick={dismiss}>{t('Not now')}</button></div>
+ </section>:null;
 return <>{visible&&!enabled&&<section className={s.prompt} aria-label={t('Browser notifications')}><strong>🚨 {t('Get live stocks-to-buy alerts')} 🟢</strong><p>{user?t('Receive browser notifications based on your membership and app notification preferences.'):t('Get market insights, results and updates. No account needed. Enable alerts to receive browser notifications.')}</p>{message&&<p role="status">{message}</p>}<div><button disabled={busy||!key} onClick={()=>void enable()}>{busy?t('Please wait…'):t('Enable notifications')}</button><button disabled={busy} onClick={dismiss}>{t('Not now')}</button></div></section>}{alert&&<div className={s.backdrop}><section className={s.dialog} role="dialog" aria-modal="true" aria-label={t('Notification')}><h2>{alert.closed?t('Alert unavailable'):alert.title}</h2><p>{alert.message||alert.body}</p>{!alert.closed&&<button onClick={()=>{if(alert.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(alert.postId));void router.push(alert.href||'/continue/');setAlert(null);}}>{t('Open research')}</button>}<button autoFocus onClick={()=>{setAlert(null);void router.replace('/account/',undefined,{shallow:true});}}>{t('Close')}</button></section></div>}</>;
 }
