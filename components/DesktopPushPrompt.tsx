@@ -44,6 +44,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
   return()=>{active=false;window.removeEventListener('manage-desktop-push',manage);setEnabled(false);};
  },[user?.uid,allowed]);
  useEffect(()=>{
+  if(router.pathname==='/notification-post')return;
   const id=router.query.desktopAlert;if(!user||!allowed||typeof id!=='string'||!/^[a-f0-9]{64}$/.test(id))return;
   let active=true;void desktopPushCall<Alert>({action:'open',id}).then(value=>{
    if(!active)return;

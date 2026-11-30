@@ -2,6 +2,7 @@ export type DesktopAlert={closed?:boolean;message?:string;title?:string;body?:st
 // Only consume the server's verified result, never a URL from a push payload.
 export function desktopAlertRoute(alert:DesktopAlert):string|null{
  if(alert.closed)return null;
+ if(alert.href&&/^\/stock-market-news\/[a-z0-9-]+--[A-Za-z0-9_-]+\/\?desktopAlert=[a-f0-9]{64}$/.test(alert.href))return alert.href;
  if(alert.href?.startsWith('/read/?next=')){
   try{
    const url=new URL(alert.href,'https://www.stockstobuynow.ai');

@@ -30,6 +30,7 @@ jobs:
         run: |
           npx --yes wrangler@4.168.0 versions upload --config wrangler.core-languages.jsonc --tag "core-${GITHUB_RUN_ID}"
           npx --yes wrangler@4.168.0 versions deploy --config wrangler.core-languages.jsonc --version-tag "core-${GITHUB_RUN_ID}" --percentage 100 --yes
+          python3 scripts/partial/deploy-notification-reader.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
