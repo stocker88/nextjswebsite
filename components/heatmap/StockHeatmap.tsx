@@ -6,7 +6,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 import {HeatSnapshot,HeatStock,Period,PERIOD_OPTIONS,periodLabel,periodScale,tile,heatColor,percent,dateLabel,validSnapshot,heatmapEndpoint,TileSizing,HeatGrouping,sizeLabels,stockWeight,stockGroups,fixedGroupTiles,readWatchlist,returnColor} from '../../lib/market-heatmap';
 import HeatmapShare from './HeatmapShare';
 import FundHeatmapPicker from './FundHeatmapPicker';
-import {FundHeatmap,fundHeatmapRows} from '../../lib/fund-heatmap';
+import {FundHeatmap,FundPositionType,fundPosition,fundHeatmapRows} from '../../lib/fund-heatmap';
 import {loadHeatmapFund} from '../../lib/fund-heatmap-source';
 import HeroOverviewHeatmap from '../HeroOverviewHeatmap';
 import {Movers,SectorLeaderboard,IndustryPeers} from './HeatmapInsights';
@@ -20,13 +20,16 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
 
  const [sessionKind,setSessionKind]=useState<SessionKind|null>(initialSession);
  const [fund,setFund]=useState<FundHeatmap|null>(null);
+ const [optionSide,setOptionSide]=useState<FundPositionType>('options');
  const [fundError,setFundError]=useState('');
  useEffect(()=>{let active=true;const params=new URLSearchParams(window.location.search),id=params.get('fund'),kind=params.get('positions');const positionType=kind==='options'||kind==='calls'||kind==='puts'?kind:'stocks';if(id)loadHeatmapFund(id,positionType).then(value=>{if(active)setFund(value)}).catch(()=>{if(active)setFundError('This shared portfolio could not load. Choose a portfolio to retry; showing the market overview.')});return()=>{active=false}},[]);
  const manualView=useRef(false);
  const [focusNotice,setFocusNotice]=useState('');
  const activeSession=sessionKind&&validSession(saved[sessionKind],sessionKind)?saved[sessionKind]!:null;
  const marketData:HeatSnapshot=sessionKind?{...saved,asOf:activeSession?.asOf||saved.asOf,portfolioRows:activeSession?.portfolioRows||[],rows:activeSession?sessionRows(activeSession,sessionKind):[],moverRows:activeSession?sessionMoverRows(activeSession,sessionKind):[]}:saved;
- const data:HeatSnapshot=fund?{...marketData,rows:fundHeatmapRows(fund,[...(marketData.portfolioRows||[]),...marketData.rows,...(marketData.moverRows||[])]),moverRows:[]}:marketData;
+ const portfolioQuotes=[...(marketData.portfolioRows||[]),...marketData.rows,...(marketData.moverRows||[])];
+ const data:HeatSnapshot=fund?{...marketData,rows:fundHeatmapRows(fundPosition(fund,'stocks'),portfolioQuotes),moverRows:[]}:marketData;
+ const optionRows=fund?.source?fundHeatmapRows(fundPosition(fund,optionSide),portfolioQuotes).filter(r=>(sector==='all'||r.sector===sector)&&(industry==='all'||r.industry===industry)&&(!query||`${r.symbol} ${r.name}`.toLowerCase().includes(query.toLowerCase()))):[];
  if(fund)data.coverage={total:data.rows.length,current:data.rows.filter(r=>r.asOf===data.asOf).length,outdated:data.rows.filter(r=>r.asOf!==data.asOf).length};
  function resetFilters(){setSector('all');setIndustry('all');setQuery('');setDirection('all');setWatchOnly(false);setFocusNotice('')}
  function focusGroup(name:string,kind:'sector'|'industry'){
@@ -186,7 +189,9 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  {linkFallback&&<label className={styles.linkFallback}>Copy this view link<input readOnly value={linkFallback} onFocus={e=>e.currentTarget.select()}/></label>}
  <span className={styles.srOnly} role="status">{copied?'View link copied. ':''}{rows.length} stocks shown{direction==='up'?', advancing only':direction==='down'?', declining only':direction==='missing'?', unavailable prices only':''}.</span>
  {!rows.length&&<p className={styles.empty}>{sessionKind&&!activeSession?'No saved snapshot is available for this session. Switch to 1D or another session.':'No stocks match these filters.'} {watchOnly?'Star stocks from their preview or table to build your watchlist, or adjust your filters.':'Try another ticker, sector or movement filter.'}</p>}
+ {fund&&<h2>Stock holdings</h2>}
  <div ref={mapRef} style={view!=='map'?{display:'none'}:undefined} aria-label="Interactive stock market heatmap"><HeroOverviewHeatmap maxHeight={Math.max(180,viewportHeight-120)} rows={rows} period={period} asOf={data.asOf} actions={false} details={false} sizing={sizing} grouping={grouping} universe={data.rows} colorblind={colorblind} fixed={fixed} groupNames={groupNames}/></div>
+ {fund?.source&&<section aria-label="Option holdings" style={{marginTop:32}}><h2>Option holdings · Underlying stocks</h2><div className={styles.periodButtons} role="group" aria-label="Option positions">{(['options','calls','puts'] as FundPositionType[]).map(side=><button key={side} aria-pressed={optionSide===side} onClick={()=>setOptionSide(side)}>{side==='options'?'All':side==='calls'?'Calls':'Puts'}</button>)}</div><p className={styles.note}>Colours show underlying stock returns, not option returns. Puts are not inverted. Tile size reflects disclosed underlying value, not premium.</p>{optionRows.length?<HeroOverviewHeatmap rows={optionRows} period={period} asOf={data.asOf} actions={false} details={false} sizing="weight" grouping={grouping} universe={optionRows} colorblind={colorblind}/>:<p>No disclosed {optionSide==='options'?'option':optionSide} holdings match this view.</p>}</section>}
  <div className={styles.table} hidden={view!=='table'}><table><caption className={styles.srOnly}>Saved stock performance and market capitalization</caption><thead><tr><th><span className={styles.srOnly}>Watchlist</span></th><th>Stock</th><th>Sector</th><th>Change</th><th>Market cap</th><th>Price date</th></tr></thead><tbody>{rows.map(r=><tr key={r.symbol}><td><button className={styles.starButton} aria-label={`${watchlist.includes(r.symbol)?'Remove':'Save'} ${r.symbol} ${watchlist.includes(r.symbol)?'from':'to'} watchlist`} aria-pressed={watchlist.includes(r.symbol)} onClick={()=>toggleStar(r.symbol)}>{watchlist.includes(r.symbol)?'★':'☆'}</button></td><td><button onClick={()=>pick(r)}>{r.symbol}</button><small>{r.name}</small></td><td>{r.sector}</td><td style={{color:returnColor(r.changes[period],colorblind)}}>{percent(r.changes[period])}</td><td>{r.marketCap>0?'$'+compact(r.marketCap):'—'}</td><td>{dateLabel(r.asOf)}</td></tr>)}</tbody></table></div>
  {rows.length>0&&<Movers shareUrl={viewUrl()} rows={data.moverRows?.length&&sector==='all'&&industry==='all'&&!query&&!watchOnly?data.moverRows:rows} period={period} colorblind={colorblind} onPick={pick} label={sessionKind?sessionInfo[sessionKind].label:undefined} marketSession={sessionKind==='preMarket'?'premarket':sessionKind==='afterHours'?'afterhours':'intraday'}/>}
  <SectorLeaderboard shareUrl={viewUrl()} rows={data.rows} period={period} colorblind={colorblind} onSector={s=>focusGroup(s,'industry')}/>

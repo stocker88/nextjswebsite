@@ -1,7 +1,7 @@
 import {useRef,useState} from 'react';
 import {TrackerProfile,trackerRequest} from '../../lib/investor-tracker';
 import {FundHeatmap,FundPositionType} from '../../lib/fund-heatmap';
-import {publicHeatmapFunds,loadHeatmapFund} from '../../lib/fund-heatmap-source';
+import {publicHeatmapFunds,loadHeatmapFund,loadHeatmapCatalog} from '../../lib/fund-heatmap-source';
 import styles from './FundHeatmapPicker.module.css';
 export default function FundHeatmapPicker({value,onChange}:{value:FundHeatmap|null;onChange:(value:FundHeatmap|null)=>void}){
  const dialog=useRef<HTMLDialogElement>(null),button=useRef<HTMLButtonElement>(null),request=useRef(0);
@@ -12,7 +12,7 @@ export default function FundHeatmapPicker({value,onChange}:{value:FundHeatmap|nu
   dialog.current?.showModal();setQuery('');setError('');
   if(profiles.length>publicHeatmapFunds.length)return;
   const sequence=++request.current;
-  try{const result=await trackerRequest<{profiles:TrackerProfile[]}>('list');if(sequence===request.current)setProfiles([...publicHeatmapFunds,...result.profiles.filter(p=>p.kind==='funds'&&!publicHeatmapFunds.some(f=>f.id===p.id))]);}
+  try{const result=await loadHeatmapCatalog();if(sequence===request.current)setProfiles([...publicHeatmapFunds,...result.filter(p=>p.kind==='funds'&&!publicHeatmapFunds.some(f=>f.id===p.id))]);}
   catch{/* Public filing portfolios remain available without private access. */}
   finally{if(sequence===request.current)setBusy(false)}
  }

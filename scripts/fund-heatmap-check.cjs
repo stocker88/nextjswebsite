@@ -16,6 +16,7 @@ const situational=fundHeatmap(require('../data/editorial/aschenbrenner-holdings.
 assert.equal(situational.id,'situational');assert.equal(situational.period,'2026-09-30');assert.ok(Object.keys(situational.weights).length>0);
 const detail=require('../data/editorial/aschenbrenner-holdings.json');
 const calls=fundHeatmap(detail,'calls');
+assert.equal(calls.source,detail);
 assert.deepEqual(Object.keys(calls.weights).sort(),['BE','DRAM','NBIS','SNDK']);
 assert.throws(()=>fundHeatmap(detail,'puts'),/No disclosed puts/);
 const puts=fundHeatmap({id:'test',name:'Test',rows:[{symbol:'BE',value:10,securityType:'Put'},{symbol:'BE',value:20,securityType:'Call'}]},'puts');

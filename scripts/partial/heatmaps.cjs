@@ -7,6 +7,8 @@ for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.j
 const routes=['stock-market-heatmap','premarket-stock-heatmap','after-hours-stock-heatmap'];
 for(const f of ['_app.tsx','_document.tsx',...routes.map(r=>r+'/index.tsx')]){const dest=path.join(stage,'pages',f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'pages',f),dest);}
 fs.symlinkSync(path.join(root,'node_modules'),path.join(stage,'node_modules'),'dir');
+// Static worker exports refresh data in the client; ISR is only for the main server build.
+for(const route of routes){const file=path.join(stage,'pages',route,'index.tsx');fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/,?\s*revalidate:\s*300\s*,?/g,''));}
 fs.writeFileSync(path.join(stage,'next.config.js'),`module.exports={output:'export',assetPrefix:'/_heatmap-assets',generateBuildId:async()=>'heatmap-'+Date.now(),trailingSlash:true,poweredByHeader:false,images:{unoptimized:true},experimental:{cpus:2}};`);
 execFileSync(process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'build'],{cwd:stage,stdio:'inherit',env:{...process.env,NEXT_BUILD_DIR:'.next',NEXT_TELEMETRY_DISABLED:'1'}});
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);

@@ -44,3 +44,5 @@ wrangler.predictions.generated.json
 sp500-returns-out/
 sp500-returns-receipt.json
 sp500-returns-before.json
+.heatmaps-build/
+heatmaps-out/
