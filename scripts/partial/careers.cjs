@@ -12,3 +12,5 @@ fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
 fs.cpSync(path.join(stage,'out/company'),path.join(out,'company'),{recursive:true});
 fs.cpSync(path.join(root,'public'),out,{recursive:true});
 fs.mkdirSync(path.join(out,'_careers-assets'),{recursive:true});fs.cpSync(path.join(stage,'out/_next'),path.join(out,'_careers-assets/_next'),{recursive:true});
+
+const deploy=path.join(root,"careers-deploy-out");fs.rmSync(deploy,{recursive:true,force:true});fs.mkdirSync(deploy);for(const dir of ["company","_careers-assets"])fs.cpSync(path.join(out,dir),path.join(deploy,dir),{recursive:true});
