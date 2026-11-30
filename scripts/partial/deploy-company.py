@@ -89,3 +89,7 @@ r=json.load(req('/deployments',json.dumps({'strategy':'percentage','versions':[{
 (root/'company-receipt.json').write_text(json.dumps({'version':version,'files':receipt},indent=2));print('Published page and its assets; preserved previous handlers, routes and static assets:',version)
 
 print("Published asset routing:", json.dumps(api("/settings").get("assets",{})))
+
+v=api("/versions/"+version)
+print("Version resource keys:", list(v.get("resources",{})))
+print("Version asset settings:",json.dumps(v.get("resources",{}).get("script",{})))
