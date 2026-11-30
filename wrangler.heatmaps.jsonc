@@ -1,0 +1,14 @@
+{
+  "name": "stockstobuynow-heatmaps",
+  "account_id": "4e00a3eed53a095fe547ea7a997ebc51",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {"directory": "./heatmaps-out", "html_handling": "auto-trailing-slash", "not_found_handling": "none"},
+  "routes": [
+    {"pattern": "www.stockstobuynow.ai/stock-market-heatmap*", "zone_name": "stockstobuynow.ai"},
+    {"pattern": "www.stockstobuynow.ai/premarket-stock-heatmap*", "zone_name": "stockstobuynow.ai"},
+    {"pattern": "www.stockstobuynow.ai/after-hours-stock-heatmap*", "zone_name": "stockstobuynow.ai"},
+    {"pattern": "www.stockstobuynow.ai/_heatmap-assets/*", "zone_name": "stockstobuynow.ai"}
+  ]
+}
