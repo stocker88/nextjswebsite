@@ -2,6 +2,13 @@
 // homepage route needs a trailing wildcard to support campaign query strings.
 export default {async fetch(request,env){
  const url=new URL(request.url);
+ if(url.pathname==='/_core-language-assets/desktop-push/sw.js'){
+  const assetUrl=new URL(url);assetUrl.search='';
+  const response=await env.ASSETS.fetch(new Request(assetUrl,request));
+  const headers=new Headers(response.headers);
+  headers.set('Cache-Control','no-store, max-age=0');
+  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+ }
  const core=/^\/(?:it|pt|ar|hi)(?:\/(?:login|membership|ultra|account|continue))?\/?$/.test(url.pathname);
  if(core)return env.ASSETS.fetch(request);
  if(/^\/(?:it|pt|ar|hi)\//.test(url.pathname)){

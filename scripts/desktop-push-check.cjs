@@ -69,6 +69,9 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.match(pushSource,/messaging.register\(instance,\{vapidKey:publicKey,serviceWorkerRegistration:r\}\)/);
  assert.match(pushSource,/Notification.permission!=='granted'/);
  assert.match(pushSource,/messaging.unregister/);
+ assert.match(pushSource,/updateViaCache:'none'/);
+ assert.match(pushSource,/await r.update\(\)/);
+ assert.match(fs.readFileSync('worker/home-footer.mjs','utf8'),/no-store, max-age=0/);
  assert.doesNotMatch(fs.readFileSync('public/desktop-push/sw.js','utf8'),/importScripts\(/);
  // Re-evaluate the worker with the same IndexedDB: message IDs survive restart.
  vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),vm.createContext({self,indexedDB,crypto,TextEncoder,fetch:scope.fetch}));
