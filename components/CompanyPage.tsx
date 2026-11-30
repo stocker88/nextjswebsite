@@ -9,7 +9,7 @@ type Kind='about'|'culture'|'careers';
 const content={
  about:{label:'ABOUT US',title:'A clearer view.\nA better starting point.',description:'We’re building Stocks To Buy Now Research to bring market context, company research and investor education into one place.',path:'/company/'},
  culture:{label:'OUR CULTURE',title:'Think clearly.\nBuild thoughtfully.',description:'The principles we want reflected in every screen, every explanation and every improvement.',path:'/company/culture/'},
- careers:{label:'CAREERS',title:'Help shape\nwhat comes next.',description:'Build investment research, AI and products people can use. Explore careers across Remote, New York, London, Paris and Dubai.',path:'/company/careers/'},
+ careers:{label:'CAREERS',title:'Build what investors\nuse next.',description:'Build investment research, AI and products people can use. Explore careers across Remote, New York, London, Paris and Dubai.',path:'/company/careers/'},
 };
 const values=[['Clarity over noise','Make complex ideas understandable. Give people useful context, clear language and room to think.'],['Evidence before confidence','Ask where a number comes from. Make dates, assumptions and limitations visible.'],['Care in the details','A readable chart, a useful explanation and a reliable interaction all matter.'],['Keep learning','Listen to questions, challenge assumptions and improve the product through practical feedback.']];
 export default function CompanyPage({kind}:{kind:Kind}){
