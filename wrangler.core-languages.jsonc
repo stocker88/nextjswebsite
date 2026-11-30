@@ -9,6 +9,7 @@
   "preview_urls": false,
   "main": "worker/home-footer.mjs",
   "assets": {
+    "run_worker_first": ["/_core-language-assets/desktop-push/sw.js"],
     "directory": "./core-languages-out",
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
