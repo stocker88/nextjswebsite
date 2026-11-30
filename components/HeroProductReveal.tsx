@@ -127,7 +127,7 @@ export default function HeroProductReveal() {
         {sessionKind?<div style={{padding:'0 24px 24px'}}><div className={styles.mobileHeatControls}>{periodSelector('Extended-hours period')}</div><ExtendedHoursSnapshot embedded kind={sessionKind} session={(latest?.[sessionKind] || savedExtended[sessionKind]) as ExtendedSession} moversControls={sectionSelector('Top movers period')} pulseControls={sectionSelector('Market pulse period')}/></div>:<div className={styles.regularSnapshot}><div className={styles.mobileHeatControls}>{periodSelector('Regular-session period')}</div><div className={`${extendedStyles.grid} ${extendedStyles.dashboardGrid}`}><div className={extendedStyles.marketColumn}>
           <div className={styles.heatPanel}>
             <div className={styles.panelHeading}><span>S&P 500 by industry</span><span className={styles.tag}>{label}</span></div>
-            <HeroOverviewHeatmap rows={stocks} universe={[...stocks,...(latest?.moverRows||[])]} period={period} asOf={latest?.overviewRows?.length ? latest.asOf : snapshot.asOf} />
+            <HeroOverviewHeatmap rows={stocks} universe={[...(latest?.portfolioRows||[]),...stocks,...(latest?.moverRows||[])]} period={period} asOf={latest?.overviewRows?.length ? latest.asOf : snapshot.asOf} />
             <a className={styles.panelLink} href="/stock-market-heatmap/">Explore the full heatmap <span aria-hidden="true">↗</span></a>
           </div>
           <div className={extendedStyles.sessionPulse}><HeroMarketPulse compact latest={latest} period={period} label={label} periodControls={sectionSelector('Market pulse period')}/></div></div>

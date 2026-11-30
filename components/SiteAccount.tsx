@@ -8,6 +8,7 @@ import {bandReadUrl} from '../lib/band-access';
 import {DESKTOP_ACCESS_PATH,rememberDesktopThread} from '../lib/desktop-access';
 import {contentClickDestination} from '../lib/content-access';
 import DeviceRecovery from './DeviceRecovery';
+import DesktopPushPrompt from './DesktopPushPrompt';
 import DeviceCapacityNotice from './DeviceCapacityNotice';
 import {accountDevicesEnabled,registerWebsiteDevice,checkWebsiteDevice,signOutWebsiteDevice,completeDeviceCheckout,type DeviceNotice} from '../lib/account-devices';
 import deviceStyle from '../styles/AccountLogin.module.css';
@@ -178,7 +179,7 @@ export function SiteAccountProvider({children}:{children:ReactNode}){
  },[state.user,state.ready,router,language]);
  const deviceContent=state.user&&deviceState==='limit'?<DeviceRecovery removedUntil={removedUntil} onChanged={()=>setRetry(value=>value+1)}/>:state.user&&deviceState==='error'?<main className={deviceStyle.page}><section className={deviceStyle.card}><h1>Unable to verify this device</h1><p>Please check your connection and try again.</p><button onClick={()=>setRetry(value=>value+1)}>Try this device again</button><button onClick={()=>void signOutWebsiteDevice()}>Back to sign in</button></section></main>:children;
  const content=state.user&&desktop?<ProfileOnboardingGate key={state.user.uid} user={state.user} onProfileReady={handleProfileReady}>{deviceContent}</ProfileOnboardingGate>:children;
- return <AccountContext.Provider value={{...state,desktop}}><MobileAppBoundary>{content}</MobileAppBoundary>{desktop&&capacityNotice&&(!state.user||capacityNotice.uid===state.user.uid)&&<DeviceCapacityNotice notice={capacityNotice} onDismiss={()=>setCapacityNotice(null)}/>}</AccountContext.Provider>;
+ return <AccountContext.Provider value={{...state,desktop}}><MobileAppBoundary>{content}</MobileAppBoundary>{desktop&&state.ready&&<DesktopPushPrompt user={state.user} allowed={profileReady&&deviceState==='allowed'}/ >}{desktop&&capacityNotice&&(!state.user||capacityNotice.uid===state.user.uid)&&<DeviceCapacityNotice notice={capacityNotice} onDismiss={()=>setCapacityNotice(null)}/>}</AccountContext.Provider>;
 }
 export const useSiteAccount=()=>useContext(AccountContext);
 export function AccountLink({destination,children,...props}:Omit<AnchorHTMLAttributes<HTMLAnchorElement>,'href'>&{destination:string;children:ReactNode}){

@@ -12,6 +12,7 @@ export function getSiteAuth():Promise<Auth>{
 }
 // Only continue to destinations owned by this flow; never redirect to external input.
 export function accountDestination(value:unknown):string{
+ if(typeof value==='string'&&/^\/account\/\?desktopAlert=[a-f0-9]{64}$/.test(value))return value;
  if(typeof value==='string'&&languageOf(value)!=='en')return languagePath(accountDestination(englishPath(value)),languageOf(value));
  if(value==='/learn/get-certified/'||value==='/learn/get-certified')return '/learn/get-certified/';
  if(value==='/methodology/#paper-trading-download')return value;

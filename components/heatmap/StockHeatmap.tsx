@@ -21,12 +21,12 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  const [sessionKind,setSessionKind]=useState<SessionKind|null>(initialSession);
  const [fund,setFund]=useState<FundHeatmap|null>(null);
  const [fundError,setFundError]=useState('');
- useEffect(()=>{let active=true;const id=new URLSearchParams(window.location.search).get('fund');if(id)loadHeatmapFund(id).then(value=>{if(active)setFund(value)}).catch(()=>{if(active)setFundError('This shared portfolio could not load. Choose a portfolio to retry; showing the market overview.')});return()=>{active=false}},[]);
+ useEffect(()=>{let active=true;const params=new URLSearchParams(window.location.search),id=params.get('fund'),kind=params.get('positions');const positionType=kind==='options'||kind==='calls'||kind==='puts'?kind:'stocks';if(id)loadHeatmapFund(id,positionType).then(value=>{if(active)setFund(value)}).catch(()=>{if(active)setFundError('This shared portfolio could not load. Choose a portfolio to retry; showing the market overview.')});return()=>{active=false}},[]);
  const manualView=useRef(false);
  const [focusNotice,setFocusNotice]=useState('');
  const activeSession=sessionKind&&validSession(saved[sessionKind],sessionKind)?saved[sessionKind]!:null;
- const marketData:HeatSnapshot=sessionKind?{...saved,asOf:activeSession?.asOf||saved.asOf,rows:activeSession?sessionRows(activeSession,sessionKind):[],moverRows:activeSession?sessionMoverRows(activeSession,sessionKind):[]}:saved;
- const data:HeatSnapshot=fund?{...marketData,rows:fundHeatmapRows(fund,[...marketData.rows,...(marketData.moverRows||[])]),moverRows:[]}:marketData;
+ const marketData:HeatSnapshot=sessionKind?{...saved,asOf:activeSession?.asOf||saved.asOf,portfolioRows:activeSession?.portfolioRows||[],rows:activeSession?sessionRows(activeSession,sessionKind):[],moverRows:activeSession?sessionMoverRows(activeSession,sessionKind):[]}:saved;
+ const data:HeatSnapshot=fund?{...marketData,rows:fundHeatmapRows(fund,[...(marketData.portfolioRows||[]),...marketData.rows,...(marketData.moverRows||[])]),moverRows:[]}:marketData;
  if(fund)data.coverage={total:data.rows.length,current:data.rows.filter(r=>r.asOf===data.asOf).length,outdated:data.rows.filter(r=>r.asOf!==data.asOf).length};
  function resetFilters(){setSector('all');setIndustry('all');setQuery('');setDirection('all');setWatchOnly(false);setFocusNotice('')}
  function focusGroup(name:string,kind:'sector'|'industry'){
@@ -148,7 +148,7 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  function viewUrl(){
   const url=new URL('https://www.stockstobuynow.ai'+(sessionKind?sessionInfo[sessionKind].path:'/stock-market-heatmap/'));
   if(sessionKind)url.searchParams.set('session',sessionKind);
-  if(fund)url.searchParams.set('fund',fund.id);
+  if(fund){url.searchParams.set('fund',fund.id);url.searchParams.set('positions',fund.positionType||'stocks');}
   const values={period,sector,industry,q:query,limit:String(limit),view,layout:mobileLayout,size:sizing,group:grouping,moves:direction,colors:colorblind?'accessible':'standard',fixed:fixed?'1':'0',watch:watchOnly?'1':'0',symbols:watchOnly?(sharedSymbols??watchlist).join(','):''};
   const defaults:Record<string,string>={period:'day',sector:'all',industry:'all',q:'',limit:'100',view:'map',layout:'compact',size:'weight',group:'industry',moves:'all',colors:'standard',fixed:'0',watch:'0',symbols:''};
   Object.entries(values).forEach(([key,value])=>{if(value!==defaults[key]||key==='colors'||(key==='symbols'&&watchOnly))url.searchParams.set(key,value)});return url.toString();

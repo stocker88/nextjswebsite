@@ -1,6 +1,6 @@
 import {HeatStock, PERIOD_OPTIONS} from './market-heatmap';
 export type SessionKind = 'preMarket' | 'afterHours';
-export type ExtendedSession = {version:number;mode:string;asOf:string;assembledAt:string;quotedAt:string;priceBasis:string;source:string;rows:HeatStock[];moverRows?:HeatStock[];pulse?:Record<string,{price:number;previousClose:number;quotedAt:string;sourceSymbol?:string}>;analyticsContext?:{treasury?:Record<string,{date:string;value:number}[]>}};
+export type ExtendedSession = {portfolioRows?:HeatStock[];version:number;mode:string;asOf:string;assembledAt:string;quotedAt:string;priceBasis:string;source:string;rows:HeatStock[];moverRows?:HeatStock[];pulse?:Record<string,{price:number;previousClose:number;quotedAt:string;sourceSymbol?:string}>;analyticsContext?:{treasury?:Record<string,{date:string;value:number}[]>}};
 export const sessionInfo = {
  preMarket:{title:'Premarket stock heatmap',label:'Pre-Market',path:'/premarket-stock-heatmap/',basis:'previous regular-session close',description:'See premarket stock movers and a free heatmap of the largest S&P 500 holdings before the opening bell.'},
  afterHours:{title:'After-hours stock heatmap',label:'After-Hours',path:'/after-hours-stock-heatmap/',basis:'same-day regular-session close',description:'Explore after-hours stock movers and a free heatmap of the largest S&P 500 holdings after the closing bell.'}

@@ -63,7 +63,7 @@ export default function HeatmapShare({rows,period,asOf,sector,sizing,grouping,un
    }
    ctx.restore();
    text(`Tile size: ${portfolioLabel&&sizing==='weight'?'reported holding value':sizeLabels[sizing].toLowerCase()}${fixed?' within fixed groups':''}  ·  Gray: unavailable or older prices`,64,1806,21,'#9eafc9',false,910);
-   if(portfolioLabel)text('Disclosed equities · Stock returns, not actual fund performance.',64,1839,20,'#9eafc9');else if(!['day','week','month'].includes(period))text('Weekly / monthly history · lookback dates are approximate.',64,1839,20,'#9eafc9');
+   if(portfolioLabel)text('Underlying stock returns · Not option or actual fund returns.',64,1839,20,'#9eafc9');else if(!['day','week','month'].includes(period))text('Weekly / monthly history · lookback dates are approximate.',64,1839,20,'#9eafc9');
    const values=[-1,-.5,0,.5,1].map(v=>v*periodScale[period]);values.forEach((v,i)=>{ctx.fillStyle=heatColor(v,periodScale[period],colorblind);ctx.fillRect(1020+i*94,1784,90,20);text(`${v>0?'+':''}${v}%`,1020+i*94,1832,19,'#aabbd3')});
    ctx.strokeStyle='#34435e';ctx.beginPath();ctx.moveTo(64,1872);ctx.lineTo(1536,1872);ctx.stroke();
    text('www.StocksToBuyNow.ai',64,1989,44,'#e3d8ff',true);
