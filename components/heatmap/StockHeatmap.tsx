@@ -5,6 +5,9 @@ import {scheduleMarketRefresh} from '../../lib/scheduled-market-refresh';
 import {useEffect,useMemo,useRef,useState} from 'react';
 import {HeatSnapshot,HeatStock,Period,PERIOD_OPTIONS,periodLabel,periodScale,tile,heatColor,percent,dateLabel,validSnapshot,heatmapEndpoint,TileSizing,HeatGrouping,sizeLabels,stockWeight,stockGroups,fixedGroupTiles,readWatchlist,returnColor} from '../../lib/market-heatmap';
 import HeatmapShare from './HeatmapShare';
+import FundHeatmapPicker from './FundHeatmapPicker';
+import {FundHeatmap,fundHeatmapRows} from '../../lib/fund-heatmap';
+import {loadHeatmapFund} from '../../lib/fund-heatmap-source';
 import HeroOverviewHeatmap from '../HeroOverviewHeatmap';
 import {Movers,SectorLeaderboard,IndustryPeers} from './HeatmapInsights';
 import styles from './Heatmap.module.css';
@@ -16,10 +19,15 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  const [colorblind,setColorblind]=useState(false),[fixed,setFixed]=useState(false),[watchlist,setWatchlist]=useState<string[]>([]),[watchOnly,setWatchOnly]=useState(false),[sharedSymbols,setSharedSymbols]=useState<string[]|null>(null),[preferencesReady,setPreferencesReady]=useState(false),[storageMessage,setStorageMessage]=useState(''),[highlighted,setHighlighted]=useState('');
 
  const [sessionKind,setSessionKind]=useState<SessionKind|null>(initialSession);
+ const [fund,setFund]=useState<FundHeatmap|null>(null);
+ const [fundError,setFundError]=useState('');
+ useEffect(()=>{let active=true;const id=new URLSearchParams(window.location.search).get('fund');if(id)loadHeatmapFund(id).then(value=>{if(active)setFund(value)}).catch(()=>{if(active)setFundError('This shared portfolio could not load. Choose a portfolio to retry; showing the market overview.')});return()=>{active=false}},[]);
  const manualView=useRef(false);
  const [focusNotice,setFocusNotice]=useState('');
  const activeSession=sessionKind&&validSession(saved[sessionKind],sessionKind)?saved[sessionKind]!:null;
- const data:HeatSnapshot=sessionKind?{...saved,asOf:activeSession?.asOf||saved.asOf,rows:activeSession?sessionRows(activeSession,sessionKind):[],moverRows:activeSession?sessionMoverRows(activeSession,sessionKind):[]}:saved;
+ const marketData:HeatSnapshot=sessionKind?{...saved,asOf:activeSession?.asOf||saved.asOf,rows:activeSession?sessionRows(activeSession,sessionKind):[],moverRows:activeSession?sessionMoverRows(activeSession,sessionKind):[]}:saved;
+ const data:HeatSnapshot=fund?{...marketData,rows:fundHeatmapRows(fund,[...marketData.rows,...(marketData.moverRows||[])]),moverRows:[]}:marketData;
+ if(fund)data.coverage={total:data.rows.length,current:data.rows.filter(r=>r.asOf===data.asOf).length,outdated:data.rows.filter(r=>r.asOf!==data.asOf).length};
  function resetFilters(){setSector('all');setIndustry('all');setQuery('');setDirection('all');setWatchOnly(false);setFocusNotice('')}
  function focusGroup(name:string,kind:'sector'|'industry'){
   if((kind==='sector'?sector:industry)===name){resetFilters();return;}
@@ -106,7 +114,7 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  const refresh=async()=>{setRefreshing(true);try{const r=await fetch(heatmapEndpoint,{cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(!validSnapshot(d))throw Error();setData(d);}catch{/* Keep the dated snapshot until the next automatic check. */}finally{setRefreshing(false)}};
  useEffect(()=>{void refresh();return scheduleMarketRefresh(refresh)},[]);
  const sectors=useMemo(()=>Array.from(new Set(data.rows.map(r=>r.sector))).sort(),[data]);
- const baseRows=useMemo(()=>{const q=query.trim().replace(/^\$/,'').toLowerCase();return data.rows.filter(r=>(!watchOnly||(sharedSymbols??watchlist).includes(r.symbol))&&(sector==='all'||r.sector===sector)&&(industry==='all'||r.industry===industry)&&(!q||[r.symbol,r.name,r.industry].some(s=>s.toLowerCase().includes(q)))).slice(0,watchOnly?100:limit)},[data,sector,industry,query,limit,watchOnly,watchlist,sharedSymbols]);
+ const baseRows=useMemo(()=>{const q=query.trim().replace(/^\$/,'').toLowerCase();return data.rows.filter(r=>(!watchOnly||(sharedSymbols??watchlist).includes(r.symbol))&&(sector==='all'||r.sector===sector)&&(industry==='all'||r.industry===industry)&&(!q||[r.symbol,r.name,r.industry].some(s=>s.toLowerCase().includes(q)))).slice(0,fund?undefined:watchOnly?100:limit)},[data,sector,industry,query,limit,watchOnly,watchlist,sharedSymbols,fund]);
  const rows=baseRows.filter(r=>direction==='all'||(direction==='up'&&(r.changes[period]??0)>0)||(direction==='down'&&(r.changes[period]??0)<0)||(direction==='missing'&&r.changes[period]===null));
  const weight=(r:HeatStock)=>stockWeight(r,sizing,data.rows);
  const grouped=stockGroups(rows,grouping);
@@ -140,6 +148,7 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  function viewUrl(){
   const url=new URL('https://www.stockstobuynow.ai'+(sessionKind?sessionInfo[sessionKind].path:'/stock-market-heatmap/'));
   if(sessionKind)url.searchParams.set('session',sessionKind);
+  if(fund)url.searchParams.set('fund',fund.id);
   const values={period,sector,industry,q:query,limit:String(limit),view,layout:mobileLayout,size:sizing,group:grouping,moves:direction,colors:colorblind?'accessible':'standard',fixed:fixed?'1':'0',watch:watchOnly?'1':'0',symbols:watchOnly?(sharedSymbols??watchlist).join(','):''};
   const defaults:Record<string,string>={period:'day',sector:'all',industry:'all',q:'',limit:'100',view:'map',layout:'compact',size:'weight',group:'industry',moves:'all',colors:'standard',fixed:'0',watch:'0',symbols:''};
   Object.entries(values).forEach(([key,value])=>{if(value!==defaults[key]||key==='colors'||(key==='symbols'&&watchOnly))url.searchParams.set(key,value)});return url.toString();
@@ -150,16 +159,19 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  }
  async function copyView(){const url=viewUrl();try{await navigator.clipboard.writeText(url);setCopied(true)}catch{setLinkFallback(url)}}
  return <div ref={panelRef} tabIndex={expanded?-1:undefined} role={expanded?'dialog':undefined} aria-modal={expanded?true:undefined} aria-label={expanded?'Expanded stock market heatmap':undefined} className={expanded?styles.expanded:undefined}>
+ {fundError&&<p role="alert">{fundError}</p>}
+ <div style={{display:'flex',justifyContent:'flex-end',gap:12,alignItems:'center'}}>{fund&&<span>{fund.name} · Disclosed holdings {fund.period}</span>}<FundHeatmapPicker value={fund} onChange={value=>{setFundError('');setFund(value);resetFilters();setSizing('weight');setSelected(null);setPreview(null)}}/></div>
+ {fund&&<p className={styles.note}>Disclosed equities · Stock returns, not actual fund performance. Tile size reflects reported holding value when using weight. Missing quotes appear grey.</p>}
  <p className={styles.sessionCaption}>{sessionKind?`${sessionInfo[sessionKind].label} · ${activeSession?sessionTime(activeSession.quotedAt):'Snapshot unavailable'}`:`Daily close · ${data.asOf?dateLabel(data.asOf):'Loading snapshot…'}`} · Saved snapshot</p>
  <div className={styles.controls}><label className={styles.search}><span className={styles.srOnly}>Find a company or ticker</span><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search company or ticker"/></label><label><span className={styles.srOnly}>Sector</span><select value={sector} onChange={e=>e.target.value==='all'?resetFilters():focusGroup(e.target.value,'sector')}><option value="all">All sectors</option>{sectors.map(s=><option key={s}>{s}</option>)}</select></label><label><span className={styles.srOnly}>Number of stocks</span><select value={limit} onChange={e=>setLimit(+e.target.value)}><option value={50}>Largest 50</option><option value={100}>Largest 100</option></select></label></div>
- <div className={styles.mapHeading}><div className={styles.segment}><button aria-pressed={view==='map'} onClick={()=>setView('map')}>Heatmap</button><button aria-pressed={view==='table'} onClick={()=>setView('table')}>Table</button></div><div className={styles.mapShare}><HeatmapShare renderSize={width} rows={rows} period={period} asOf={data.asOf} sector={sector} sizing={sizing} grouping={grouping} universe={data.rows} viewUrl={viewUrl()} direction={direction} colorblind={colorblind} fixed={fixed} groupNames={groupNames} sessionLabel={sessionKind?sessionInfo[sessionKind].label:undefined}/></div></div>
+ <div className={styles.mapHeading}><div className={styles.segment}><button aria-pressed={view==='map'} onClick={()=>setView('map')}>Heatmap</button><button aria-pressed={view==='table'} onClick={()=>setView('table')}>Table</button></div><div className={styles.mapShare}><HeatmapShare portfolioLabel={fund?`${fund.name} · ${fund.period}`:undefined} renderSize={width} rows={rows} period={period} asOf={data.asOf} sector={sector} sizing={sizing} grouping={grouping} universe={data.rows} viewUrl={viewUrl()} direction={direction} colorblind={colorblind} fixed={fixed} groupNames={groupNames} sessionLabel={sessionKind?sessionInfo[sessionKind].label:undefined}/></div></div>
  <div className={styles.periodButtons} role="group" aria-label="Performance period">
  {(['preMarket','afterHours'] as SessionKind[]).map(kind=><button key={kind} aria-pressed={sessionKind===kind} onClick={()=>{manualView.current=true;setSessionKind(kind);setPeriod('day');resetFilters()}}>{sessionInfo[kind].label}</button>)}
  {PERIOD_OPTIONS.filter(p=>['day','week','month','year'].includes(p.value)||(!sessionKind&&p.value===period)).map(p=><button key={p.value} aria-pressed={!sessionKind&&period===p.value} onClick={()=>{manualView.current=true;setSessionKind(null);setPeriod(p.value)}}>{{day:'1D',week:'1W',month:'1M',year:'1Y'}[p.value]||p.label}</button>)}
  </div>
  <details className={styles.advanced}><summary>View settings</summary>
  <div className={styles.exploreControls}>
- <label>Size by <select aria-label="Tile size" value={sizing} onChange={e=>setSizing(e.target.value as TileSizing)}>{Object.entries(sizeLabels).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+ <label>Size by <select aria-label="Tile size" value={sizing} onChange={e=>setSizing(e.target.value as TileSizing)}>{Object.entries(sizeLabels).map(([value,label])=><option key={value} value={value}>{fund&&value==='weight'?'Disclosed holding value':label}</option>)}</select></label>
  <label>Group by <select aria-label="Group stocks by" value={grouping} onChange={e=>{setGrouping(e.target.value as HeatGrouping);setIndustry('all');if(e.target.value==='sector')setMobileLayout('compact')}}><option value="sector">Sector</option><option value="industry">Industry</option></select></label>
  {industry!=='all'&&<button className={styles.textButton} onClick={()=>setIndustry('all')}>All industries ×</button>}
  <button className={styles.toolButton} aria-pressed={watchOnly} onClick={()=>{if(sharedSymbols){setSharedSymbols(null);setWatchOnly(true)}else setWatchOnly(v=>!v)}}>{sharedSymbols&&watchOnly?'Shared watchlist':`☆ My watchlist (${watchlist.length})`}</button>

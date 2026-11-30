@@ -6,7 +6,7 @@ import {useEffect,useRef,useState} from 'react';
 import {QRCodeSVG} from 'qrcode.react';
 import {HeatStock,Period,periodLabel,periodScale,dateLabel,heatColor,percent,tile,TileSizing,HeatGrouping,sizeLabels,stockWeight,stockGroups,fixedGroupTiles} from '../../lib/market-heatmap';
 import styles from './Heatmap.module.css';
-export default function HeatmapShare({rows,period,asOf,sector,sizing,grouping,universe,viewUrl,direction,colorblind,fixed,groupNames,sessionLabel,renderSize=640}:{rows:HeatStock[];period:Period;asOf:string;sector:string;sizing:TileSizing;grouping:HeatGrouping;universe:HeatStock[];viewUrl:string;direction:string;colorblind:boolean;fixed:boolean;groupNames:string[];sessionLabel?:string;renderSize?:number}){
+export default function HeatmapShare({rows,period,asOf,sector,sizing,grouping,universe,viewUrl,direction,colorblind,fixed,groupNames,sessionLabel,portfolioLabel,renderSize=640}:{rows:HeatStock[];period:Period;asOf:string;sector:string;sizing:TileSizing;grouping:HeatGrouping;universe:HeatStock[];viewUrl:string;direction:string;colorblind:boolean;fixed:boolean;groupNames:string[];sessionLabel?:string;portfolioLabel?:string;renderSize?:number}){
  const qr=useRef<HTMLDivElement>(null),dialog=useRef<HTMLDialogElement>(null);
  const [busy,setBusy]=useState(false),[error,setError]=useState(''),[image,setImage]=useState<{url:string;file:File}|null>(null);
  useEffect(()=>{if(image)dialog.current?.showModal();return()=>{if(image)URL.revokeObjectURL(image.url)}},[image]);
@@ -18,9 +18,9 @@ export default function HeatmapShare({rows,period,asOf,sector,sizing,grouping,un
    const background=ctx.createLinearGradient(0,0,1600,2082);background.addColorStop(0,'#111c32');background.addColorStop(1,'#080f20');ctx.fillStyle=background;ctx.fillRect(0,0,1600,2082);
    const text=(value:string,x:number,y:number,size:number,color='#f1f5ff',bold=false,maxWidth=1600)=>{ctx.font=`${bold?700:400} ${size}px Arial, sans-serif`;ctx.fillStyle=color;ctx.fillText(value,x,y,maxWidth)};
    text('THE MARKET AT A GLANCE',64,74,22,'#b8a6ef',true);
-   text('Stock market heatmap',64,148,64,'#f1f5ff',true);
+   text(portfolioLabel?'Disclosed portfolio heatmap':'Stock market heatmap',64,148,64,'#f1f5ff',true,1472);
    text(`${dateLabel(asOf)}  ·  ${sessionLabel||periodLabel(period)}  ·  ${sessionLabel?"Saved session quotes":"Closing prices"}`,64,200,26,'#a8b9d4');
-   text(`${sector==='all'?'S&P 500 largest holdings':sector}  ·  ${rows.length} stocks${direction==='up'?' · Advancing':direction==='down'?' · Declining':direction==='missing'?' · Unavailable prices':''}`,64,245,25,'#cbd6e8');
+   text(`${portfolioLabel||(sector==='all'?'S&P 500 largest holdings':sector)}  ·  ${rows.length} stocks${direction==='up'?' · Advancing':direction==='down'?' · Declining':direction==='missing'?' · Unavailable prices':''}`,64,245,25,'#cbd6e8');
    await document.fonts.ready;
    const family=getComputedStyle(document.body).fontFamily||'Arial, sans-serif';
    const logicalSize=Math.max(240,renderSize),mapScale=1472/logicalSize;
@@ -62,8 +62,8 @@ export default function HeatmapShare({rows,period,asOf,sector,sizing,grouping,un
     ctx.restore();
    }
    ctx.restore();
-   text(`Tile size: ${sizeLabels[sizing].toLowerCase()}${fixed?' within fixed groups':''}  ·  Gray: unavailable or older prices`,64,1806,21,'#9eafc9',false,910);
-   if(!['day','week','month'].includes(period))text('Weekly / monthly history · lookback dates are approximate.',64,1839,20,'#9eafc9');
+   text(`Tile size: ${portfolioLabel&&sizing==='weight'?'reported holding value':sizeLabels[sizing].toLowerCase()}${fixed?' within fixed groups':''}  ·  Gray: unavailable or older prices`,64,1806,21,'#9eafc9',false,910);
+   if(portfolioLabel)text('Disclosed equities · Stock returns, not actual fund performance.',64,1839,20,'#9eafc9');else if(!['day','week','month'].includes(period))text('Weekly / monthly history · lookback dates are approximate.',64,1839,20,'#9eafc9');
    const values=[-1,-.5,0,.5,1].map(v=>v*periodScale[period]);values.forEach((v,i)=>{ctx.fillStyle=heatColor(v,periodScale[period],colorblind);ctx.fillRect(1020+i*94,1784,90,20);text(`${v>0?'+':''}${v}%`,1020+i*94,1832,19,'#aabbd3')});
    ctx.strokeStyle='#34435e';ctx.beginPath();ctx.moveTo(64,1872);ctx.lineTo(1536,1872);ctx.stroke();
    text('www.StocksToBuyNow.ai',64,1989,44,'#e3d8ff',true);
