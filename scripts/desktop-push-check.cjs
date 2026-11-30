@@ -87,7 +87,7 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.equal(shown.length,5);
 
 const readerSource=fs.readFileSync('pages/notification-post.tsx','utf8');
-assert(readerSource.includes("action:'open',id,read:true"));
+assert(readerSource.includes("action:'open',id:receipt,read:true"));
 assert(readerSource.includes('skipHtml'));
 assert(readerSource.includes('noindex'));
 console.log('Browser push: safe account/guest destinations, invalid payload rejection, consent, account cleanup and asset packaging passed.');
