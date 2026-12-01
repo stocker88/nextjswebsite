@@ -1,5 +1,7 @@
 import {useEffect,useState} from 'react';
 import Head from 'next/head';
+import {commentThreads,type ThreadNode} from '../lib/comment-threads';
+import DiscussionContextHeader from '../components/DiscussionContextHeader';
 import DiscussionImages from '../components/DiscussionImages';
 import {isResearchPost,researchCopy} from '../lib/research-post-format';
 import Link from 'next/link';
@@ -10,16 +12,29 @@ import {desktopPushCall} from '../lib/desktop-push';
 import {desktopAlertRoute,type DesktopAlert} from '../lib/desktop-alert-route';
 import {accountLoginUrl} from '../lib/site-auth';
 import s from '../styles/NotificationThread.module.css';
-type Post={isResearch?:boolean;id:string;title:string;text:string;author?:string;avatar?:string;images:{url:string}[];time:number|null;likes?:number;liked?:boolean;attachments?:Post[];replyTo?:{author:string;text:string}|null};
+type Post={symbols?:string[];parentId?:string|null;isAIAdvisor?:boolean;isResearch?:boolean;id:string;title:string;text:string;author?:string;avatar?:string;images:{url:string}[];time:number|null;likes?:number;liked?:boolean;attachments?:Post[];replyTo?:{author:string;text:string}|null};
 type Result=DesktopAlert&{article?:Post;comments?:Post[];nextCursor?:{id:string;time:number}|null};
-function AttachedPostPreview({post}:{post:Post}){
+export function AttachedPostPreview({post}:{post:Post}){
+ const [expanded,setExpanded]=useState(false);
+ if(isResearchPost(post)){
+  const copy=researchCopy(post.text);
+  const summary=copy.markdown.split(/\n\s*\n/).find(part=>part.trim())||'';
+  return <section className={`${s.attachedResearch} ${s.researchPost}`} aria-label="Attached research">
+   <header className={s.author}><img src="/assets/images/stockerRobotIcon.png" alt=""/><div><strong>Stocks to Buy Now Research</strong><span className={s.attachedResearchLabel}>RESEARCH</span></div></header>
+   <DiscussionContextHeader symbols={post.symbols}/><h3 className={s.attachedResearchTitle}>{copy.title}</h3>
+   {!expanded&&summary&&<div className={s.quickTake}><strong>Quick take</strong><div><ReactMarkdown skipHtml>{summary}</ReactMarkdown></div></div>}
+   {expanded&&<div className={s.text}><ReactMarkdown skipHtml>{copy.markdown}</ReactMarkdown></div>}
+   <DiscussionImages images={post.images||[]}/>
+   <button type="button" className={s.readResearch} aria-expanded={expanded} onClick={()=>setExpanded(value=>!value)}>{expanded?'Show less':'Read full insight'} <span aria-hidden="true">{expanded?'↑':'→'}</span></button>
+  </section>;
+ }
  const thumbnail=post.images?.find(image=>/^https:\/\//.test(image.url));
  const time=post.time?new Date(post.time>1e12?post.time:post.time*1000):null;
  return <details className={s.attachmentPreview}>
   <summary className={s.previewSummary}>
    <span className={s.previewAuthor}>
     {post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt="" loading="lazy"/>:<span className={s.previewAvatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}
-    <span><strong>{post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</span>
+    <span><strong>{post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString('en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>}</span>
    </span>
    <span className={s.previewBody}>
     {thumbnail&&<img className={s.previewThumbnail} src={thumbnail.url} alt="Attached post preview" loading="lazy"/>}
@@ -30,7 +45,7 @@ function AttachedPostPreview({post}:{post:Post}){
   <div className={s.previewFull}><PostContent post={post}/></div>
  </details>;
 }
-function PostContent({post,comment=false,onLike,onShare}:{post:Post;comment?:boolean;onLike?:(id:string)=>Promise<{liked:boolean;likes:number}>;onShare?:()=>Promise<void>}){
+function PostContent({post,comment=false,nested=false,onLike,onShare}:{post:Post;comment?:boolean;nested?:boolean;onLike?:(id:string)=>Promise<{liked:boolean;likes:number}>;onShare?:()=>Promise<void>}){
  const [reaction,setReaction]=useState<{liked:boolean;likes:number}|null>(null),[busy,setBusy]=useState(false),[actionError,setActionError]=useState('');
  const liked=reaction?.liked??post.liked,likes=reaction?.likes??post.likes??0;
  async function like(){if(!onLike||busy||liked)return;setBusy(true);setActionError('');try{setReaction(await onLike(post.id));}catch{setActionError('Could not save your like. Please try again.');}finally{setBusy(false);}}
@@ -38,8 +53,10 @@ function PostContent({post,comment=false,onLike,onShare}:{post:Post;comment?:boo
  const research=isResearchPost(post),copy=research?researchCopy(post.text):null;
  const time=post.time?new Date(post.time>1e12?post.time:post.time*1000):null;
  return <article className={`${comment?s.comment:s.post} ${research?s.researchPost:''}`}>
-  <header className={s.author}>{research?<img src="/assets/images/stockerRobotIcon.png" alt="Stocks to Buy Now Research"/>:post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{research?'Stocks to Buy Now Research':post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</div></header>
-  {post.replyTo&&<blockquote className={s.reply}><strong>Replying to {post.replyTo.author}</strong><p>{post.replyTo.text}</p></blockquote>}
+  <header className={s.author}>{research?<img src="/assets/images/stockerRobotIcon.png" alt="Stocks to Buy Now Research"/>:post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{research?'Stocks to Buy Now Research':post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString('en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>}</div></header>
+  {post.replyTo&&!nested&&<blockquote className={s.reply}><strong>Replying to {post.replyTo.author}</strong><p>{post.replyTo.text}</p></blockquote>}
+  {nested&&post.replyTo&&<p className={s.replyLabel}>Replying to {post.replyTo.author}</p>}
+  {research&&<DiscussionContextHeader symbols={post.symbols}/>}
   {copy&&<h2 className={s.researchTitle}>{copy.title}</h2>}
   <div className={s.text}><ReactMarkdown skipHtml>{copy?copy.markdown:post.text}</ReactMarkdown></div>
   <DiscussionImages images={post.images||[]}/>
@@ -51,6 +68,19 @@ function PostContent({post,comment=false,onLike,onShare}:{post:Post;comment?:boo
   {post.attachments?.map(attached=><AttachedPostPreview key={attached.id} post={attached}/>)}
  </article>;
 }
+type DiscussionProps={comments:Post[];onLike?:(id:string)=>Promise<{liked:boolean;likes:number}>;onShare?:()=>Promise<void>};
+function CommentBranch({node,depth=0,onLike,onShare}:{node:ThreadNode<Post>;depth?:number;onLike?:DiscussionProps['onLike'];onShare?:DiscussionProps['onShare']}){
+ const [showAll,setShowAll]=useState(false);
+ const replies=showAll?node.replies:node.replies.slice(0,20);
+ return <div className={s.commentThread}>
+  <PostContent post={node.comment} comment nested={depth>0} onLike={onLike} onShare={onShare}/>
+  {node.replies.length>0&&<div className={`${s.threadReplies} ${depth>=2?s.threadRepliesFlat:''}`} role="group" aria-label={`Replies to ${node.comment.author||'Member'}`}>
+   {replies.map(reply=><CommentBranch key={reply.comment.id} node={reply} depth={depth+1} onLike={onLike} onShare={onShare}/>)}
+   {node.replies.length>20&&<button className={s.moreReplies} onClick={()=>setShowAll(v=>!v)}>{showAll?'Show fewer replies':`Show ${node.replies.length-20} more replies`}</button>}
+  </div>}
+ </div>;
+}
+export function ThreadedComments({comments,onLike,onShare}:DiscussionProps){return <div className={s.commentThreads}>{commentThreads(comments).map(node=><CommentBranch key={node.comment.id} node={node} onLike={onLike} onShare={onShare}/>)}</div>;}
 export default function NotificationPost(){
  const {user,ready}=useSiteAccount();
  const [location,setLocation]=useState(''),[attempt,setAttempt]=useState(0),[loadingMore,setLoadingMore]=useState(false);
@@ -98,7 +128,7 @@ export default function NotificationPost(){
  </section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
  <h1 className={s.title}>{isResearchPost(article)?'Research & discussion':'Post & discussion'}</h1><PostContent key={user?.uid+':'+article.id} post={article} onLike={like} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
  <section aria-label="Comments" className={s.discussion}><div className={s.heading}><h2>Comments</h2><button onClick={()=>setAttempt(n=>n+1)}>Refresh discussion</button></div>
- {value.comments?.length?value.comments.map(comment=><PostContent key={user?.uid+':'+comment.id} post={comment} comment onLike={like} onShare={share}/>):<p>No visible comments yet.</p>}
+ {value.comments?.length?<ThreadedComments key={user?.uid} comments={value.comments} onLike={like} onShare={share}/>:<p>No visible comments yet.</p>}
  {moreError&&<p role="alert">{moreError}</p>}{value.nextCursor&&<button disabled={loadingMore} onClick={()=>void loadMore()}>{loadingMore?'Loading…':'Load more comments'}</button>}
  </section></>:<p>This notification does not contain a readable post.</p>}
  </main></>;
