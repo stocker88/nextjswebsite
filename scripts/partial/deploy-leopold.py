@@ -6,7 +6,7 @@ def req(path='',data=None,ctype=None):
  return urllib.request.urlopen(urllib.request.Request(base+path,data=data,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],**({'Content-Type':ctype} if ctype else {})}),timeout=90)
 def api(path):
  d=json.load(req(path));assert d['success'];return d['result']
-settings=api('/settings');assert settings['bindings']==[{'type':'assets','name':'ASSETS'}],'Unexpected bindings'
+settings=api('/settings');assert any(b.get('type')=='assets' and b.get('name')=='ASSETS' for b in settings['bindings']),'Missing assets binding'
 service=base.replace('/scripts/','/services/');
 service_info=json.load(urllib.request.urlopen(urllib.request.Request(service,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=60));assert service_info['success']
 environment=service_info['result']['default_environment']['environment']
@@ -65,6 +65,7 @@ with tempfile.TemporaryDirectory() as temp:
  (pathlib.Path(temp)/'check.mjs').write_text(test);subprocess.run(['node',str(pathlib.Path(temp)/'check.mjs')],check=True)
 
 meta={k:v for k,v in settings.items() if k in ['bindings','compatibility_date','compatibility_flags','limits','observability','placement','tail_consumers','logpush']}
+if settings.get('assets',{}).get('config'):meta['assets']={'config':settings['assets']['config']}
 meta.update(main_module='leopold-overlay.mjs',keep_assets=True,annotations={'workers/message':'Publish reviewed Leopold research page, isolated assets and sitemap only'})
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('leopold-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
