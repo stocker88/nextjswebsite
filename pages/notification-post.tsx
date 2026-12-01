@@ -38,7 +38,7 @@ function PostContent({post,comment=false,onLike,onShare}:{post:Post;comment?:boo
  const research=isResearchPost(post),copy=research?researchCopy(post.text):null;
  const time=post.time?new Date(post.time>1e12?post.time:post.time*1000):null;
  return <article className={`${comment?s.comment:s.post} ${research?s.researchPost:''}`}>
-  <header className={s.author}>{research?<img src="/logo192.png" alt="Stocks to Buy Now Research"/>:post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{research?'Stocks to Buy Now Research':post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</div></header>
+  <header className={s.author}>{research?<img src="/assets/images/stockerRobotIcon.png" alt="Stocks to Buy Now Research"/>:post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{research?'Stocks to Buy Now Research':post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</div></header>
   {post.replyTo&&<blockquote className={s.reply}><strong>Replying to {post.replyTo.author}</strong><p>{post.replyTo.text}</p></blockquote>}
   {copy&&<h2 className={s.researchTitle}>{copy.title}</h2>}
   <div className={s.text}><ReactMarkdown skipHtml>{copy?copy.markdown:post.text}</ReactMarkdown></div>
