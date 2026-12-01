@@ -18,6 +18,12 @@ jobs:
           def get(path):
             r=json.load(urllib.request.urlopen(urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})))
             assert r['success'];return r['result']
+          zone_base='https://api.cloudflare.com/client/v4'
+          def zone_get(path):
+            value=json.load(urllib.request.urlopen(urllib.request.Request(zone_base+path,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']})))
+            assert value['success'];return value['result']
+          zones=zone_get('/zones?name=stockstobuynow.ai');assert len(zones)==1
+          print('Public URL routes',zone_get('/zones/'+zones[0]['id']+'/workers/routes'))
           print('Subdomain',get('/workers/subdomain'))
           print('Worker names',[s['id'] for s in get('/workers/scripts')])
           path='/workers/scripts/stockstobuynow-research'
