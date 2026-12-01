@@ -1,3 +1,4 @@
+import {attachmentPath} from './attachment-route';
 import {englishPath,languageOf,languagePath,type SiteLanguage} from './localization/routes';
 import type {Auth} from 'firebase/auth';
 let pending:Promise<Auth>|undefined;
@@ -12,6 +13,13 @@ export function getSiteAuth():Promise<Auth>{
 }
 // Only continue to destinations owned by this flow; never redirect to external input.
 export function accountDestination(value:unknown):string{
+ if(typeof value==='string'&&value.startsWith('/notification-post/?')){
+  try{const u=new URL(value,'https://www.stockstobuynow.ai');
+   if(/^[a-f0-9]{64}$/.test(u.searchParams.get('desktopAlert')||'')&&Array.from(u.searchParams.keys()).every(k=>['desktopAlert','threadPath'].includes(k))){attachmentPath(u.searchParams.get('threadPath'));return u.pathname+u.search;}
+  }catch{/* Reject malformed thread destinations. */}
+  return '/account/';
+ }
+
  if(typeof value==='string'&&/^\/account\/\?desktopAlert=[a-f0-9]{64}$/.test(value))return value;
  if(typeof value==='string'&&languageOf(value)!=='en')return languagePath(accountDestination(englishPath(value)),languageOf(value));
  if(value==='/learn/get-certified/'||value==='/learn/get-certified')return '/learn/get-certified/';
