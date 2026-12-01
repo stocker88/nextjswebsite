@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import router from '../../worker/notification-reader.mjs';
+globalThis.fetch=async()=>new Response('{}',{status:404});
 const env={READER:{fetch:async r=>{assert.equal(new URL(r.url).pathname,'/notification-post/');return new Response('reader')}},RESEARCH:{fetch:async()=>new Response('public')}};
 for(const path of ['/notification-post/','/stock-market-news/hello--id/?desktopAlert='+'a'.repeat(64)]){
  const r=await router.fetch(new Request('https://www.stockstobuynow.ai'+path),env);

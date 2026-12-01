@@ -1,5 +1,8 @@
 name: Publish notification reader routing
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
 permissions:
   contents: read
 concurrency:
@@ -14,7 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node scripts/partial/notification-routing-check.mjs
+      - run: node scripts/partial/notification-routing-check.mjs && node scripts/partial/public-discussions-check.mjs
+      - name: Refresh all public discussion sitemap cursors
+        run: node scripts/partial/build-discussion-manifest.mjs
       - name: Route alerts before public previews
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -34,3 +39,10 @@ jobs:
           assert 'JUST IN: The U.S.' not in html, 'Private post text must not be in static HTML'
           print('Exact alert URL serves the guarded reader shell.')
           PY
+      - name: Submit refreshed discussion sitemap to Google
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+          GSC_SITEMAP_URL: https://www.stockstobuynow.ai/stock-market-news/discussions-sitemap.xml
+          GSC_ALLOW_SITEMAP_INDEX: '1'
+        run: node scripts/submit-google-news-sitemap.cjs

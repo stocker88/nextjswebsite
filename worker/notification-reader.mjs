@@ -1,3 +1,4 @@
+import {publicDiscussionResponse} from './public-discussions.mjs';
 // Alert URLs must reach the account-checked reader before static article assets.
 // This router contains no private content; Firebase verifies every read/write.
 export default {async fetch(request,env){
@@ -12,6 +13,9 @@ export default {async fetch(request,env){
   const headers=new Headers(response.headers);
   headers.set('Cache-Control','private, no-store');headers.set('X-Robots-Tag','noindex');
   return new Response(response.body,{status:response.status,headers});
+ }
+ if(article||/^\/stock-market-news\/discussions(?:\/|$|-sitemap)/.test(url.pathname)){
+  try{const response=await publicDiscussionResponse(request);if(response)return response;}catch{return new Response('Discussion temporarily unavailable. Please try again.',{status:503,headers:{'Retry-After':'60','Cache-Control':'no-store'}});}
  }
  return env.RESEARCH.fetch(request);
 }};
