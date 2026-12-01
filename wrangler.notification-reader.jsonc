@@ -6,11 +6,14 @@
   "workers_dev": false,
   "preview_urls": false,
   "services": [
-    {"binding": "READER", "service": "stockstobuynow-homepages"},
-    {"binding": "RESEARCH", "service": "stockstobuynow-research"}
+    {
+      "binding": "READER",
+      "service": "stockstobuynow-homepages"
+    },
+    {
+      "binding": "RESEARCH",
+      "service": "stockstobuynow-research"
+    }
   ],
-  "routes": [
-    {"pattern": "www.stockstobuynow.ai/stock-market-news/*", "zone_name": "stockstobuynow.ai"},
-    {"pattern": "www.stockstobuynow.ai/notification-post*", "zone_name": "stockstobuynow.ai"}
-  ]
+  "routes": []
 }
