@@ -23,3 +23,15 @@
 @media(max-width:600px){.previewSummary{padding:14px}.previewThumbnail{width:72px;height:72px}.previewExcerpt{font-size:14px}}
 
 .actions{display:flex;gap:12px;padding-top:16px;margin-top:16px;border-top:1px solid #29374c}.actions button{font-size:14px;min-height:42px}.actions button[aria-pressed=true]{color:#e89bb9;opacity:1}.text strong{font-weight:700}.text ul,.text ol{padding-left:24px}.text li{margin:6px 0}.text blockquote{margin:16px 0;padding-left:16px;border-left:3px solid #9881cb;color:#b8c5da}
+
+.signedOutPage{max-width:540px;padding-top:36px;padding-bottom:72px}
+.signInCard{margin-top:24px;padding:40px;border:1px solid #29374c;border-radius:24px;background:radial-gradient(ellipse at top,#18243a 0%,#101a29 65%);box-shadow:0 24px 80px #00000024;text-align:center}
+.signInIcon{display:grid;place-items:center;width:60px;height:60px;margin:0 auto 24px;border:1px solid #bca6ff3b;border-radius:18px;background:#baa3ff12;color:#c9b8ff}
+.signInEyebrow{margin:0 0 14px;color:#bda9ef;font-size:11px;font-weight:700;letter-spacing:.14em}
+.signInCard h1{margin:0;color:#f5f7fc;font-size:36px;line-height:1.16;font-weight:650;letter-spacing:-.035em}
+.signInIntro{margin:18px auto 28px;color:#adbbcf;font-size:16px;line-height:1.6;max-width:320px}
+.signInButton{display:flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:14px 20px;background:#c7b5ff;color:#141123;border:1px solid transparent;border-radius:12px;font-size:16px;font-weight:650;text-decoration:none;transition:background .15s,box-shadow .15s}
+.signInButton:hover{background:#d8cbff;box-shadow:0 4px 20px #baa3ff20}.signInButton:active{background:#baa3ef}
+.signInReturn{margin:14px 0 0;font-size:12px;line-height:1.5;color:#94a6bf}
+.signInHelp{margin-top:28px;padding-top:24px;border-top:1px solid #29374c;font-size:13px;line-height:1.6;color:#9eafc6}.signInHelp strong{font-weight:600;color:#d4deed}.signInHelp p{margin:4px auto 0;max-width:310px}
+@media(max-width:600px){.signedOutPage{padding:24px 20px 48px}.signInCard{padding:28px 22px;border-radius:20px;margin-top:20px}.signInCard h1{font-size:30px}.signInIntro{font-size:15px}.signInIcon{margin-bottom:20px}}

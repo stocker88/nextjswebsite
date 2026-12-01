@@ -82,8 +82,16 @@ export default function NotificationPost(){
   }catch{setMoreError('Could not load more comments. Please try again.');}finally{setLoadingMore(false);}
  }
  return <><style jsx global>{`html, body, #__next, #__next > .App { background: #080e19 !important; min-height: 100%; }`}</style><Head><title>{article?.author?article.author+' · ':''}Research discussion | Stocks to Buy Now Research</title><meta name="robots" content="noindex,nofollow"/></Head><Header homeHref="/" navBasePath="/" forceDark hideAppDownload/>
- <main className={s.page}><Link href="/">← Back to home</Link>
- {!ready?<p role="status">Checking your account…</p>:!user?<section className={s.post}><h1>Sign in to open this post</h1><p>Use the same account as the app. Your membership and alert access rules apply.</p><Link href={accountLoginUrl(receipt?'/account/?desktopAlert='+receipt:'/account/')}>Sign in →</Link></section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
+ <main className={`${s.page} ${ready&&!user?s.signedOutPage:''}`}><Link href="/">← Back to home</Link>
+ {!ready?<p role="status">Checking your account…</p>:!user?<section className={s.signInCard} aria-labelledby="sign-in-title">
+ <div className={s.signInIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></div>
+ <p className={s.signInEyebrow}>YOUR RESEARCH, CONTINUED</p>
+ <h1 id="sign-in-title">Your alert is one<br/>sign-in away.</h1>
+ <p className={s.signInIntro}>Sign in to read the post and follow the conversation.</p>
+ <Link className={s.signInButton} href={accountLoginUrl(receipt?'/account/?desktopAlert='+receipt:'/account/')}><span>Sign in to continue</span><span aria-hidden="true">→</span></Link>
+ <p className={s.signInReturn}>We’ll bring you back to this post after sign-in.</p>
+ <div className={s.signInHelp}><strong>Already use the app?</strong><p>Sign in with the same account to use your existing membership.</p></div>
+ </section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
  <h1 className={s.title}>Post & discussion</h1><PostContent key={user?.uid+':'+article.id} post={article} onLike={like} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
  <section aria-label="Comments" className={s.discussion}><div className={s.heading}><h2>Comments</h2><button onClick={()=>setAttempt(n=>n+1)}>Refresh discussion</button></div>
  {value.comments?.length?value.comments.map(comment=><PostContent key={user?.uid+':'+comment.id} post={comment} comment onLike={like} onShare={share}/>):<p>No visible comments yet.</p>}
