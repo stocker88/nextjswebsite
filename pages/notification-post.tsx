@@ -1,5 +1,7 @@
 import {useEffect,useState} from 'react';
 import Head from 'next/head';
+import DiscussionImages from '../components/DiscussionImages';
+import {isResearchPost,researchCopy} from '../lib/research-post-format';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import Header from '../components/layout/Header';
@@ -8,7 +10,7 @@ import {desktopPushCall} from '../lib/desktop-push';
 import {desktopAlertRoute,type DesktopAlert} from '../lib/desktop-alert-route';
 import {accountLoginUrl} from '../lib/site-auth';
 import s from '../styles/NotificationThread.module.css';
-type Post={id:string;title:string;text:string;author?:string;avatar?:string;images:{url:string}[];time:number|null;likes?:number;liked?:boolean;attachments?:Post[];replyTo?:{author:string;text:string}|null};
+type Post={isResearch?:boolean;id:string;title:string;text:string;author?:string;avatar?:string;images:{url:string}[];time:number|null;likes?:number;liked?:boolean;attachments?:Post[];replyTo?:{author:string;text:string}|null};
 type Result=DesktopAlert&{article?:Post;comments?:Post[];nextCursor?:{id:string;time:number}|null};
 function AttachedPostPreview({post}:{post:Post}){
  const thumbnail=post.images?.find(image=>/^https:\/\//.test(image.url));
@@ -33,12 +35,14 @@ function PostContent({post,comment=false,onLike,onShare}:{post:Post;comment?:boo
  const liked=reaction?.liked??post.liked,likes=reaction?.likes??post.likes??0;
  async function like(){if(!onLike||busy||liked)return;setBusy(true);setActionError('');try{setReaction(await onLike(post.id));}catch{setActionError('Could not save your like. Please try again.');}finally{setBusy(false);}}
 
+ const research=isResearchPost(post),copy=research?researchCopy(post.text):null;
  const time=post.time?new Date(post.time>1e12?post.time:post.time*1000):null;
- return <article className={comment?s.comment:s.post}>
-  <header className={s.author}>{post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</div></header>
+ return <article className={`${comment?s.comment:s.post} ${research?s.researchPost:''}`}>
+  <header className={s.author}>{research?<img src="/logo192.png" alt="Stocks to Buy Now Research"/>:post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{research?'Stocks to Buy Now Research':post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</div></header>
   {post.replyTo&&<blockquote className={s.reply}><strong>Replying to {post.replyTo.author}</strong><p>{post.replyTo.text}</p></blockquote>}
-  <div className={s.text}><ReactMarkdown skipHtml>{post.text}</ReactMarkdown></div>
-  {post.images?.filter(image=>/^https:\/\//.test(image.url)).map((image,i)=><a key={image.url} href={image.url} target="_blank" rel="noopener noreferrer"><img className={s.image} src={image.url} alt={'Post image '+(i+1)} loading="lazy"/></a>)}
+  {copy&&<h2 className={s.researchTitle}>{copy.title}</h2>}
+  <div className={s.text}><ReactMarkdown skipHtml>{copy?copy.markdown:post.text}</ReactMarkdown></div>
+  <DiscussionImages images={post.images||[]}/>
   {onLike||onShare?<div className={s.actions}>
    {onLike&&<button aria-pressed={!!liked} disabled={busy||!!liked} onClick={()=>void like()}>{liked?'♥':'♡'} {liked?'Liked':'Like'}{likes>0?' · '+likes:''}</button>}
    {onShare&&<button onClick={()=>void onShare().catch(()=>setActionError('Could not share this post. Please try again.'))}>Share</button>}
@@ -92,7 +96,7 @@ export default function NotificationPost(){
  <p className={s.signInReturn}>We’ll bring you back to this post after sign-in.</p>
  <div className={s.signInHelp}><strong>Already use the app?</strong><p>Sign in with the same account to use your existing membership.</p></div>
  </section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
- <h1 className={s.title}>Post & discussion</h1><PostContent key={user?.uid+':'+article.id} post={article} onLike={like} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
+ <h1 className={s.title}>{isResearchPost(article)?'Research & discussion':'Post & discussion'}</h1><PostContent key={user?.uid+':'+article.id} post={article} onLike={like} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
  <section aria-label="Comments" className={s.discussion}><div className={s.heading}><h2>Comments</h2><button onClick={()=>setAttempt(n=>n+1)}>Refresh discussion</button></div>
  {value.comments?.length?value.comments.map(comment=><PostContent key={user?.uid+':'+comment.id} post={comment} comment onLike={like} onShare={share}/>):<p>No visible comments yet.</p>}
  {moreError&&<p role="alert">{moreError}</p>}{value.nextCursor&&<button disabled={loadingMore} onClick={()=>void loadMore()}>{loadingMore?'Loading…':'Load more comments'}</button>}
