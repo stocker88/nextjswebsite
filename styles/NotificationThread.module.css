@@ -21,3 +21,5 @@
 .previewFull{border-top:1px solid #2b3c52}
 .previewFull>.post{border:0;border-radius:0;margin:0;background:#0b1421}
 @media(max-width:600px){.previewSummary{padding:14px}.previewThumbnail{width:72px;height:72px}.previewExcerpt{font-size:14px}}
+
+.actions{display:flex;gap:12px;padding-top:16px;margin-top:16px;border-top:1px solid #29374c}.actions button{font-size:14px;min-height:42px}.actions button[aria-pressed=true]{color:#e89bb9;opacity:1}.text strong{font-weight:700}.text ul,.text ol{padding-left:24px}.text li{margin:6px 0}.text blockquote{margin:16px 0;padding-left:16px;border-left:3px solid #9881cb;color:#b8c5da}

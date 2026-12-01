@@ -20,6 +20,7 @@ jobs:
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
       - run: node scripts/language-suggestion-check.cjs && node scripts/conversion-localization-check.cjs && node scripts/phone-account-check.cjs && node scripts/desktop-push-check.cjs
+      - run: python3 scripts/partial/test_overlay_graph.py
       - run: node scripts/partial/core-languages.cjs
       - run: node scripts/partial/check-core-languages.cjs
       - run: python3 scripts/partial/preserve-home-assets.py

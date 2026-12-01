@@ -27,11 +27,8 @@ for n,b,t in parts:
  fixed.append((n,b,t))
 parts=fixed
 # Replace only our own prior wrapper when this workflow repeats.
-old=[b.decode() for n,b,t in parts if n=='notification-reader-overlay.mjs']
-if old:
- match=re.search(r'import previous from ("[^"\n]+")',old[0]);assert match
- entry=json.loads(match[1]).removeprefix('./')
- parts=[p for p in parts if p[0]!='notification-reader-overlay.mjs']
+from overlay_graph import detach_overlay
+parts,entry=detach_overlay(parts,entry,'notification-reader-overlay.mjs')
 wrapper='import previous from '+json.dumps('./'+entry)+""";
 export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);

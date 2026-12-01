@@ -8,7 +8,7 @@ import {desktopPushCall} from '../lib/desktop-push';
 import {desktopAlertRoute,type DesktopAlert} from '../lib/desktop-alert-route';
 import {accountLoginUrl} from '../lib/site-auth';
 import s from '../styles/NotificationThread.module.css';
-type Post={id:string;title:string;text:string;author?:string;avatar?:string;images:{url:string}[];time:number|null;likes?:number;attachments?:Post[];replyTo?:{author:string;text:string}|null};
+type Post={id:string;title:string;text:string;author?:string;avatar?:string;images:{url:string}[];time:number|null;likes?:number;liked?:boolean;attachments?:Post[];replyTo?:{author:string;text:string}|null};
 type Result=DesktopAlert&{article?:Post;comments?:Post[];nextCursor?:{id:string;time:number}|null};
 function AttachedPostPreview({post}:{post:Post}){
  const thumbnail=post.images?.find(image=>/^https:\/\//.test(image.url));
@@ -28,14 +28,22 @@ function AttachedPostPreview({post}:{post:Post}){
   <div className={s.previewFull}><PostContent post={post}/></div>
  </details>;
 }
-function PostContent({post,comment=false}:{post:Post;comment?:boolean}){
+function PostContent({post,comment=false,onLike,onShare}:{post:Post;comment?:boolean;onLike?:(id:string)=>Promise<{liked:boolean;likes:number}>;onShare?:()=>Promise<void>}){
+ const [reaction,setReaction]=useState<{liked:boolean;likes:number}|null>(null),[busy,setBusy]=useState(false),[actionError,setActionError]=useState('');
+ const liked=reaction?.liked??post.liked,likes=reaction?.likes??post.likes??0;
+ async function like(){if(!onLike||busy||liked)return;setBusy(true);setActionError('');try{setReaction(await onLike(post.id));}catch{setActionError('Could not save your like. Please try again.');}finally{setBusy(false);}}
+
  const time=post.time?new Date(post.time>1e12?post.time:post.time*1000):null;
  return <article className={comment?s.comment:s.post}>
   <header className={s.author}>{post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</time>}</div></header>
   {post.replyTo&&<blockquote className={s.reply}><strong>Replying to {post.replyTo.author}</strong><p>{post.replyTo.text}</p></blockquote>}
   <div className={s.text}><ReactMarkdown skipHtml>{post.text}</ReactMarkdown></div>
   {post.images?.filter(image=>/^https:\/\//.test(image.url)).map((image,i)=><a key={image.url} href={image.url} target="_blank" rel="noopener noreferrer"><img className={s.image} src={image.url} alt={'Post image '+(i+1)} loading="lazy"/></a>)}
-  {!!post.likes&&<p className={s.count}>{post.likes} {post.likes===1?'like':'likes'}</p>}
+  {onLike||onShare?<div className={s.actions}>
+   {onLike&&<button aria-pressed={!!liked} disabled={busy||!!liked} onClick={()=>void like()}>{liked?'♥':'♡'} {liked?'Liked':'Like'}{likes>0?' · '+likes:''}</button>}
+   {onShare&&<button onClick={()=>void onShare().catch(()=>setActionError('Could not share this post. Please try again.'))}>Share</button>}
+  </div>:!!likes&&<p className={s.count}>{likes} {likes===1?'like':'likes'}</p>}
+  {actionError&&<p role="alert">{actionError}</p>}
   {post.attachments?.map(attached=><AttachedPostPreview key={attached.id} post={attached}/>)}
  </article>;
 }
@@ -43,7 +51,7 @@ export default function NotificationPost(){
  const {user,ready}=useSiteAccount();
  const [location,setLocation]=useState(''),[attempt,setAttempt]=useState(0),[loadingMore,setLoadingMore]=useState(false);
  const [result,setResult]=useState<{uid:string;value:Result}|null>(null);
- const [error,setError]=useState(''),[moreError,setMoreError]=useState('');
+ const [error,setError]=useState(''),[moreError,setMoreError]=useState(''),[shareStatus,setShareStatus]=useState('');
  useEffect(()=>setLocation(window.location.pathname+window.location.search),[]);
  const receipt=location?new URL(location,'https://www.stockstobuynow.ai').searchParams.get('desktopAlert'):null;
  useEffect(()=>{
@@ -59,6 +67,13 @@ export default function NotificationPost(){
   return()=>{active=false};
  },[user?.uid,location,attempt]);
  const value=result?.uid===user?.uid?result?.value:null,article=value?.article;
+ async function like(id:string){return desktopPushCall<{liked:boolean;likes:number}>({action:'open',id:receipt,reaction:'like',...(id!==article?.id?{commentId:id}:{})});}
+ async function share(){
+  const url=new URL(value?.href||location,window.location.origin);url.search='';
+  if(navigator.share){try{await navigator.share({title:article?.title||'Stocks to Buy Now Research',url:url.href});}catch(error){if((error as Error).name!=='AbortError')throw error;}}
+  else{await navigator.clipboard.writeText(url.href);setShareStatus('Post link copied.');}
+ }
+
  async function loadMore(){
   if(!user||!value?.nextCursor||loadingMore)return;
   const uid=user.uid;setLoadingMore(true);setMoreError('');
@@ -68,10 +83,10 @@ export default function NotificationPost(){
  }
  return <><style jsx global>{`html, body, #__next, #__next > .App { background: #080e19 !important; min-height: 100%; }`}</style><Head><title>{article?.author?article.author+' · ':''}Research discussion | Stocks to Buy Now Research</title><meta name="robots" content="noindex,nofollow"/></Head><Header homeHref="/" navBasePath="/" forceDark hideAppDownload/>
  <main className={s.page}><Link href="/">← Back to home</Link>
- {!ready?<p role="status">Checking your account…</p>:!user?<section className={s.post}><h1>Sign in to open this post</h1><p>Use the same account as the app. Your membership and alert access rules apply.</p><Link href={accountLoginUrl(location||'/account/')}>Sign in →</Link></section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
- <h1 className={s.title}>Post & discussion</h1><PostContent post={article}/>
+ {!ready?<p role="status">Checking your account…</p>:!user?<section className={s.post}><h1>Sign in to open this post</h1><p>Use the same account as the app. Your membership and alert access rules apply.</p><Link href={accountLoginUrl(receipt?'/account/?desktopAlert='+receipt:'/account/')}>Sign in →</Link></section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
+ <h1 className={s.title}>Post & discussion</h1><PostContent key={user?.uid+':'+article.id} post={article} onLike={like} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
  <section aria-label="Comments" className={s.discussion}><div className={s.heading}><h2>Comments</h2><button onClick={()=>setAttempt(n=>n+1)}>Refresh discussion</button></div>
- {value.comments?.length?value.comments.map(comment=><PostContent key={comment.id} post={comment} comment/>):<p>No visible comments yet.</p>}
+ {value.comments?.length?value.comments.map(comment=><PostContent key={user?.uid+':'+comment.id} post={comment} comment onLike={like} onShare={share}/>):<p>No visible comments yet.</p>}
  {moreError&&<p role="alert">{moreError}</p>}{value.nextCursor&&<button disabled={loadingMore} onClick={()=>void loadMore()}>{loadingMore?'Loading…':'Load more comments'}</button>}
  </section></>:<p>This notification does not contain a readable post.</p>}
  </main></>;

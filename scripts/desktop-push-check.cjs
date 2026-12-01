@@ -65,7 +65,7 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.equal(route({href:'/read/?next=https://evil.test'}),null);
  assert.equal(route({notificationType:'insight_post',postId:'post123'}),'/continue/');
  assert.equal(route({notificationType:'unknown',postId:'post123'}),null);
- assert.match(prompt,/window.location.replace\(destination\)/);
+ assert.ok(prompt.includes("'/notification-post/?desktopAlert='+id"));
  assert.match(prompt,/Notification.requestPermission\(\)/);
  assert.doesNotMatch(prompt,/Turn off on this browser/);
  assert.match(fs.readFileSync('components/DesktopPushSettings.tsx','utf8'),/Turn off on this browser/);

@@ -56,7 +56,7 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const destination=desktopAlertRoute(value);
    if(destination){
     if(value.postId)rememberDesktopThread('https://www.stockstobuynow.ai/insight_details_page?postId='+encodeURIComponent(value.postId));
-    window.location.replace(destination);return;
+    window.location.replace(value.postId?'/notification-post/?desktopAlert='+id:destination);return;
    }
    setAlert(value);
   }).catch(()=>{if(active)setAlert({closed:true,message:'This alert is unavailable for this account, or your membership could not be verified. Please try again.'})});
