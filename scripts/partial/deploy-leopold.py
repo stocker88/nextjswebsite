@@ -27,11 +27,9 @@ for n,b,t in parts:
  fixed.append((n,b,t))
 parts=fixed
 # Replacing this exact overlay on repeat runs avoids building wrapper chains.
-old=[b.decode() for n,b,t in parts if n=='leopold-overlay.mjs']
-if old:
- match=re.search(r'import previous from ("[^"\n]+")',old[0]);assert match
- entry=json.loads(match[1]).removeprefix('./')
- parts=[p for p in parts if p[0]!='leopold-overlay.mjs' and not p[0].startswith('leopold-file-')]
+from overlay_graph import detach_overlay
+parts,entry=detach_overlay(parts,entry,'leopold-overlay.mjs')
+parts=[p for p in parts if not p[0].startswith('leopold-file-')]
 files=sorted(p for p in (root/'leopold-out').rglob('*') if p.is_file());assert files
 imports=[];routes={};receipt={}
 for i,f in enumerate(files):
