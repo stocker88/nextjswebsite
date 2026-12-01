@@ -56,7 +56,7 @@ function PostContent({post,comment=false,nested=false,onLike,onShare}:{post:Post
   <header className={s.author}>{research?<img src="/assets/images/stockerRobotIcon.png" alt="Stocks to Buy Now Research"/>:post.avatar&&/^https:\/\//.test(post.avatar)?<img src={post.avatar} alt=""/>:<span className={s.avatar}>{(post.author||'M').slice(0,1).toUpperCase()}</span>}<div><strong>{research?'Stocks to Buy Now Research':post.author||'Member'}</strong>{time&&!Number.isNaN(time.getTime())&&<time dateTime={time.toISOString()}>{time.toLocaleDateString('en-GB',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})}</time>}</div></header>
   {post.replyTo&&!nested&&<blockquote className={s.reply}><strong>Replying to {post.replyTo.author}</strong><p>{post.replyTo.text}</p></blockquote>}
   {nested&&post.replyTo&&<p className={s.replyLabel}>Replying to {post.replyTo.author}</p>}
-  {research&&<DiscussionContextHeader symbols={post.symbols}/>}
+  <DiscussionContextHeader symbols={post.symbols}/>
   {copy&&<h2 className={s.researchTitle}>{copy.title}</h2>}
   <div className={s.text}><ReactMarkdown skipHtml>{copy?copy.markdown:post.text}</ReactMarkdown></div>
   <DiscussionImages images={post.images||[]}/>

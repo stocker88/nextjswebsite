@@ -1,4 +1,4 @@
-"""Add the isolated Leopold page/assets while preserving deployed modules and assets."""
+"""Publish the notification reader while preserving other deployed pages and assets."""
 import tempfile,base64,os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
 root=pathlib.Path(__file__).resolve().parents[2]
 base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-homepages'
@@ -7,6 +7,14 @@ def req(path='',data=None,ctype=None):
 def api(path):
  d=json.load(req(path));assert d['success'];return d['result']
 settings=api('/settings');print('Current asset routing:',settings.get('assets'));print('Current deployment:',api('/deployments')); assert any(b.get('type')=='assets' and b.get('name')=='ASSETS' for b in settings['bindings']),'Missing assets binding'
+current_deployments=api('/deployments')
+for deployment in current_deployments.get('deployments',[])[:1]:
+ for version in deployment.get('versions',[]):
+  detail=api('/versions/'+version['version_id'])
+  print('Active version resources:',json.dumps({k:v for k,v in detail.get('resources',{}).items() if k in ['script','script_runtime','assets']}))
+router_base=base.replace('stockstobuynow-homepages','stockstobuynow-notification-reader')
+router_settings=json.load(urllib.request.urlopen(urllib.request.Request(router_base+'/settings',headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=60))
+print('Reader service bindings:',[b for b in router_settings.get('result',{}).get('bindings',[]) if b.get('type')=='service'])
 service=base.replace('/scripts/','/services/');
 service_info=json.load(urllib.request.urlopen(urllib.request.Request(service,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=60));assert service_info['success']
 environment=service_info['result']['default_environment']['environment']
@@ -70,7 +78,7 @@ config=dict(settings.get('assets',{}).get('config',{}))
 existing=config.get('run_worker_first',False)
 if existing is not True: config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/notification-post','/notification-post/','/_core-language-assets/notification-reader/*']))
 meta['assets']={'config':config}
-meta.update(main_module='notification-page-overlay.mjs',keep_assets=True,annotations={'workers/message':'Publish reviewed Leopold research page, isolated assets and sitemap only'})
+meta.update(main_module='notification-page-overlay.mjs',keep_assets=True,annotations={'workers/message':'Publish notification reader and isolated assets only'})
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('notification-page-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
 boundary=uuid.uuid4().hex;chunks=[]
