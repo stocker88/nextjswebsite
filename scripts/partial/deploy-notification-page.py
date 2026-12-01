@@ -6,7 +6,7 @@ def req(path='',data=None,ctype=None):
  return urllib.request.urlopen(urllib.request.Request(base+path,data=data,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],**({'Content-Type':ctype} if ctype else {})}),timeout=90)
 def api(path):
  d=json.load(req(path));assert d['success'];return d['result']
-settings=api('/settings');assert any(b.get('type')=='assets' and b.get('name')=='ASSETS' for b in settings['bindings']),'Missing assets binding'
+settings=api('/settings');print('Current asset routing:',settings.get('assets'));print('Current deployment:',api('/deployments')); assert any(b.get('type')=='assets' and b.get('name')=='ASSETS' for b in settings['bindings']),'Missing assets binding'
 service=base.replace('/scripts/','/services/');
 service_info=json.load(urllib.request.urlopen(urllib.request.Request(service,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=60));assert service_info['success']
 environment=service_info['result']['default_environment']['environment']
@@ -80,4 +80,5 @@ chunks += [('--'+boundary+'--\r\n').encode()]
 old=api('/deployments');(root/'notification-page-before.json').write_text(json.dumps(old))
 r=json.load(req('/versions',b''.join(chunks),'multipart/form-data; boundary='+boundary));assert r['success'];version=r['result']['id']
 r=json.load(req('/deployments',json.dumps({'strategy':'percentage','versions':[{'version_id':version,'percentage':100}]}).encode(),'application/json'));assert r['success']
+print('Resulting asset routing:',api('/settings').get('assets'))
 (root/'notification-page-receipt.json').write_text(json.dumps({'version':version,'files':receipt},indent=2));print('Published page and its assets; preserved previous handlers, routes and static assets:',version)
