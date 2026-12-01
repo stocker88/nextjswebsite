@@ -51,7 +51,7 @@ subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),c
 with tempfile.TemporaryDirectory() as temp:
  for n,b,t in parts+[('leopold-overlay.mjs',wrapper.encode(),'application/javascript+module')]:
   dest=pathlib.Path(temp)/n;assert dest.resolve().is_relative_to(pathlib.Path(temp));dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
- test="""import handler from './leopold-overlay.mjs';
+ test='import baseline from '+json.dumps('./'+entry)+';\n'+"""import handler from './leopold-overlay.mjs';
  globalThis.fetch=async()=>new Response('%PDF-test',{headers:{'Content-Type':'application/pdf'}});
  const env={ASSETS:{fetch:async()=>new Response('existing-assets')}};
  const pdf=await handler.fetch(new Request('https://www.stockstobuynow.ai/downloads/situational-awareness-letter-5-q3-2026.pdf'),env,{});
@@ -59,7 +59,10 @@ with tempfile.TemporaryDirectory() as temp:
  const page=await handler.fetch(new Request('https://www.stockstobuynow.ai/research/leopold-aschenbrenner/'),env,{});
  if(!(await page.text()).includes('<h1'))throw new Error('Research HTML failed');
  const home=await handler.fetch(new Request('https://www.stockstobuynow.ai/'),env,{});
- if(await home.text()!=='existing-assets')throw new Error('Existing asset handler failed');
+ const before=await baseline.fetch(new Request('https://www.stockstobuynow.ai/'),env,{});
+ if(home.status!==before.status||await home.text()!==await before.text())throw new Error('Existing homepage handler changed');
+ const untouched=await handler.fetch(new Request('https://www.stockstobuynow.ai/untouched-test/'),env,{});
+ if(await untouched.text()!=='existing-assets')throw new Error('Existing asset fallback changed');
  console.log('Preflight passed: research page, PDF proxy and existing assets');
  """
  (pathlib.Path(temp)/'check.mjs').write_text(test);subprocess.run(['node',str(pathlib.Path(temp)/'check.mjs')],check=True)
