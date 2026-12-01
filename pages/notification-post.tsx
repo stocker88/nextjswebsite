@@ -62,7 +62,7 @@ export default function NotificationPost(){
    if(!active)return;
    setResult({uid:user.uid,value});
    const canonical=desktopAlertRoute(value);
-   if(canonical&&value.article)window.history.replaceState(window.history.state,'',canonical);
+   if(canonical&&value.article&&location.startsWith('/stock-market-news/'))window.history.replaceState(window.history.state,'',canonical);
   }).catch(()=>{if(active)setError('We couldn’t verify access to this alert. Please try again.');});
   return()=>{active=false};
  },[user?.uid,location,attempt]);
