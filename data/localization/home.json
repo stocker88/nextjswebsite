@@ -4422,5 +4422,19 @@
     "de": "Hypothetische Entwicklung von 10.000 Dollar: Nach Ausstiegsmonat gruppierte Handelsergebnisse werden als Monatsrenditen behandelt und um drei Monate verschoben. SPY verwendet tatsächliche bereinigte Kurse.",
     "ja": "取引終了月ごとの取引リターンを月次リターンと仮定し、3か月後にずらした10,000ドルの仮想推移です。SPYは実際の調整後価格を使用します。",
     "ko": "청산 월별 거래 수익률을 월간 수익률로 가정하고 3개월 뒤로 이동한 10,000달러의 가상 변화입니다. SPY는 실제 조정 가격을 사용합니다。"
+  },
+  "Free Research & Market Tools | StocksToBuyNow.ai": {
+    "fr": "Recherche et outils de marché gratuits | StocksToBuyNow.ai",
+    "de": "Kostenlose Analysen & Markttools | StocksToBuyNow.ai",
+    "es": "Análisis y herramientas de mercado gratis | StocksToBuyNow.ai",
+    "ja": "無料の投資リサーチと市場ツール | StocksToBuyNow.ai",
+    "ko": "무료 투자 리서치 및 시장 도구 | StocksToBuyNow.ai"
+  },
+  "Invest with confidence. Built by a former Goldman Sachs Director, investing made simple. Less hype. More conviction.": {
+    "fr": "Investissez avec confiance. Une plateforme créée par un ancien Director de Goldman Sachs pour simplifier l’investissement. Moins de battage médiatique. Plus de conviction.",
+    "de": "Investieren Sie mit Vertrauen. Von einem ehemaligen Director bei Goldman Sachs entwickelt, um das Investieren zu vereinfachen. Weniger Hype. Mehr Überzeugung.",
+    "es": "Invierte con confianza. Creada por un antiguo Director de Goldman Sachs para simplificar la inversión. Menos ruido. Más convicción.",
+    "ja": "自信を持って投資。ゴールドマン・サックスの元ディレクターが、投資をシンプルにするために開発。誇大宣伝より、確信を。",
+    "ko": "자신 있게 투자하세요. 골드만삭스 전직 디렉터가 투자를 더 쉽게 만들기 위해 개발했습니다. 과장은 줄이고, 확신은 더하고."
   }
 }
