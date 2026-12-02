@@ -84,3 +84,4 @@
 .introHeading p.freeIntro{font-size:14px;line-height:1.55}
 
 .introActions{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex-shrink:0}.learnLink{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:#e0efff;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.founderCredential{color:inherit;font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
