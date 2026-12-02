@@ -45,7 +45,7 @@ function poster(s){
  [['Previous close',s.previousClose],['One week ago',s.weekAgo],['One month ago',s.monthAgo],['One year ago',s.yearAgo]].forEach(([label,n],i)=>{const x=996+(i%2)*280,y=1072+Math.floor(i/2)*230;svg+=card(x,y,260,210)+text(label,x+22,y+40,23,'#a8b9d4')+text(valid(n)?Math.round(n):'—',x+22,y+116,62,color(n),700)+text(rating(n),x+22,y+172,24,color(n));});
  svg+='</g>'+text('SEVEN PIECES OF THE PICTURE',64,1566,22,'#b8a6ef',700);
  keys.forEach((key,i)=>{const n=s.indicators?.find(v=>v.key===key)?.score,y=1612+i*49;svg+=text(names[i],64,y,26,'#dce5f5')+`<rect x="555" y="${y-18}" width="520" height="10" rx="5" fill="#26344a"/>`;if(valid(n))svg+=`<rect x="555" y="${y-18}" width="${5.2*n}" height="10" rx="5" fill="${color(n)}"/>`;svg+=text(valid(n)?`${Math.round(n)} · ${rating(n)}`:'Unavailable',1536,y,25,color(n),400,'end');});
- svg+=text('Scale: 0–100 · Saved reading · Market sentiment, not a forecast',64,1960,21,'#9eafc9')+'<path d="M64 1990 H1536" stroke="#34435e"/>'+text('www.StocksToBuyNow.ai',64,2107,44,'#e3d8ff',700);
+ svg+=text('Scale: 0–100 · Latest reading · Market sentiment, not a forecast',64,1960,21,'#9eafc9')+'<path d="M64 1990 H1536" stroke="#34435e"/>'+text('www.StocksToBuyNow.ai',64,2107,44,'#e3d8ff',700);
  const qr=renderToStaticMarkup(React.createElement(QRCodeSVG,{value:'https://www.stockstobuynow.ai/fear-and-greed-index/',size:160,level:'M',includeMargin:true})).replace('<svg ','<svg x="1376" y="2020" ');
  return svg+qr+'</g></svg>';
 }
@@ -53,9 +53,10 @@ function render(root=path.join(__dirname,'..')){
  const s=JSON.parse(fs.readFileSync(path.join(root,'data/fear-greed.json'),'utf8'));
  const svg=poster(s),font=path.join(root,'public/assets/packages/language_picker/assets/fonts/Roboto/Roboto-Regular.ttf');
  const bytes=new Resvg(svg,{font:{fontFiles:[font],loadSystemFonts:false,defaultFontFamily:'Roboto'}}).render().asPng();
- const hash=crypto.createHash('sha256').update(bytes).digest('hex').slice(0,20),image=`/data/fear-greed-share-${hash}.png`;
+ const hash=crypto.createHash('sha256').update(bytes).digest('hex').slice(0,20),image=`/fear-and-greed-index/share/fear-greed-${hash}.png`;
  const metadata={image,timestamp:s.timestamp,score:s.score,width:WIDTH,height:HEIGHT,layoutVersion:LAYOUT_VERSION,historyRange:'1Y'};
  fs.mkdirSync(path.join(root,'public/data'),{recursive:true});
+ fs.mkdirSync(path.dirname(path.join(root,'public',image)),{recursive:true});
  fs.writeFileSync(path.join(root,'public',image),bytes);
  for(const file of ['data/fear-greed-share.json','public/data/fear-greed-share.json'])fs.writeFileSync(path.join(root,file),JSON.stringify(metadata)+'\n');
  return metadata;

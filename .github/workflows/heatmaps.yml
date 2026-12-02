@@ -1,6 +1,8 @@
 name: Publish heatmap pages only
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '35 22 * * *'
 permissions:
   contents: read
 concurrency:
@@ -19,12 +21,31 @@ jobs:
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
       - run: node scripts/fund-heatmap-check.cjs && node scripts/heatmap-check.cjs && node scripts/desktop-push-check.cjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/fear-greed
+          key: fear-greed-daily-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: fear-greed-daily-
+      - name: Fetch and validate the daily sentiment reading
+        env:
+          FEAR_GREED_FORCE: "1"
+        run: node scripts/sync-fear-greed.cjs
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: .cache/fear-greed
+          key: fear-greed-daily-${{ github.run_id }}-${{ github.run_attempt }}
+      - run: node scripts/fear-greed-check.cjs && node scripts/fear-greed-share-check.cjs
       - run: node scripts/partial/heatmaps.cjs
       - name: Publish only heatmap HTML and dedicated assets
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx --yes wrangler@4.168.0 deploy --config wrangler.heatmaps.jsonc
+        run: |
+          npx --yes wrangler@4.168.0 versions upload --config wrangler.heatmaps.jsonc --tag "sentiment-${GITHUB_RUN_ID}"
+          npx --yes wrangler@4.168.0 versions deploy --config wrangler.heatmaps.jsonc --version-tag "sentiment-${GITHUB_RUN_ID}" --percentage 100 --yes
+      - name: Verify the published daily reading and share image
+        run: node scripts/fear-greed-live-check.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

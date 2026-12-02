@@ -15,3 +15,10 @@ fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
 for(const route of routes)fs.cpSync(path.join(stage,'out',route),path.join(out,route),{recursive:true});
 fs.mkdirSync(path.join(out,'_heatmap-assets'));fs.cpSync(path.join(stage,'out/_next'),path.join(out,'_heatmap-assets/_next'),{recursive:true});
 for(const route of routes){const html=fs.readFileSync(path.join(out,route,'index.html'),'utf8');if(!html.includes('__NEXT_DATA__'))throw Error('Missing heatmap HTML: '+route);}
+
+// Keep the daily snapshot and its generated share image on the existing route.
+fs.copyFileSync(path.join(root,'data/fear-greed.json'),path.join(out,'fear-and-greed-index/data.json'));
+const share=JSON.parse(fs.readFileSync(path.join(root,'data/fear-greed-share.json'),'utf8'));
+if(!share.image.startsWith('/fear-and-greed-index/share/')||share.image.includes('..'))throw Error('Unexpected sentiment image path');
+const shareDest=path.join(out,share.image);fs.mkdirSync(path.dirname(shareDest),{recursive:true});fs.copyFileSync(path.join(root,'public',share.image),shareDest);
+fs.copyFileSync(path.join(root,'data/fear-greed-share.json'),path.join(out,'fear-and-greed-index/share.json'));

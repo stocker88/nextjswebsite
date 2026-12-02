@@ -1013,5 +1013,7 @@
   "A weekly comparison needs seven complete days of measured history.": "週次比較には、終了した7日分の測定履歴が必要です。",
   "Daily averages of available readings · At least half of tracked shops reporting · Missing days remain gaps. Today may be incomplete.": "利用可能な測定値の日次平均 · 対象店舗の半数以上が報告 · 欠測日は空白のままです。本日分は未完了の場合があります。",
   "Loading measured activity…": "測定された活動を読み込み中…",
-  "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "この期間の測定履歴はまだありません。通常の混雑状況だけでは、今週が普段より活発かどうかは分かりません。"
+  "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "この期間の測定履歴はまだありません。通常の混雑状況だけでは、今週が普段より活発かどうかは分かりません。",
+  "Latest reading · {date}": "最新の観測値 · {date}",
+  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "毎日更新。ゲージの下の日付は情報源の観測日です。これは日次の市場心理指数であり、リアルタイムの市場データではありません。"
 }

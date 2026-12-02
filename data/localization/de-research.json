@@ -1013,5 +1013,7 @@
   "A weekly comparison needs seven complete days of measured history.": "Für einen Wochenvergleich sind Messdaten aus sieben abgeschlossenen Tagen nötig.",
   "Daily averages of available readings · At least half of tracked shops reporting · Missing days remain gaps. Today may be incomplete.": "Tagesmittel der verfügbaren Messwerte · Mindestens die Hälfte der Geschäfte meldet Daten · Fehlende Tage bleiben Lücken. Der heutige Tag kann unvollständig sein.",
   "Loading measured activity…": "Gemessene Aktivität wird geladen…",
-  "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "Für diesen Zeitraum liegen noch keine gemessenen Aktivitätsdaten vor. Übliche Besucherzahlen allein zeigen nicht, ob diese Woche mehr Betrieb herrscht als sonst."
+  "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "Für diesen Zeitraum liegen noch keine gemessenen Aktivitätsdaten vor. Übliche Besucherzahlen allein zeigen nicht, ob diese Woche mehr Betrieb herrscht als sonst.",
+  "Latest reading · {date}": "Aktueller Wert · {date}",
+  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "Tägliche Aktualisierung. Das Datum unter der Anzeige entspricht dem Messwert der Quelle. Dies ist ein täglicher Stimmungsindex, kein Echtzeit-Marktdatenfeed."
 }

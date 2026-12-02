@@ -1013,5 +1013,7 @@
   "A weekly comparison needs seven complete days of measured history.": "La comparaison hebdomadaire nécessite sept jours complets d’historique mesuré.",
   "Daily averages of available readings · At least half of tracked shops reporting · Missing days remain gaps. Today may be incomplete.": "Moyennes quotidiennes des mesures disponibles · Au moins la moitié des établissements renseignés · Les jours sans données restent vides. La journée en cours peut être incomplète.",
   "Loading measured activity…": "Chargement de l’activité mesurée…",
-  "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "Aucun historique d’activité mesurée n’est encore disponible pour cette période. La fréquentation habituelle seule ne permet pas de savoir si cette semaine est plus active que la normale."
+  "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "Aucun historique d’activité mesurée n’est encore disponible pour cette période. La fréquentation habituelle seule ne permet pas de savoir si cette semaine est plus active que la normale.",
+  "Latest reading · {date}": "Dernier relevé · {date}",
+  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "Mise à jour quotidienne. La date sous la jauge correspond au relevé de la source. Il s’agit d’un indice de sentiment quotidien, pas d’un flux de marché en temps réel."
 }

@@ -8,7 +8,7 @@ export function spanishText(value:string):string{
  const recurring=key.match(/^(.*?) · estimated recurring window \(not a confirmed date\)$/);
  if(recurring)return spanishText(recurring[1])+ ' · ventana recurrente estimada (fecha no confirmada)';
  const earnings=key.match(/^(.+) earnings$/);if(earnings)return earnings[1]+': resultados';
- const dated=key.match(/^(Price snapshot: | · Financials: |Saved reading · )(.*)$/);if(dated)return ({'Price snapshot: ':'Fecha del precio: ',' · Financials: ':' · Datos financieros: ','Saved reading · ':'Lectura guardada · '} as Record<string,string>)[dated[1]]+spanishText(dated[2]);
+ const dated=key.match(/^(Price snapshot: | · Financials: |Saved reading · |Latest reading · )(.*)$/);if(dated)return ({'Price snapshot: ':'Fecha del precio: ',' · Financials: ':' · Datos financieros: ','Saved reading · ':'Lectura guardada · ','Latest reading · ':'Última lectura · '} as Record<string,string>)[dated[1]]+spanishText(dated[2]);
  const month=key.match(/^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{1,2})(.*)$/);
  if(month)return `${month[2]} ${({Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Oct:'oct',Nov:'nov',Dec:'dic'} as Record<string,string>)[month[1]]}${month[3]}`;
  const patterns:[RegExp,(...args:any[])=>string][]=[

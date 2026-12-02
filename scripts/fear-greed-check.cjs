@@ -28,10 +28,10 @@ assert.equal(normalizeFinicaFearGreed({score:18,historical:[]},now),null);
   assert.equal(JSON.parse(fs.readFileSync(path.join(root,'data/fear-greed.json'))).score,18);
   const failure=async()=>{calls++;throw Error('offline');};
   const failed=await sync({...options,now:options.now+TTL,fetcher:failure});
-  assert.equal(calls,2);assert.equal(failed.snapshot.score,18);
+  assert.equal(calls,2);assert.equal(failed.snapshot.score,18);assert.equal(failed.failed,true);assert.equal(failed.updated,false);
   await sync({...options,now:options.now+TTL+1000,fetcher:failure});assert.equal(calls,2);
   await sync({...options,now:options.now+TTL*2,fetcher});assert.equal(calls,3);
-  console.log('Finica normalization, 48-hour throttle, CI restoration and failure retention passed.');
+  console.log('Finica normalization, Daily refresh throttle, CI restoration and failure retention passed.');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
 
@@ -57,5 +57,16 @@ assert.equal(merged.history.length,3);assert.equal(merged.yearAgo,28);assert.equ
   const recovered=await sync({...options,publishedFetcher:async()=>({ok:true,json:async()=>merged}),fetcher:async()=>{throw Error('offline')}});
   assert.equal(recovered.snapshot.history.length,3);assert.equal(recovered.snapshot.yearAgo,28);
   console.log('Backfill survives truncated refreshes, shorter caches and upstream failures.');
+ }finally{fs.rmSync(root,{recursive:true,force:true});}
+})().catch(e=>{console.error(e);process.exitCode=1;});
+
+(async()=>{
+ const root=fs.mkdtempSync(path.join(require('os').tmpdir(),'sentiment-freshness-'));
+ const {sync}=require('./sync-fear-greed.cjs');let calls=0;
+ const options={root,now:now.getTime(),publishedFetcher:null,log:()=>{},fetcher:async()=>{calls++;return {ok:true,json:async()=>fixture}}};
+ try{
+  await sync(options);await sync({...options,force:true,now:options.now+1000});assert.equal(calls,2,'Scheduled refresh bypasses build throttle');
+  const stale=await sync({...options,force:true,now:options.now+6*86400000});assert.equal(stale.failed,true);assert.equal(stale.updated,false);assert.equal(stale.snapshot.timestamp,normalized.timestamp);
+  console.log('Scheduled refresh always checks upstream and stale readings fail without replacing history.');
  }finally{fs.rmSync(root,{recursive:true,force:true});}
 })().catch(e=>{console.error(e);process.exitCode=1;});
