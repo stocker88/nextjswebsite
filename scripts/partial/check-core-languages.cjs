@@ -12,3 +12,9 @@ for(const lang of locales)for(const page of ['','login/','membership/','ultra/',
 const sitemap=fs.readFileSync('core-languages-out/sitemaps/core-languages.xml','utf8');
 assert.equal((sitemap.match(/<loc>/g)||[]).length,10);assert.doesNotMatch(sitemap,/login|membership|account/);
 console.log('60 core routes: document language, RTL, canonicals, hreflang and private-page indexing rules passed');
+
+const shared=fs.readFileSync('core-languages-out/s/index.html','utf8');
+assert.match(shared,/hero-learn-link/);
+assert.ok((shared.match(/Learn for free/g)||[]).length>=2,'Both shared landing CTAs');
+assert.match(shared,/noindex,nofollow/);
+console.log('Shared landing has mobile and desktop Learn for free CTAs and stays noindex');

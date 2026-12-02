@@ -41,6 +41,11 @@ export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);
  const brand=brandAssets[url.pathname];
  if(brand){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(brand.body),c=>c.charCodeAt(0)),{headers:{'Content-Type':brand.type,'Cache-Control':'public, max-age=0, must-revalidate'}});}
+ if(url.pathname==='/s'||url.pathname==='/s/'){
+  const response=await env.NOTIFICATION_READER.fetch(new Request(url,request));
+  const headers=new Headers(response.headers);headers.set('Cache-Control','private, no-store');headers.set('X-Robots-Tag','noindex');
+  return new Response(response.body,{status:response.status,headers});
+ }
  if(url.pathname==='/notification-post/'||(/^\\/stock-market-news\\/[^/]+--[A-Za-z0-9_-]+\\/?$/.test(url.pathname)&&/^[a-f0-9]{64}$/.test(url.searchParams.get('desktopAlert')||''))){
   url.pathname='/notification-post/';
   const response=await env.NOTIFICATION_READER.fetch(new Request(url,request));
@@ -55,7 +60,7 @@ with tempfile.TemporaryDirectory() as temp:
   dest=pathlib.Path(temp)/n;assert dest.resolve().is_relative_to(pathlib.Path(temp));dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
  test="""import handler from './notification-reader-overlay.mjs';
 const env={NOTIFICATION_READER:{fetch:async()=>new Response('news')},ASSETS:{fetch:async()=>new Response('existing')}};
-for(const p of ['/notification-post/','/stock-market-news/example--post_1/?desktopAlert='+'a'.repeat(64)]){if(await (await handler.fetch(new Request('https://www.stockstobuynow.ai'+p),env,{})).text()!=='news')throw Error('Missing news route');}
+for(const p of ['/s?c=shared-code','/s/?c=shared-code','/notification-post/','/stock-market-news/example--post_1/?desktopAlert='+'a'.repeat(64)]){if(await (await handler.fetch(new Request('https://www.stockstobuynow.ai'+p),env,{})).text()!=='news')throw Error('Missing news route');}
 if(await (await handler.fetch(new Request('https://www.stockstobuynow.ai/untouched-test/'),env,{})).text()!=='existing')throw Error('Changed fallback');
 """
  (pathlib.Path(temp)/'check.mjs').write_text(test);subprocess.run(['node',str(pathlib.Path(temp)/'check.mjs')],check=True)
@@ -67,7 +72,7 @@ asset_config.setdefault('html_handling','auto-trailing-slash')
 asset_config.setdefault('not_found_handling','404-page')
 existing=asset_config.get('run_worker_first',False)
 if existing is not True:
- asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/notification-post/','/stock-market-news/*']+list(brand_routes)))
+ asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/s','/s/','/notification-post/','/stock-market-news/*']+list(brand_routes)))
 meta['assets']={'config':asset_config}
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('notification-reader-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
