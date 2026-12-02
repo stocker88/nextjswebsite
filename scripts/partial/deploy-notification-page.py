@@ -36,7 +36,7 @@ imports=[];routes={};receipt={}
 for i,f in enumerate(files):
  route='/'+str(f.relative_to(root/'notification-page-out'));raw=f.read_bytes()
  if route.endswith('/index.html'):route=route.removesuffix('index.html')
- assert route=='/notification-post/' or route.startswith('/notification-post/assets/')
+ assert route=='/notification-post/' or route.startswith('/notification-post/assets/') or route in ['/logo192.png','/manifest.json'] or re.fullmatch(r'/(?:web/)?assets/assets/icons/(?:blue|white|black)rocket(?:invest|navigation)?\.png',route)
  mime='text/html; charset=utf-8' if f.suffix=='.html' else (mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
  name=f'notification-page-file-{i}.mjs';imports.append(f'import file{i} from "./{name}";');parts.append((name,('export default '+json.dumps(base64.b64encode(gzip.compress(raw,mtime=0)).decode())+';').encode(),'application/javascript+module'));routes[route]=[i,mime];receipt[route]=hashlib.sha256(raw).hexdigest()
 wrapper='import previous from '+json.dumps('./'+entry)+';\n'+'\n'.join(imports)+'\nconst files=['+','.join('file'+str(i) for i in range(len(files)))+'];\nconst routes='+json.dumps(routes)+r''';
@@ -45,7 +45,7 @@ export default {...previous,async fetch(request,env,ctx){
  if(url.pathname==='/notification-post'){url.pathname+='/';return Response.redirect(url.toString(),308);}
  const alertArticle=/^\/stock-market-news\/[^/]+--[A-Za-z0-9_-]+\/?$/.test(url.pathname)&&/^[a-f0-9]{64}$/.test(url.searchParams.get('desktopAlert')||'');
  const item=routes[alertArticle?'/notification-post/':url.pathname];
- if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(Uint8Array.from(atob(files[item[0]]),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':(alertArticle||url.pathname==='/notification-post/')?'private, no-store':'public, max-age=31536000, immutable','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});}
+ if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(Uint8Array.from(atob(files[item[0]]),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':(alertArticle||url.pathname==='/notification-post/')?'private, no-store':url.pathname.startsWith('/notification-post/assets/')?'public, max-age=31536000, immutable':'public, max-age=0, must-revalidate','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});}
  return previous.fetch(request,env,ctx);
 }};'''
 subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)

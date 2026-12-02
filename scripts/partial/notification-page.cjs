@@ -11,4 +11,9 @@ execFileSync(process.execPath,[path.join(root,'node_modules/next/dist/bin/next')
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
 fs.cpSync(path.join(stage,'out/notification-post'),path.join(out,'notification-post'),{recursive:true});
 fs.mkdirSync(path.join(out,'notification-post/assets'),{recursive:true});fs.cpSync(path.join(stage,'out/_next'),path.join(out,'notification-post/assets/_next'),{recursive:true});
-console.log('Prepared notification reader only.');
+// Legacy branding URLs must reach this asset-free router; the main static
+// asset binding can take precedence over a handler-only icon replacement.
+for(const f of ['logo192.png','manifest.json',...['assets/assets/icons','web/assets/assets/icons'].flatMap(dir=>fs.readdirSync(path.join(root,'public',dir)).filter(f=>/rocket.*\.png$/.test(f)).map(f=>dir+'/'+f))]){
+ const dest=path.join(out,f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'public',f),dest);
+}
+console.log('Prepared notification reader and reviewed branding assets.');
