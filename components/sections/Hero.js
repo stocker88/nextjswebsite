@@ -94,7 +94,7 @@ const Hero = ({
             <h1 data-motion-intro className="text-3xl md:text-6xl tracking-tighter leading-tight" style={{ color: 'white', lineHeight: 1.2, maxWidth: "800px" }} >
                 Invest<br/><span>With Confidence</span>
               </h1>
-              
+
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
           <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
               Built by a <strong>former Goldman Sachs Director</strong>, investing made simple. <strong>Less hype. More conviction.</strong>

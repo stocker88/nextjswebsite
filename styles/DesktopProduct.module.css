@@ -80,3 +80,5 @@
 
 .introTrust{display:none}
 @media(min-width:1024px),(hover:hover) and (pointer:fine){.introTrust{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:18px;color:#e0efff;font-size:12px;line-height:1.5}.introTrust img{object-fit:contain}.introTrust a{color:inherit;text-decoration:underline;text-underline-offset:3px}.trustDivider{opacity:.65}.introTrust+.tools{margin-top:24px}}
+
+.introHeading p.freeIntro{font-size:14px;line-height:1.55}
