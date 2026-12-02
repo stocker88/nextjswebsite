@@ -159,8 +159,8 @@ const Hero = ({
       @media(max-width:1023px){
         .mobile-download-hero .hero-conviction{display:block;text-align:center}
         .mobile-download-hero .hero-director-break{display:block}
-        .mobile-download-hero .hero-founder-credential{color:#bca7ff;font-family:inherit;font-weight:inherit;text-decoration:none}
-        .mobile-download-hero .hero-founder-credential:focus-visible{outline:2px solid #bca7ff;outline-offset:4px}
+        .mobile-download-hero .hero-founder-credential{color:inherit;font-family:inherit;font-weight:inherit;text-decoration:none}
+        .mobile-download-hero .hero-founder-credential:focus-visible{outline:2px solid white;outline-offset:4px}
         .mobile-download-hero{min-height:100vh;min-height:100svh;box-sizing:border-box;border-bottom:0!important;box-shadow:none!important}
         .mobile-download-hero .hero-cta-group,.mobile-download-hero .hero-cta-group .app-download-cta{animation:none!important;transform:none!important;translate:none!important}
         .hero-scroll-cue{display:flex;align-items:center;justify-content:center;position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:44px;height:44px;color:rgba(255,255,255,.55);z-index:20;text-decoration:none}
