@@ -1,3 +1,5 @@
+import {billingAttribution} from './billing-attribution';
+import {linkWebsiteAcquisition} from './acquisition';
 import {clientLanguage} from './localization/client-language';
 import {getSiteAuth} from './site-auth';
 import type {MembershipStatus} from './membership-status';
@@ -17,7 +19,9 @@ export function stripeRedirect(value:string,host:'checkout.stripe.com'|'billing.
 }
 export async function startWebsiteCheckout(plan:WebsitePlan){
  const device=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?'mobile_web':'desktop';
- const result=await billingCall<{url:string}>('createWebsiteCheckout',{plan,origin:window.location.origin,language:clientLanguage(),device,acceptedTerms:true,policyVersion:'membership-2026-10-25'});
+ const auth=await getSiteAuth();if(auth.currentUser)await linkWebsiteAcquisition(auth.currentUser.uid).catch(()=>undefined);
+ const attribution=await billingAttribution();
+ const result=await billingCall<{url:string}>('createWebsiteCheckout',{...attribution,plan,origin:window.location.origin,language:clientLanguage(),device,acceptedTerms:true,policyVersion:'membership-2026-10-25'});
  window.location.assign(stripeRedirect(result.url,'checkout.stripe.com'));
 }
 export async function openWebsiteBillingPortal(action:'billing'|'payment_method_update'='billing'){

@@ -1,4 +1,5 @@
 'use strict';
+const {customerAttribution}=require('./customerAttribution');
 const functions=require('firebase-functions'),admin=require('firebase-admin');
 admin.initializeApp();const db=admin.firestore();
 const {ROOT,POLICY,sha,canonical,project,cursor,paidSubscription,newKey,limit}=require('./core');
@@ -151,6 +152,8 @@ exports.institutionalAccount=functions.runWith(runtime).https.onCall(async(data,
     if(org.customerId){const current=await stripe('subscriptions?'+new URLSearchParams({customer:org.customerId,status:'all',limit:'100'}));if(current.data.some(s=>!['canceled','incomplete_expired'].includes(s.status)))fail('already-exists','Use Manage billing for your existing subscription.');}
     if(!org.customerId){const c=await stripe('customers','POST',{email:context.auth.token.email||'',name:data.organization.trim(),'metadata[institutional_uid]':uid,'metadata[offering]':'institutional_signals_api_v1'},'institutional-customer-'+sha(uid));await orgRef.set({customerId:c.id,organization:data.organization.trim(),createdAt:now},{merge:true});org=await getOrg(uid);}
     const c=await stripe('customers/'+org.customerId);if(c.metadata?.institutional_uid!==uid)fail('permission-denied','Billing account mismatch.');
+    const attribution=await customerAttribution(db,uid,c,data,'institutional-api');
+    await stripe('customers/'+org.customerId,'POST',{description:attribution.description,...Object.fromEntries(Object.entries(attribution.metadata||{}).map(([k,v])=>['metadata['+k+']',v]))});
     if(org.checkoutSessionId){const existing=await stripe('checkout/sessions/'+org.checkoutSessionId);if(existing.status==='open'&&existing.client_reference_id===uid)return {url:existing.url};if(existing.status==='complete'&&existing.payment_status!=='paid')fail('failed-precondition','Payment is still processing. Refresh subscription status before retrying.');}
     const config=(await root.get()).data();if(config?.enabled!==true)fail('unavailable','The API feed is not available for new subscriptions yet.');
     const receipt=orgRef.collection('consents').doc();await receipt.create({version:POLICY,acceptedAt:now,uid,organization:data.organization.trim(),amount:10000000,currency:'usd',interval:'month'});

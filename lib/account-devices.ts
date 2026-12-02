@@ -1,3 +1,4 @@
+import {billingAttribution} from './billing-attribution';
 import {getSiteAuth} from './site-auth';
 export type AccountDevice={deviceKey:string;platform:string;deviceName:string;firstSeenAt:number|null;lastSeenAt:number|null;isCurrent:boolean};
 // Emergency rollout switch; the matching server functions and registry rules are deployed.
@@ -38,7 +39,7 @@ export async function signOutWebsiteDevice(){
 }
 
 export async function startDeviceCheckout(extraDevices:number){
- const result=await call<{url:string}>('createDeviceCheckout',{extraDevices,origin:location.origin,device:/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?'mobile_web':'desktop',acceptedTerms:true,policyVersion:'device-slots-2026-10-25'});
+ const result=await call<{url:string}>('createDeviceCheckout',{...await billingAttribution(),extraDevices,origin:location.origin,device:/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?'mobile_web':'desktop',acceptedTerms:true,policyVersion:'device-slots-2026-10-25'});
  const url=new URL(result.url);if(url.protocol!=='https:'||url.hostname!=='checkout.stripe.com')throw Error('Invalid checkout address.');location.assign(url.href);
 }
 export async function openDeviceBilling(){

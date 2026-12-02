@@ -1,3 +1,4 @@
+import {rememberBillingOrigin} from './billing-attribution';
 import {analyticsExcluded} from './analytics-preferences';
 import {browserIdentity} from './browser-identity';
 const ENDPOINT = 'https://us-central1-stocker-fcda2.cloudfunctions.net/recordWebsiteVisit';
@@ -136,11 +137,13 @@ export function attributionLink(raw:string):string {
 }
 export function installAcquisitionCapture():()=>void {
   if(analyticsExcluded())return ()=>{};
+  rememberBillingOrigin();
   captureAcquisition();
   const click=(event:Event)=>{
     const target=event.target instanceof Element?event.target.closest('a'):null;
     if(!(target instanceof HTMLAnchorElement))return;
     const url=new URL(target.href,location.origin);
+    if(url.origin===location.origin&&/\/(?:account|login|signup|continue|membership)(?:\/|$)/.test(url.pathname))rememberBillingOrigin(true);
     if (['com.newcompany.stocker:','ai.stockstobuynow:'].includes(url.protocol)||['play.google.com','apps.apple.com'].includes(url.hostname)) target.href=attributionLink(target.href);
   };
   // Capture phase updates the destination before React handlers or navigation.
