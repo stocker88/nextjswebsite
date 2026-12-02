@@ -112,6 +112,7 @@ const Hero = ({
  </Container>
 <div className="hero-cta-group" data-motion-intro={className?.includes('mobile-download-hero') ? undefined : 'later'}>
   <CompactSignUp placement="hero"/>
+  <a className="hero-learn-link" href="/learn/">Learn for free <span aria-hidden="true">→</span></a>
 </div>
 
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
@@ -147,6 +148,9 @@ const Hero = ({
     {showScrollCue && <a className="hero-scroll-cue" href="#desktop-product-intro" aria-label="Explore more below" onClick={() => setShowScrollCue(false)}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>}
     <style jsx global>{`
       .hero-scroll-cue{display:none}
+      .hero-learn-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto 0;color:#e0efff;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
+      .hero-learn-link:focus-visible{outline:2px solid white;outline-offset:3px}
+      .mobile-download-hero .hero-cta-group{display:flex;flex-direction:column;align-items:center}
       .mobile-download-hero h1{font-family:inherit;font-weight:400;font-style:normal;font-size:clamp(36px,8.8vw,64px);line-height:1.04!important;letter-spacing:-.055em;margin:20px auto;color:#fff}
       .mobile-download-hero h1 span{color:#c8edff;font-style:normal}
 
