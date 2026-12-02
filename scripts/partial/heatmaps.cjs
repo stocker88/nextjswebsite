@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../..'),stage=path.join(root,'.heatmaps-build
 fs.rmSync(stage,{recursive:true,force:true});fs.mkdirSync(stage);
 for(const dir of ['components','lib','styles','data','context','contexts','hooks','utils','types','@types','interfaces','layouts','views','_posts'])if(fs.existsSync(path.join(root,dir)))fs.cpSync(path.join(root,dir),path.join(stage,dir),{recursive:true});
 for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.js','tailwind.config.js','tailwind.config.ts','stockerSession.tsx','mathjax-config.js'])if(fs.existsSync(path.join(root,f)))fs.copyFileSync(path.join(root,f),path.join(stage,f));
-const routes=['stock-market-heatmap','premarket-stock-heatmap','after-hours-stock-heatmap',...['','es/','fr/','de/','ja/','ko/'].flatMap(prefix=>['pentagon-pizza-index','fear-and-greed-index'].map(page=>prefix+page))];
+const routes=['finviz-tracker','stock-market-heatmap','premarket-stock-heatmap','after-hours-stock-heatmap',...['','es/','fr/','de/','ja/','ko/'].flatMap(prefix=>['pentagon-pizza-index','fear-and-greed-index'].map(page=>prefix+page))];
 for(const f of ['_app.tsx','_document.tsx',...routes.map(r=>r+'/index.tsx')]){const dest=path.join(stage,'pages',f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'pages',f),dest);}
 fs.symlinkSync(path.join(root,'node_modules'),path.join(stage,'node_modules'),'dir');
 // Static worker exports refresh data in the client; ISR is only for the main server build.

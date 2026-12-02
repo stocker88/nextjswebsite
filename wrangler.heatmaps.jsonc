@@ -10,6 +10,7 @@
     "not_found_handling": "none"
   },
   "routes": [
+    {"pattern":"www.stockstobuynow.ai/finviz-tracker*","zone_name":"stockstobuynow.ai"},
     {
       "pattern": "www.stockstobuynow.ai/stock-market-heatmap*",
       "zone_name": "stockstobuynow.ai"

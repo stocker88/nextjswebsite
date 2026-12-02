@@ -13,7 +13,7 @@ import {Movers,SectorLeaderboard,IndustryPeers} from './HeatmapInsights';
 import styles from './Heatmap.module.css';
 const compact=(v:number)=>new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(v);
 const money=(v:number)=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(v);
-export default function StockHeatmap({initial,initialSession=null}:{initial:HeatSnapshot;initialSession?:SessionKind|null}){
+export default function StockHeatmap({initial,initialSession=null,sharePath,allPeriods=false}:{initial:HeatSnapshot;initialSession?:SessionKind|null;sharePath?:string;allPeriods?:boolean}){
  const [saved,setData]=useState(initial),[period,setPeriod]=useState<Period>('day'),[sector,setSector]=useState('all'),[query,setQuery]=useState(''),[limit,setLimit]=useState(100),[view,setView]=useState('map'),[mobileLayout,setMobileLayout]=useState('compact'),[selected,setSelected]=useState<HeatStock|null>(null),[width,setWidth]=useState(1200),[viewportHeight,setViewportHeight]=useState(900),[refreshing,setRefreshing]=useState(false);
  const [sizing,setSizing]=useState<TileSizing>('weight'),[grouping,setGrouping]=useState<HeatGrouping>('industry'),[industry,setIndustry]=useState('all'),[direction,setDirection]=useState('all'),[expanded,setExpanded]=useState(false),[copied,setCopied]=useState(false),[linkFallback,setLinkFallback]=useState('');
  const [colorblind,setColorblind]=useState(false),[fixed,setFixed]=useState(false),[watchlist,setWatchlist]=useState<string[]>([]),[watchOnly,setWatchOnly]=useState(false),[sharedSymbols,setSharedSymbols]=useState<string[]|null>(null),[preferencesReady,setPreferencesReady]=useState(false),[storageMessage,setStorageMessage]=useState(''),[highlighted,setHighlighted]=useState('');
@@ -149,7 +149,7 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  const currentSelected=selected?data.rows.find(r=>r.symbol===selected.symbol)||selected:null;
  const previewStock=preview?data.rows.find(r=>r.symbol===preview.symbol):null;
  function viewUrl(){
-  const url=new URL('https://www.stockstobuynow.ai'+(sessionKind?sessionInfo[sessionKind].path:'/stock-market-heatmap/'));
+  const url=new URL('https://www.stockstobuynow.ai'+(sharePath||(sessionKind?sessionInfo[sessionKind].path:'/stock-market-heatmap/')));
   if(sessionKind)url.searchParams.set('session',sessionKind);
   if(fund){url.searchParams.set('fund',fund.id);url.searchParams.set('positions',fund.positionType||'stocks');}
   const values={period,sector,industry,q:query,limit:String(limit),view,layout:mobileLayout,size:sizing,group:grouping,moves:direction,colors:colorblind?'accessible':'standard',fixed:fixed?'1':'0',watch:watchOnly?'1':'0',symbols:watchOnly?(sharedSymbols??watchlist).join(','):''};
@@ -170,7 +170,7 @@ export default function StockHeatmap({initial,initialSession=null}:{initial:Heat
  <div className={styles.mapHeading}><div className={styles.segment}><button aria-pressed={view==='map'} onClick={()=>setView('map')}>Heatmap</button><button aria-pressed={view==='table'} onClick={()=>setView('table')}>Table</button></div><div className={styles.mapShare}><HeatmapShare portfolioLabel={fund?`${fund.name} · ${fund.period}`:undefined} renderSize={width} rows={rows} period={period} asOf={data.asOf} sector={sector} sizing={sizing} grouping={grouping} universe={data.rows} viewUrl={viewUrl()} direction={direction} colorblind={colorblind} fixed={fixed} groupNames={groupNames} sessionLabel={sessionKind?sessionInfo[sessionKind].label:undefined}/></div></div>
  <div className={styles.periodButtons} role="group" aria-label="Performance period">
  {(['preMarket','afterHours'] as SessionKind[]).map(kind=><button key={kind} aria-pressed={sessionKind===kind} onClick={()=>{manualView.current=true;setSessionKind(kind);setPeriod('day');resetFilters()}}>{sessionInfo[kind].label}</button>)}
- {PERIOD_OPTIONS.filter(p=>['day','week','month','year'].includes(p.value)||(!sessionKind&&p.value===period)).map(p=><button key={p.value} aria-pressed={!sessionKind&&period===p.value} onClick={()=>{manualView.current=true;setSessionKind(null);setPeriod(p.value)}}>{{day:'1D',week:'1W',month:'1M',year:'1Y'}[p.value]||p.label}</button>)}
+ {PERIOD_OPTIONS.filter(p=>allPeriods||['day','week','month','year'].includes(p.value)||(!sessionKind&&p.value===period)).map(p=><button key={p.value} aria-pressed={!sessionKind&&period===p.value} onClick={()=>{manualView.current=true;setSessionKind(null);setPeriod(p.value)}}>{{day:'1D',week:'1W',month:'1M',year:'1Y'}[p.value]||p.label}</button>)}
  </div>
  <details className={styles.advanced}><summary>View settings</summary>
  <div className={styles.exploreControls}>
