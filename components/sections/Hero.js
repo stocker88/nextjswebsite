@@ -128,7 +128,7 @@ const Hero = ({
            />
 
     <div style={{ color: 'lightGrey', fontSize: "min(14px,max(13px,1.3vw))", lineHeight: 1.35,maxWidth: "350px",textShadow: '5px 5px 5px rgba(0, 0, 0, 0)' }} className="reveal-from-bottom hero-review-links" data-reveal-delay="150">
-       Read customer reviews on{' '}
+       Read reviews on{' '}
        <a href="https://www.trustpilot.com/review/stockstobuynow.ai" target="_blank" rel="noopener noreferrer" style={{color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px'}}>Trustpilot</a>
        <div>{desktop?<DesktopAppLink href="https://apps.apple.com/us/app/stocks-to-buy-now-ai-signals/id1565527320">{'Explore the app →'}</DesktopAppLink>:<>
          Reviews on{' '}
