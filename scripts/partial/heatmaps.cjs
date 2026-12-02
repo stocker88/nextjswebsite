@@ -4,7 +4,7 @@ const root=path.resolve(__dirname,'../..'),stage=path.join(root,'.heatmaps-build
 fs.rmSync(stage,{recursive:true,force:true});fs.mkdirSync(stage);
 for(const dir of ['components','lib','styles','data','context','contexts','hooks','utils','types','@types','interfaces','layouts','views','_posts'])if(fs.existsSync(path.join(root,dir)))fs.cpSync(path.join(root,dir),path.join(stage,dir),{recursive:true});
 for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.js','tailwind.config.js','tailwind.config.ts','stockerSession.tsx','mathjax-config.js'])if(fs.existsSync(path.join(root,f)))fs.copyFileSync(path.join(root,f),path.join(stage,f));
-const routes=['finviz-tracker','stock-market-heatmap','premarket-stock-heatmap','after-hours-stock-heatmap',...['','es/','fr/','de/','ja/','ko/'].flatMap(prefix=>['pentagon-pizza-index','fear-and-greed-index'].map(page=>prefix+page))];
+const routes=['finviz-map','stock-market-heatmap','premarket-stock-heatmap','after-hours-stock-heatmap',...['','es/','fr/','de/','ja/','ko/'].flatMap(prefix=>['pentagon-pizza-index','fear-and-greed-index'].map(page=>prefix+page))];
 for(const f of ['_app.tsx','_document.tsx',...routes.map(r=>r+'/index.tsx')]){const dest=path.join(stage,'pages',f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'pages',f),dest);}
 fs.symlinkSync(path.join(root,'node_modules'),path.join(stage,'node_modules'),'dir');
 // Static worker exports refresh data in the client; ISR is only for the main server build.
@@ -22,3 +22,5 @@ const share=JSON.parse(fs.readFileSync(path.join(root,'data/fear-greed-share.jso
 if(!share.image.startsWith('/fear-and-greed-index/share/')||share.image.includes('..'))throw Error('Unexpected sentiment image path');
 const shareDest=path.join(out,share.image);fs.mkdirSync(path.dirname(shareDest),{recursive:true});fs.copyFileSync(path.join(root,'public',share.image),shareDest);
 fs.copyFileSync(path.join(root,'data/fear-greed-share.json'),path.join(out,'fear-and-greed-index/share.json'));
+
+fs.writeFileSync(path.join(out,'_redirects'),'/finviz-tracker /finviz-map/ 301\n/finviz-tracker/ /finviz-map/ 301\n');

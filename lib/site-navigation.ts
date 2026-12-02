@@ -2,7 +2,7 @@ export const siteNavigation = [
   {label:'Hormuz Transit Index',href:'/hormuz-transit-index/',detail:'Vessel crossings, tanker activity and history',icon:'M3 17h18 M5 12l7 4 7-4 M12 3v9'},
   {label:'Pentagon Pizza Index',href:'/pentagon-pizza-index/',detail:'Alternative activity and available history',icon:'M12 3L3 21h18z M12 10v1 M9 16v1 M15 16v1'},
   {label: 'Stock Market Heatmap', href: '/stock-market-heatmap/', detail: 'See the largest stocks and sector performance', icon: 'M3 3h18v18H3z M12 3v18 M3 12h9 M12 9h9 M17 9v12'},
-  {label:'FinViz Map',href:'/finviz-tracker/',detail:'Free pre-market, after-hours and portfolio heatmaps',icon:'M3 3h18v18H3z M12 3v18 M3 12h9 M12 9h9 M17 9v12'},
+  {label:'FinViz Map',href:'/finviz-map/',detail:'Free pre-market, after-hours and portfolio heatmaps',icon:'M3 3h18v18H3z M12 3v18 M3 12h9 M12 9h9 M17 9v12'},
   {label: 'Premarket Heatmap', href: '/premarket-stock-heatmap/', detail: 'Free saved stock moves before the opening bell', icon: 'M3 3h18v18H3z M12 3v18 M3 12h9 M12 9h9 M17 9v12'},
   {label: 'After-Hours Heatmap', href: '/after-hours-stock-heatmap/', detail: 'Free saved stock moves after the closing bell', icon: 'M3 3h18v18H3z M12 3v18 M3 12h9 M12 9h9 M17 9v12'},
   {label: 'Fear & Greed', href: '/fear-and-greed-index/', detail: 'Explore market sentiment and its seven indicators', icon: 'M3 17a9 9 0 0 1 18 0 M12 17l5-8'},

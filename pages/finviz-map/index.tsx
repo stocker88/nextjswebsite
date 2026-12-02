@@ -5,14 +5,14 @@ import {HeatSnapshot} from '../../lib/market-heatmap';
 import {loadHeatmap} from '../../lib/market-heatmap-server';
 import {breadcrumbs,jsonLd,SITE} from '../../lib/seo';
 import styles from '../../components/heatmap/Heatmap.module.css';
-const title='FinViz Pre Market and After Hours heatmaps Made Free';
-const description='Explore FinViz Map: free pre-market and after-hours stock heatmaps, performance periods, sector filters and disclosed portfolios by Stocks To Buy Now Research.';
-const path='/finviz-tracker/';
+const title='Finviz Map Free';
+const description='FinViz Pre Market and After Hours heatmaps Made Free. Explore the market with FinViz Tracker. Switch between pre-market, after-hours and regular-session performance. Compare sectors, choose a portfolio, or follow your own watchlist—all in one free stock heatmap.';
+const path='/finviz-map/';
 export default function FinVizTracker({snapshot}:{snapshot:HeatSnapshot}){
  return <><Head><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={SITE+path}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={SITE+path}/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary"/><meta name="twitter:title" content={title}/><meta name="twitter:description" content={description}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'WebApplication',name:'FinViz Map',headline:title,description,url:SITE+path,applicationCategory:'FinanceApplication',operatingSystem:'Any',isAccessibleForFree:true,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'},publisher:{'@type':'Organization',name:'Stocks To Buy Now Research',url:SITE+'/'}})}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(breadcrumbs([{name:'Home',path:'/'},{name:'FinViz Map',path}]))}}/></Head>
  <Header homeHref="/" forceDark navBasePath="/"/>
  <main className={styles.page}><div className={styles.container}>
- <header className={styles.hero}><div><h1>{title}</h1><p>Explore the market with FinViz Map. Switch between pre-market, after-hours and regular-session performance. Compare sectors, choose a portfolio, or follow your own watchlist—all in one free stock heatmap.</p></div></header>
+ <header className={styles.hero}><div><h1>{title}</h1><p>{description}</p></div></header>
  <StockHeatmap initial={snapshot} sharePath={path} allPeriods/>
  <section className={styles.guides} aria-label="FinViz Map guide"><article>
  <h2>One heatmap, every available market session</h2><p>Select Pre-market to compare available quotes with the previous regular close, or After-hours to compare them with the same day’s regular close. Each view shows its data timestamp. Gray tiles mean a quote or comparable history is unavailable.</p>

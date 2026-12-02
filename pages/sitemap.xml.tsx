@@ -49,7 +49,7 @@ export async function getServerSideProps({ res, sitemapPart }: any) {
     "/premarket-stock-heatmap/",
     "/after-hours-stock-heatmap/",
     "/stock-market-heatmap/",
-    "/finviz-tracker/",
+    "/finviz-map/",
     "/options-activity/",
     "/smart-money/",
     "/research/leopold-aschenbrenner/",
