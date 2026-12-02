@@ -100,9 +100,8 @@ const Hero = ({
               Built by a <strong>former Goldman Sachs Director</strong>, investing made simple. <strong>Less hype. More conviction.</strong>
             </p>
             <p className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}>
-              Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.
+              Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.<FreeResearchIntro inline/>
             </p>
-            <FreeResearchIntro className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}/>
           </div>
 
         </div>
@@ -161,16 +160,16 @@ const Hero = ({
         .mobile-download-hero + #desktop-product-intro + #product-reveal{border-top:0!important;margin-top:-1px}
       }
       @media(min-width:401px) and (max-width:1023px){
-        .mobile-download-hero .hero-top-space{padding-top:64px!important}
+        .mobile-download-hero .hero-top-space{padding-top:40px!important}
         .mobile-download-hero .hero-content{padding-inline:8px}
         .mobile-download-hero .hero-content-space{padding-top:30px!important}
         .mobile-download-hero .hero-bottom-space{height:48px!important}
       }
       @media(min-width:401px) and (max-width:600px){
-        .mobile-download-hero .hero-top-space{padding-top:32px!important}
+        .mobile-download-hero .hero-top-space{padding-top:12px!important}
       }
       @media(max-width:400px){
-        .mobile-download-hero .hero-top-space{padding-top:38px!important}
+        .mobile-download-hero .hero-top-space{padding-top:14px!important}
         .mobile-download-hero .hero-robot{width:104px!important;height:104px!important;border-radius:18px!important;opacity:1!important}
         .mobile-download-hero .hero-content .container-xs>br{display:none}
         .mobile-download-hero h1{font-size:clamp(30px,8.8vw,36px)!important;line-height:1.04!important;margin:22px auto 0!important;max-width:470px!important}

@@ -3,7 +3,7 @@ import {useSiteAccount} from './SiteAccount';
 import {lastKnownMembershipStatus,refreshMembershipStatus,canOfferMembership} from '../lib/membership-status';
 
 // Presentation only: membership authorization remains on the server.
-export default function FreeResearchIntro(props:HTMLAttributes<HTMLParagraphElement>){
+export default function FreeResearchIntro({inline=false,...props}:HTMLAttributes<HTMLElement>&{inline?:boolean}){
  const {user,ready,error}=useSiteAccount();
  useEffect(()=>{
   if(!ready||error)return;
@@ -14,5 +14,6 @@ export default function FreeResearchIntro(props:HTMLAttributes<HTMLParagraphElem
   void refreshMembershipStatus(user.uid).then(value=>{if(active)paint(canOfferMembership(value))}).catch(()=>{/* Keep the cached presentation on network failure. */});
   return()=>{active=false};
  },[user?.uid,ready,error]);
- return <p {...props} className={['free-research-intro',props.className].filter(Boolean).join(' ')}>Start with free stock heatmaps, prediction tools, market insights and investing education.</p>;
+ const Tag=inline?'span':'p';
+ return <Tag {...props} className={['free-research-intro',props.className].filter(Boolean).join(' ')}>{inline?' ':null}Start with free stock heatmaps, prediction tools, market insights and investing education.</Tag>;
 }
