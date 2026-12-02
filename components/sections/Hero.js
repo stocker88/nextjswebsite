@@ -97,7 +97,7 @@ const Hero = ({
 
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
           <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
-              Built by a <strong>former Goldman Sachs <br className="hero-director-break"/>Director</strong>, investing made simple. <strong className="hero-conviction">Less hype. More conviction.</strong>
+              Built by a <strong><a className="hero-founder-credential" href="/authors/aness-hussein-ali/">former Goldman Sachs <br className="hero-director-break"/>Director</a></strong>, investing made simple. <strong className="hero-conviction">Less hype. More conviction.</strong>
             </p>
             <p className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}>
               Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.<FreeResearchIntro inline/>
@@ -149,6 +149,7 @@ const Hero = ({
     <style jsx global>{`
       .hero-scroll-cue{display:none}
       .hero-director-break{display:none}
+      .hero-founder-credential{color:inherit;text-decoration:none}
       .hero-learn-link{display:flex;align-items:center;justify-content:center;min-height:44px;margin:6px auto 0;color:#e0efff;font-size:14px;font-weight:500;text-decoration:underline;text-underline-offset:4px}
       .hero-learn-link:focus-visible{outline:2px solid white;outline-offset:3px}
       .mobile-download-hero .hero-cta-group{display:flex;flex-direction:column;align-items:center}
@@ -158,6 +159,8 @@ const Hero = ({
       @media(max-width:1023px){
         .mobile-download-hero .hero-conviction{display:block;text-align:center}
         .mobile-download-hero .hero-director-break{display:block}
+        .mobile-download-hero .hero-founder-credential{color:#d8bfff;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+        .mobile-download-hero .hero-founder-credential:focus-visible{outline:2px solid #d8bfff;outline-offset:4px}
         .mobile-download-hero{min-height:100vh;min-height:100svh;box-sizing:border-box;border-bottom:0!important;box-shadow:none!important}
         .mobile-download-hero .hero-cta-group,.mobile-download-hero .hero-cta-group .app-download-cta{animation:none!important;transform:none!important;translate:none!important}
         .hero-scroll-cue{display:flex;align-items:center;justify-content:center;position:fixed;left:50%;bottom:calc(8px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:44px;height:44px;color:rgba(255,255,255,.55);z-index:20;text-decoration:none}
