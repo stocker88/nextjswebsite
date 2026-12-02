@@ -1,5 +1,5 @@
 'use strict';
-const functions=require('firebase-functions'),admin=require('firebase-admin');
+const functions=require('firebase-functions/v1'),admin=require('firebase-admin');
 admin.initializeApp();const db=admin.firestore();
 const {syncCustomerAttribution}=require('./core');
 async function request(path,fields){
