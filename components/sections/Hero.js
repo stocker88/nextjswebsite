@@ -91,7 +91,7 @@ const Hero = ({
             <div className="container-xs">
             <br></br>
             <h1 data-motion-intro className="text-3xl md:text-6xl tracking-tighter leading-tight" style={{ color: 'white', lineHeight: 1.2, maxWidth: "800px" }} >
-                Pick Stocks<br/><span>With Confidence</span>
+                Invest<br/><span>With Confidence</span>
               </h1>
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
           <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
