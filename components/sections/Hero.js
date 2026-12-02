@@ -174,6 +174,9 @@ const Hero = ({
       }
       @media(min-width:401px) and (max-width:600px){
         .mobile-download-hero .hero-top-space{padding-top:12px!important}
+        .mobile-download-hero .hero-content .container-xs>br{display:none}
+        .mobile-download-hero h1{margin:22px auto 0!important}
+        .mobile-download-hero h1 + .hero-content-space{padding-top:21px!important}
       }
       @media(max-width:400px){
         .mobile-download-hero .hero-top-space{padding-top:14px!important}
