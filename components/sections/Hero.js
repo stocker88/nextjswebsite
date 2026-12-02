@@ -97,7 +97,7 @@ const Hero = ({
 
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
           <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
-              Built by a <strong><a className="hero-founder-credential" href="/authors/aness-hussein-ali/">former Goldman Sachs <br className="hero-director-break"/>Director</a></strong>, investing made simple. <strong className="hero-conviction">Less hype. More conviction.</strong>
+              Built by a <strong><a className="hero-founder-credential" href="https://www.linkedin.com/in/anesshusseinali/" target="_blank" rel="noopener noreferrer">former Goldman Sachs <br className="hero-director-break"/>Director</a></strong>, investing made simple. <strong className="hero-conviction">Less hype. More conviction.</strong>
             </p>
             <p className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}>
               Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.<FreeResearchIntro inline/>
