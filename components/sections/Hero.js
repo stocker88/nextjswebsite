@@ -94,7 +94,7 @@ const Hero = ({
             <h1 data-motion-intro className="text-3xl md:text-6xl tracking-tighter leading-tight" style={{ color: 'white', lineHeight: 1.2, maxWidth: "800px" }} >
                 Invest<br/><span>With Confidence</span>
               </h1>
-              <FreeResearchIntro style={{color:"white",fontSize:"18px",lineHeight:1.5,maxWidth:"650px",margin:"16px auto 0"}}/>
+              
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
           <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
               Built by a <strong>former Goldman Sachs Director</strong>, investing made simple. <strong>Less hype. More conviction.</strong>
@@ -102,10 +102,11 @@ const Hero = ({
             <p className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}>
               Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.
             </p>
+            <FreeResearchIntro className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}/>
           </div>
 
         </div>
-<FreeResearchIntro style={{color:"white",fontSize:"18px",lineHeight:1.5,maxWidth:"650px",margin:"16px auto 0"}}/>
+
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
  </div>
  </center>
@@ -113,7 +114,7 @@ const Hero = ({
 <div className="hero-cta-group" data-motion-intro={className?.includes('mobile-download-hero') ? undefined : 'later'}>
   <CompactSignUp placement="hero"/>
 </div>
-<FreeResearchIntro style={{color:"white",fontSize:"18px",lineHeight:1.5,maxWidth:"650px",margin:"16px auto 0"}}/>
+
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
 <Container>
 <center>
