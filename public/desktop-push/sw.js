@@ -70,6 +70,6 @@ self.addEventListener('push',event=>{
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();const data=event.notification.data||{},id=data.id;
- const path=/^[a-f0-9]{64}$/.test(id||'')?'/account/?desktopAlert='+id:data.campaign===true?'/continue/':null;
+ const path=/^[a-f0-9]{64}$/.test(id||'')?'/notification-post/?desktopAlert='+id:data.campaign===true?'/continue/':null;
  if(path)event.waitUntil(self.clients.openWindow(self.location.origin+path));
 });

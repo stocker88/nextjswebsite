@@ -95,7 +95,7 @@ const Hero = ({
               </h1>
               <div className="hero-content-space" style={{paddingTop: 'max(25px,2.2vw)'}}></div>
           <p style={{ color: 'white', fontSize: '18px', lineHeight: 1.5, maxWidth: '650px', margin: '0 auto' }}>
-              Built by a <strong>former Goldman Sachs trader</strong>, made easy to follow. <strong>Without the FOMO. Without the AI slop.</strong>
+              Built by a <strong>former Goldman Sachs trader</strong>, insights made simple. <strong>Less hype. More conviction.</strong>
             </p>
             <p className="hero-research-description" style={{ color: 'rgba(255,255,255,.85)', fontSize: '15px', fontWeight: 400, lineHeight: 1.45, maxWidth: '540px', margin: '10px auto 0' }}>
               Data-driven insights into the macro picture, company fundamentals, insider activity, unusual options volume and technical timing.

@@ -39,12 +39,13 @@ for i,f in enumerate(files):
  assert route=='/notification-post/' or route.startswith('/notification-post/assets/')
  mime='text/html; charset=utf-8' if f.suffix=='.html' else (mimetypes.guess_type(f.name)[0] or 'application/octet-stream')
  name=f'notification-page-file-{i}.mjs';imports.append(f'import file{i} from "./{name}";');parts.append((name,('export default '+json.dumps(base64.b64encode(gzip.compress(raw,mtime=0)).decode())+';').encode(),'application/javascript+module'));routes[route]=[i,mime];receipt[route]=hashlib.sha256(raw).hexdigest()
-wrapper='import previous from '+json.dumps('./'+entry)+';\n'+'\n'.join(imports)+'\nconst files=['+','.join('file'+str(i) for i in range(len(files)))+'];\nconst routes='+json.dumps(routes)+''';
+wrapper='import previous from '+json.dumps('./'+entry)+';\n'+'\n'.join(imports)+'\nconst files=['+','.join('file'+str(i) for i in range(len(files)))+'];\nconst routes='+json.dumps(routes)+r''';
 export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);
  if(url.pathname==='/notification-post'){url.pathname+='/';return Response.redirect(url.toString(),308);}
- const item=routes[url.pathname];
- if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(Uint8Array.from(atob(files[item[0]]),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':url.pathname==='/notification-post/'?'private, no-store':'public, max-age=31536000, immutable','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});}
+ const alertArticle=/^\/stock-market-news\/[^/]+--[A-Za-z0-9_-]+\/?$/.test(url.pathname)&&/^[a-f0-9]{64}$/.test(url.searchParams.get('desktopAlert')||'');
+ const item=routes[alertArticle?'/notification-post/':url.pathname];
+ if(item){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:new Response(Uint8Array.from(atob(files[item[0]]),c=>c.charCodeAt(0))).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':item[1],'Cache-Control':(alertArticle||url.pathname==='/notification-post/')?'private, no-store':'public, max-age=31536000, immutable','X-Robots-Tag':'noindex','X-Content-Type-Options':'nosniff'}});}
  return previous.fetch(request,env,ctx);
 }};'''
 subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)
@@ -57,6 +58,8 @@ with tempfile.TemporaryDirectory() as temp:
  const env={READER:{fetch:async()=>new Response('existing-reader')},RESEARCH:{fetch:async()=>new Response('existing-assets')}};
  const page=await handler.fetch(new Request('https://www.stockstobuynow.ai/notification-post/'),env,{});
  if(!(await page.text()).includes('__NEXT_DATA__'))throw new Error('Reader HTML failed');
+ const alert=await handler.fetch(new Request('https://www.stockstobuynow.ai/stock-market-news/example--post_1/?desktopAlert='+'a'.repeat(64)),env,{});
+ if(!(await alert.text()).includes('__NEXT_DATA__')||alert.headers.get('Cache-Control')!=='private, no-store')throw new Error('Article alert reader failed');
  const home=await handler.fetch(new Request('https://www.stockstobuynow.ai/'),env,{});
  const before=await baseline.fetch(new Request('https://www.stockstobuynow.ai/'),env,{});
  if(home.status!==before.status||await home.text()!==await before.text())throw new Error('Existing homepage handler changed');

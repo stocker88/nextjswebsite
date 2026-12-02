@@ -62,7 +62,6 @@ const Footer = ({
       </div>
       <div className="footer-disclosure" style={{padding:'24px 0',fontSize:14,lineHeight:1.7}}>
         <p>{t('Founded by')} <Link href={href("/authors/aness-hussein-ali/")}>Aness Hussein Ali</Link>. {t('Stocks To Buy Now Research provides investment research tools and educational content.')} </p>
-        <p><Link href={href("/methodology/")}>{t("Read our methodology and limitations")}</Link>.</p>
       </div>
       <div className="footer-bottom-line">
         <span>© {new Date().getFullYear()} Stocks To Buy Now Research</span>

@@ -13,9 +13,9 @@ export function getSiteAuth():Promise<Auth>{
 }
 // Only continue to destinations owned by this flow; never redirect to external input.
 export function accountDestination(value:unknown):string{
- if(typeof value==='string'&&value.startsWith('/notification-post/?')){
+ if(typeof value==='string'&&/^\/notification-post\/?\?/.test(value)){
   try{const u=new URL(value,'https://www.stockstobuynow.ai');
-   if(/^[a-f0-9]{64}$/.test(u.searchParams.get('desktopAlert')||'')&&Array.from(u.searchParams.keys()).every(k=>['desktopAlert','threadPath'].includes(k))){attachmentPath(u.searchParams.get('threadPath'));return u.pathname+u.search;}
+   if(/^[a-f0-9]{64}$/.test(u.searchParams.get('desktopAlert')||'')&&Array.from(u.searchParams.keys()).every(k=>['desktopAlert','threadPath'].includes(k))){attachmentPath(u.searchParams.get('threadPath'));return '/notification-post/'+u.search;}
   }catch{/* Reject malformed thread destinations. */}
   return '/account/';
  }
@@ -51,4 +51,4 @@ export function accountLoginUrl(destination:string,language:SiteLanguage=languag
  return languagePath('/login/',language)+'?next='+encodeURIComponent(accountDestination(destination));
 }
 
-export function profileCompletionDestination(path:string,next:unknown):string{return englishPath(path)==='/learn/get-certified'||next==='/learn/get-certified/'||next==='/learn/get-certified'?'/learn/get-certified/':languagePath('/membership/?from=onboarding',languageOf(path));}
+export function profileCompletionDestination(path:string,next:unknown):string{const thread=typeof next==='string'&&next.startsWith('/notification-post')?next:path;if(thread.startsWith('/notification-post')){const destination=accountDestination(thread);if(destination.startsWith('/notification-post/'))return destination;}return englishPath(path)==='/learn/get-certified'||next==='/learn/get-certified/'||next==='/learn/get-certified'?'/learn/get-certified/':languagePath('/membership/?from=onboarding',languageOf(path));}

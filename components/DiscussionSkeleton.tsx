@@ -1,0 +1,2 @@
+import s from '../styles/NotificationThread.module.css';
+export default function DiscussionSkeleton(){return <section className={s.postSkeleton} role="status" aria-label="Loading post"><div className={s.skeletonAuthor}><span/><div><i/><i/></div></div><div className={s.skeletonLines}>{[0,1,2,3].map(n=><i key={n}/>)}</div><div className={s.skeletonImages}><span/><span/><span/></div><span className={s.skeletonSr}>Loading post</span></section>;}

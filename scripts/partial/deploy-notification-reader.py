@@ -29,9 +29,18 @@ parts=fixed
 # Replace only our own prior wrapper when this workflow repeats.
 from overlay_graph import detach_overlay
 parts,entry=detach_overlay(parts,entry,'notification-reader-overlay.mjs')
-wrapper='import previous from '+json.dumps('./'+entry)+""";
+# Publish the reviewed shared icons and manifest without replacing other assets.
+parts=[p for p in parts if not p[0].startswith('reader-brand-')]
+brand_paths=['logo192.png','manifest.json']+[str(p.relative_to(root/'public')) for folder in ['assets/assets/icons','web/assets/assets/icons'] for p in (root/'public'/folder).glob('*rocket*.png')]
+brand_routes={}
+for i,path in enumerate(brand_paths):
+ raw=(root/'public'/path).read_bytes()
+ brand_routes['/'+path]={'body':base64.b64encode(raw).decode(),'type':mimetypes.guess_type(path)[0] or 'application/octet-stream'}
+wrapper='import previous from '+json.dumps('./'+entry)+';\nconst brandAssets='+json.dumps(brand_routes)+""";
 export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);
+ const brand=brandAssets[url.pathname];
+ if(brand){if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405});return new Response(request.method==='HEAD'?null:Uint8Array.from(atob(brand.body),c=>c.charCodeAt(0)),{headers:{'Content-Type':brand.type,'Cache-Control':'public, max-age=0, must-revalidate'}});}
  if(url.pathname==='/notification-post/'||(/^\\/stock-market-news\\/[^/]+--[A-Za-z0-9_-]+\\/?$/.test(url.pathname)&&/^[a-f0-9]{64}$/.test(url.searchParams.get('desktopAlert')||''))){
   url.pathname='/notification-post/';
   const response=await env.NOTIFICATION_READER.fetch(new Request(url,request));
@@ -58,7 +67,7 @@ asset_config.setdefault('html_handling','auto-trailing-slash')
 asset_config.setdefault('not_found_handling','404-page')
 existing=asset_config.get('run_worker_first',False)
 if existing is not True:
- asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/notification-post/','/stock-market-news/*']))
+ asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/notification-post/','/stock-market-news/*']+list(brand_routes)))
 meta['assets']={'config':asset_config}
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('notification-reader-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'

@@ -1,0 +1,17 @@
+const fs=require('fs'),ts=require('typescript'),assert=require('node:assert/strict');
+require.extensions['.ts']=(mod,file)=>mod._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true}}).outputText,file);
+const map=new Map();global.localStorage=new Proxy({getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},{ownKeys:()=>[...map.keys()],getOwnPropertyDescriptor:()=>({configurable:true,enumerable:true})});
+const c=require('../../lib/discussion-cache.ts'),auth=require('../../lib/site-auth.ts');
+const now=100000,route='/notification-post/?desktopAlert='+'a'.repeat(64),value={article:{id:'post',text:'Cached post'},comments:[]};
+c.rememberDiscussion('one',route,value,now);assert.deepEqual(c.readDiscussion('one',route,now+1),value);
+assert.equal(c.readDiscussion('two',route,now+1),null);assert.equal(c.readDiscussion('one',route+'&threadPath=child',now+1),null);assert.equal(c.readDiscussion('one',route,now+86400001),null);
+localStorage.setItem('stbn.membershipStatus.v1:one',JSON.stringify({cachedAt:now-1,value:{hasPro:true,status:'active'}}));c.rememberDiscussion('one',route,value,now);
+localStorage.setItem('stbn.membershipStatus.v1:one',JSON.stringify({cachedAt:now+1,value:{hasPro:false,status:'inactive'}}));assert.equal(c.readDiscussion('one',route,now+2),null);
+c.rememberDiscussion('one',route,value,now);c.rememberDiscussion('one',route,{closed:true},now+1);assert.equal(c.readDiscussion('one',route,now+2),null);
+c.rememberDiscussion('one',route,value,now);c.clearDiscussionCache();assert.equal(c.readDiscussion('one',route,now+2),null);
+const attached=route+'&threadPath='+encodeURIComponent(JSON.stringify([{postId:'child',commentId:'comment'}]));
+assert.equal(auth.accountDestination(attached),attached);assert.equal(auth.accountDestination(route.replace('/?','?')),route);
+assert.equal(auth.profileCompletionDestination('/login',attached),attached);assert.equal(auth.profileCompletionDestination(attached,undefined),attached);
+assert.equal(auth.accountDestination('https://attacker.example/'+route),'/stock-market-heatmap/');
+assert.equal(auth.accountDestination(route+'&redirect=https://attacker.example'),'/account/');
+console.log('Passed cache isolation, expiry, downgrade, revocation, sign-out clearing and direct return routing.');

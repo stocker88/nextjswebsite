@@ -32,7 +32,7 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.equal(shown.at(-1)[1].image,undefined);
 
  handlers.notificationclick({notification:{close:()=>{},data:{id,url:'https://evil.test'}},waitUntil:p=>pending.push(p)});
- await Promise.all(pending);assert.equal(opened[0],'https://www.stockstobuynow.ai/account/?desktopAlert='+id);
+ await Promise.all(pending);assert.equal(opened[0],'https://www.stockstobuynow.ai/notification-post/?desktopAlert='+id);
  handlers.push({data:{json:()=>({id:'bad'})},waitUntil:()=>assert.fail()});
  const provider=fs.readFileSync('components/SiteAccount.tsx','utf8'),prompt=fs.readFileSync('components/DesktopPushPrompt.tsx','utf8');
  assert.match(provider,/state.ready&&<DesktopPushPrompt/);
@@ -55,7 +55,7 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.ok(prompt.includes('desktop&&visible&&!enabled&&!testing'));
  assert.ok(prompt.includes('screen.matches&&!mobile'));
  handlers.notificationclick({notification:{close:()=>{},data:{id,guest:true}},waitUntil:p=>pending.push(p)});
- await Promise.all(pending);assert.equal(opened[1],'https://www.stockstobuynow.ai/account/?desktopAlert='+id);
+ await Promise.all(pending);assert.equal(opened[1],'https://www.stockstobuynow.ai/notification-post/?desktopAlert='+id);
  const routeModule={exports:{}};
  vm.runInNewContext(require('typescript').transpileModule(fs.readFileSync('lib/desktop-alert-route.ts','utf8'),{compilerOptions:{module:require('typescript').ModuleKind.CommonJS}}).outputText,{exports:routeModule.exports,URL});
  const route=routeModule.exports.desktopAlertRoute;
@@ -84,7 +84,7 @@ vm.runInContext(fs.readFileSync('public/desktop-push/sw.js','utf8'),scope);
  assert.equal(shown.length,5);
 
 const readerSource=fs.readFileSync('pages/notification-post.tsx','utf8');
-assert(readerSource.includes("action:'open',id:receipt,read:true"));
+assert(readerSource.includes("action:'open',id:receipt,threadPath,read:true"));
 assert(readerSource.includes('skipHtml'));
 assert(readerSource.includes('noindex'));
 console.log('Browser push: safe account/guest destinations, invalid payload rejection, consent, account cleanup and asset packaging passed.');

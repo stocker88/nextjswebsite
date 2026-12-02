@@ -17,6 +17,7 @@ import {useRouter} from 'next/router';
 import {isDesktopDevice,isAppDestination} from '../lib/device-access';
 import type {User} from 'firebase/auth';
 import {getSiteAuth,accountLoginUrl} from '../lib/site-auth';
+import {clearDiscussionCache,savedDiscussionAccount} from '../lib/discussion-cache';
 import {rememberSiteAccount} from '../lib/site-account-hint';
 import {preloadMembershipStatus} from '../lib/membership-status';
 import ProfileOnboardingGate from './ProfileOnboarding';
@@ -44,6 +45,8 @@ export function SiteAccountProvider({children}:{children:ReactNode}){
    if(!active)return;
    stop=sdk.onAuthStateChanged(auth,user=>{
     activateSignupTracking(user?.uid||null);
+    const previous=savedDiscussionAccount();
+    if(!user||(previous&&previous!==user.uid))clearDiscussionCache();
     rememberSiteAccount(user);
     // Auth is ready independently of the background device admission check.
     setRemovedUntil(undefined);setSupportSkip(false);setDeviceState('checking');setState({user,ready:true,error:false});

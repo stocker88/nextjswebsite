@@ -1,4 +1,8 @@
-import {createContext,useContext,useEffect,useState} from 'react';
+import {useRouter} from 'next/router';
+import DiscussionSkeleton from '../components/DiscussionSkeleton';
+import {savedDiscussionAccount,readDiscussion,rememberDiscussion,forgetDiscussion} from '../lib/discussion-cache';
+const useFirstPaint=typeof window==='undefined'?useEffect:useLayoutEffect;
+import {createContext,useContext,useEffect,useLayoutEffect,useState} from 'react';
 import {attachmentPath,attachmentUrl} from '../lib/attachment-route';
 const AttachmentLocation=createContext('');
 import Head from 'next/head';
@@ -83,26 +87,46 @@ function CommentBranch({node,depth=0,onLike,onShare}:{node:ThreadNode<Post>;dept
 }
 export function ThreadedComments({comments,onLike,onShare}:DiscussionProps){return <div className={s.commentThreads}>{commentThreads(comments).map(node=><CommentBranch key={node.comment.id} node={node} onLike={onLike} onShare={onShare}/>)}</div>;}
 export default function NotificationPost(){
- const {user,ready}=useSiteAccount();
+ const {user,ready,error:authError}=useSiteAccount();
+ const router=useRouter();
+ const [savedUid,setSavedUid]=useState<string|null>(null);
  const [location,setLocation]=useState(''),[attempt,setAttempt]=useState(0),[loadingMore,setLoadingMore]=useState(false);
  const [result,setResult]=useState<{uid:string;value:Result}|null>(null);
  const [error,setError]=useState(''),[moreError,setMoreError]=useState(''),[shareStatus,setShareStatus]=useState('');
- useEffect(()=>setLocation(window.location.pathname+window.location.search),[]);
+ useFirstPaint(()=>{
+  const path=window.location.pathname+window.location.search,uid=savedDiscussionAccount();
+  setLocation(path);setSavedUid(uid);
+  if(uid){const cached=readDiscussion<Result>(uid,path);if(cached)setResult({uid,value:cached});}
+ },[]);
+ useEffect(()=>{
+  if(ready&&!user&&!authError&&location){setResult(null);void router.replace(accountLoginUrl(location)+'&mode=create');}
+ },[ready,user?.uid,authError,location]);
+ useEffect(()=>{
+  const refresh=()=>{if(document.visibilityState==='visible')setAttempt(n=>n+1);};
+  window.addEventListener('focus',refresh);window.addEventListener('online',refresh);
+  return()=>{window.removeEventListener('focus',refresh);window.removeEventListener('online',refresh);};
+ },[]);
  const threadPath=(()=>{try{return attachmentPath(location?new URL(location,'https://www.stockstobuynow.ai').searchParams.get('threadPath'):null);}catch{return null;}})();
  const receipt=location?new URL(location,'https://www.stockstobuynow.ai').searchParams.get('desktopAlert'):null;
  useEffect(()=>{
   if(!user||!location)return;
-  let active=true;setResult(null);setError('');setMoreError('');
+  let active=true;setError('');setMoreError('');
+  setResult(previous=>previous?.uid===user.uid?previous:(()=>{const cached=readDiscussion<Result>(user.uid,location);return cached?{uid:user.uid,value:cached}:null;})());
   if(threadPath===null||!/^[a-f0-9]{64}$/.test(receipt||'')){setError('This alert link is incomplete. Please reopen the notification.');return;}
   desktopPushCall<Result>({action:'open',id:receipt,threadPath,read:true}).then(value=>{
    if(!active)return;
+   rememberDiscussion(user.uid,location,value);
    setResult({uid:user.uid,value});
    const canonical=desktopAlertRoute(value);
    if(canonical&&value.article&&location.startsWith('/stock-market-news/'))window.history.replaceState(window.history.state,'',canonical);
-  }).catch(()=>{if(active)setError('We couldn’t verify access to this alert. Please try again.');});
+  }).catch(cause=>{if(!active)return;
+   if(['functions/permission-denied','functions/unauthenticated','functions/not-found'].includes(cause?.code)){forgetDiscussion(user.uid,location);setResult(null);}
+   setError('Couldn’t refresh this post. Please try again.');
+  });
   return()=>{active=false};
  },[user?.uid,location,attempt]);
- const value=result?.uid===user?.uid?result?.value:null,article=value?.article;
+ const displayUid=ready?user?.uid:savedUid;
+ const value=displayUid&&result?.uid===displayUid?result.value:null,article=value?.article;
  async function like(id:string){return desktopPushCall<{liked:boolean;likes:number}>({action:'open',id:receipt,threadPath,reaction:'like',...(id!==article?.id?{commentId:id}:{})});}
  async function share(){
   const url=new URL(location,window.location.origin);
@@ -114,23 +138,15 @@ export default function NotificationPost(){
   if(!user||!value?.nextCursor||loadingMore)return;
   const uid=user.uid;setLoadingMore(true);setMoreError('');
   try{const next=await desktopPushCall<Result>({action:'open',id:receipt,threadPath,read:true,cursor:value.nextCursor});
-   setResult(previous=>{if(previous?.uid!==uid)return previous;if(next.closed)return {uid,value:next};const comments=[...(previous.value.comments||[]),...(next.comments||[])];return {uid,value:{...next,comments:comments.filter((c,i)=>comments.findIndex(x=>x.id===c.id)===i)}}});
-  }catch{setMoreError('Could not load more comments. Please try again.');}finally{setLoadingMore(false);}
+   setResult(previous=>{if(previous?.uid!==uid)return previous;if(next.closed){forgetDiscussion(uid,location);return {uid,value:next};}const comments=[...(previous.value.comments||[]),...(next.comments||[])];return {uid,value:{...next,comments:comments.filter((c,i)=>comments.findIndex(x=>x.id===c.id)===i)}}});
+  }catch(cause){if(['functions/permission-denied','functions/unauthenticated','functions/not-found'].includes((cause as {code?:string})?.code||'')){forgetDiscussion(uid,location);setResult(null);setError('This thread is no longer available for your account.');}else setMoreError('Could not load more comments. Please try again.');}finally{setLoadingMore(false);}
  }
  return <><style jsx global>{`html, body, #__next, #__next > .App { background: #080e19 !important; min-height: 100%; }`}</style><Head><title>{article?.author?article.author+' · ':''}Research discussion | Stocks to Buy Now Research</title><meta name="robots" content="noindex,nofollow"/></Head><Header homeHref="/" navBasePath="/" forceDark hideAppDownload/>
  <AttachmentLocation.Provider value={location}><main className={`${s.page} ${ready&&!user?s.signedOutPage:''}`}><Link href="/">← Back to home</Link>
- {!ready?<p role="status">Checking your account…</p>:!user?<section className={s.signInCard} aria-labelledby="sign-in-title">
- <div className={s.signInIcon} aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v3"/></svg></div>
- <p className={s.signInEyebrow}>YOUR RESEARCH, CONTINUED</p>
- <h1 id="sign-in-title">Your alert is one<br/>sign-in away.</h1>
- <p className={s.signInIntro}>Sign in to read the post and follow the conversation.</p>
- <Link className={s.signInButton} href={accountLoginUrl(receipt?location:'/account/')}><span>Sign in to continue</span><span aria-hidden="true">→</span></Link>
- <p className={s.signInReturn}>We’ll bring you back to this post after sign-in.</p>
- <div className={s.signInHelp}><strong>Already use the app?</strong><p>Sign in with the same account to use your existing membership.</p></div>
- </section>:error?<section role="alert"><p>{error}</p><button onClick={()=>setAttempt(n=>n+1)}>Try again</button></section>:!value?<p role="status">Checking your access…</p>:value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
- <h1 className={s.title}>{isResearchPost(article)?'Research & discussion':'Post & discussion'}</h1><PostContent key={user?.uid+':'+article.id} post={article} onLike={like} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
+ {!value?(error||authError?<section role="alert"><p>{error||'Couldn’t restore your session. Please try again.'}</p><button onClick={()=>authError?window.location.reload():setAttempt(n=>n+1)}>Try again</button></section>:<DiscussionSkeleton/>):value.closed?<section><h1>Alert unavailable</h1><p>{value.message}</p><Link href="/account/">Back to account</Link></section>:article?<>
+ {error&&<p role="status">{error} <button onClick={()=>setAttempt(n=>n+1)}>Retry</button></p>}<PostContent key={displayUid+':'+article.id} post={article} onLike={user?like:undefined} onShare={share}/>{shareStatus&&<p role="status">{shareStatus}</p>}
  <section aria-label="Comments" className={s.discussion}><div className={s.heading}><h2>Comments</h2><button onClick={()=>setAttempt(n=>n+1)}>Refresh discussion</button></div>
- {value.comments?.length?<ThreadedComments key={user?.uid} comments={value.comments} onLike={like} onShare={share}/>:<p>No visible comments yet.</p>}
+ {value.comments?.length?<ThreadedComments key={user?.uid} comments={value.comments} onLike={user?like:undefined} onShare={share}/>:<p>No visible comments yet.</p>}
  {moreError&&<p role="alert">{moreError}</p>}{value.nextCursor&&<button disabled={loadingMore} onClick={()=>void loadMore()}>{loadingMore?'Loading…':'Load more comments'}</button>}
  </section></>:<p>This notification does not contain a readable post.</p>}
  </main></AttachmentLocation.Provider></>;
