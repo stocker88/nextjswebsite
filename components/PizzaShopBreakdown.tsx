@@ -1,3 +1,4 @@
+import PizzaChartInspector from './PizzaChartInspector';
 import {useEffect,useState} from 'react';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import {PizzaBaselines} from './PizzaTypicalWeek';
@@ -24,10 +25,11 @@ export default function PizzaShopBreakdown({restaurants,loading,baselines}:{rest
  {available&&<div className={s.shopStatus}><span className={s.shopLive}>{Math.round(reading!.percentOfUsual!)}% {t('of usual activity')}</span>{reading?.spike&&<span>{t('Activity spike')}</span>}</div>}
  <nav className={s.shopLinks} aria-label={shop.name}><a href={shop.mapsUrl} target="_blank" rel="noopener noreferrer">Google Maps ↗</a><a href={'https://x.com/intent/post?text='+encodeURIComponent(shareText)} target="_blank" rel="noopener noreferrer">{t('Share on X')} ↗</a></nav>
  <p className={s.chartLabel}>{t('Typical activity')} · {days[day]}</p>
- <svg className={s.shopChart} viewBox="0 0 360 145" role="img" aria-label={shop.name+' — '+t('Typical hourly activity')}>
+ <svg className={s.shopChart} viewBox="0 0 360 145" role="group" aria-label={shop.name+' — '+t('Typical hourly activity')}>
  <line x1="12" y1="112" x2="348" y2="112" stroke="#344055"/>
  {values.map(({hour,value})=>{const height=value==null?0:Math.max(2,value*.9);return <rect key={hour} x={12+hour*14} y={112-height} width="10" height={height} rx="3" fill={value===0?'#465368':'#779dff'}><title>{String(hour).padStart(2,'0')+':00 ET — '+(value==null?t('No baseline available'):value+' / 100 '+t('Typical activity'))}</title></rect>})}
  {[0,6,12,18,23].map(hour=><text key={hour} x={17+hour*14} y="134" textAnchor="middle" fill="#aebdd1" fontSize="11">{String(hour).padStart(2,'0')}:00</text>)}
+ <PizzaChartInspector key={shop.placeId+day} label={shop.name+' — '+t('Typical hourly activity')} left={12} right={348} top={4} bottom={114} points={values.map(({hour,value})=>({x:17+hour*14,y:112-(value??0)*.9,label:days[day]+' · '+String(hour).padStart(2,'0')+':00 ET',value:value==null?t('No baseline available'):value+' / 100 · '+t('Typical activity')}))}/>
  </svg>
  <p className={s.shopFootnote}>{t('Relative popularity: 0–100. These bars are historical patterns, not live orders or opening hours.')}</p>
  </article>})}</div>

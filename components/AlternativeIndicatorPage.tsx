@@ -41,7 +41,7 @@ export default function AlternativeIndicatorPage({kind}:{kind:'hormuz'|'pizza'})
   <Link href="/pentagon-pizza-index/" className={s.trackerTab} aria-current={kind==='pizza'?'page':undefined}>Pentagon Pizza<span>Activity tracker</span></Link>
  </nav></header>
  {kind==='hormuz'?<HormuzTransitCard/>:<PentagonPizzaCard/>}
- <MarketResearchNextSteps/>
+ <MarketResearchNextSteps pizza={kind==='pizza'}/>
  {kind==='pizza'&&<section className={s.explainer} aria-labelledby="pizza-history-title"><h2 id="pizza-history-title">How the pizza theory evolved</h2><p>Historical context, not this tracker’s measured history. The chart above contains only available observations collected for this service.</p>{pizzaHistory.map(([title,text])=><article key={title}><h3>{title}</h3><p>{text}</p></article>)}</section>}
  <section className={s.explainer}><span className={s.eyebrow}>READ THE DATA</span><h2>{kind==='hormuz'?'From shipping trends to stock research':'What the pizza index can tell you'}</h2>{c.questions.map(([q,a])=><article key={q}><h3>{q}</h3><p>{a}</p></article>)}</section>
  {kind==='pizza'&&<section className={s.explainer} aria-labelledby="related-indicators-title"><h2 id="related-indicators-title">Other unconventional indicators</h2>{relatedPizzaIndicators.map(([name,url,description])=><article key={url}><h3><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a></h3><p>{description}</p></article>)}</section>}
