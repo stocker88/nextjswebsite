@@ -43,10 +43,11 @@ export default function DesktopPushPrompt({user,allowed}:{user:User|null;allowed
    const dismissed=Number(localStorage.getItem('stbn.push.dismissed:'+expected)||0);
    if(active)setVisible(Notification.permission!=='denied'&&Date.now()-dismissed>=86400000);
   };
-  void sync().catch(()=>{/* Optional notifications never block account access. */});
+  const syncSilently=()=>void sync().catch(()=>{/* Optional notifications never block account access. */});
+  syncSilently();window.addEventListener('languagechange',syncSilently);
   const test=()=>setTesting(true);window.addEventListener('test-desktop-push',test);
   const manage=()=>{setEnabled(false);setMessage('');setVisible(true);};window.addEventListener('manage-desktop-push',manage);
-  return()=>{active=false;window.removeEventListener('manage-desktop-push',manage);window.removeEventListener('test-desktop-push',test);setTesting(false);setEnabled(false);};
+  return()=>{active=false;window.removeEventListener('languagechange',syncSilently);window.removeEventListener('manage-desktop-push',manage);window.removeEventListener('test-desktop-push',test);setTesting(false);setEnabled(false);};
  },[user?.uid,allowed]);
  useEffect(()=>{
   if(router.pathname==='/notification-post'||router.pathname==='/account')return;

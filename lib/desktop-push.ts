@@ -7,7 +7,7 @@ export async function desktopPushCall<T=Record<string,unknown>>(data:Record<stri
  const auth=await getSiteAuth();
  const {getFunctions,httpsCallable}=await import('firebase/functions');
  const savedGuestToken=data.action==='open'?localStorage.getItem(PUSH_GUEST_TOKEN):null;
- const payload=['enable','disable','claim','messaging'].includes(String(data.action))?{...data,guestToken:guestPushToken()}:savedGuestToken?{...data,guestToken:savedGuestToken}:data;
+ const payload=['enable','disable','claim','messaging'].includes(String(data.action))?{...data,language:typeof navigator==='undefined'?'en':navigator.languages?.[0]||navigator.language||'en',guestToken:guestPushToken()}:savedGuestToken?{...data,guestToken:savedGuestToken}:data;
  return (await httpsCallable<Record<string,unknown>,T>(getFunctions(auth.app),'desktopPush')(payload)).data;
 }
 export function desktopPushSupported(){return typeof window!=='undefined'&&window.isSecureContext&&'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;}
