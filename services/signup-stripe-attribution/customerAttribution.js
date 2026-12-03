@@ -8,14 +8,14 @@ function page(value){
  return (path||'home').slice(0,300);
 }
 function country(value){return typeof value==='string'&&/^[A-Z]{2}$/.test(value)&&!['XX','T1','ZZ'].includes(value)?value:'';}
-function fields(customer={},data={},saved={},forcedPage=''){
+function fields(customer={},data={},saved={},forcedPage='',includeUnknown=false){
  const old=customer.metadata||{};
- const source=page(old.website_origin_page||'')||page(forcedPage)||page(data.originPage||'')||page(saved.firstTouch?.path||'');
- const code=country(old.website_visit_country)||country(data.visitCountry);
+ const source=page(old.website_origin_page||'')||page(forcedPage)||page(data.originPage||'')||page(saved.billingAttribution?.originPage||'')||page(saved.firstTouch?.path||'');
+ const code=country(old.website_visit_country)||country(data.visitCountry)||country(saved.billingAttribution?.visitCountry);
  const metadata={};
  if(source)metadata.website_origin_page=source;
  if(code){metadata.website_visit_country=code;metadata.website_country_source=old.website_country_source||'cloudflare_trace_client_reported';}
- if(!source&&!code)return {};
+ if(!source&&!code&&!includeUnknown)return {};
  const segment='Website origin: '+(source||'unknown')+(code?' | Visit country (approx.): '+code:'');
  const prior=typeof customer.description==='string'?customer.description:'';
  // Only replace the suffix previously written by us; preserve all other notes.

@@ -1,4 +1,4 @@
-import {rememberBillingOrigin} from './billing-attribution';
+import {rememberBillingOrigin,billingAttribution} from './billing-attribution';
 import {analyticsExcluded} from './analytics-preferences';
 import {browserIdentity} from './browser-identity';
 const ENDPOINT = 'https://us-central1-stocker-fcda2.cloudfunctions.net/recordWebsiteVisit';
@@ -173,7 +173,7 @@ export async function linkWebsiteAcquisition(uid:string,reportedSource?:string):
     sessionStorage.removeItem(ARRIVAL);sessionStorage.removeItem(SESSION);
     memory=null;sessionMemory='';originalReferrer='';savedCampaign={};previousKey='';
   }}catch{/* Memory-only capture still works when storage is unavailable. */}
-  const data=payload(),key=JSON.stringify([uid,data.visitorId,data.sessionId,savedCampaign,reportedSource||'']);
+  const data=payload(),attribution=await billingAttribution(),key=JSON.stringify([uid,data.visitorId,data.sessionId,savedCampaign,reportedSource||'',attribution.originPage||'',attribution.visitCountry||'']);
   if(linked.has(key))return linked.get(key);
   const operation=(async()=>{
   const cacheKey='stocker.acquisition.linked:'+key;
@@ -182,7 +182,7 @@ export async function linkWebsiteAcquisition(uid:string,reportedSource?:string):
   await saveVisit(data);
   const {getFunctions,httpsCallable}=await import('firebase/functions');
   if(auth.currentUser?.uid!==uid)return;
-  const result=await httpsCallable(getFunctions(auth.app,'us-central1'),'recordAccountAcquisition',{timeout:15000})({visitorId:data.visitorId,visitorToken:data.visitorToken,platform:'web',...(reportedSource?{reportedSource}:{})});
+  const result=await httpsCallable(getFunctions(auth.app,'us-central1'),'recordAccountAcquisition',{timeout:15000})({visitorId:data.visitorId,visitorToken:data.visitorToken,platform:'web',...attribution,...(reportedSource?{reportedSource}:{})});
   if(auth.currentUser?.uid!==uid)return;
   const status=result.data as AcquisitionStatus;
   if(status.saved){try{localStorage.setItem(IDENTITY+'.owner',uid);sessionStorage.setItem(cacheKey,JSON.stringify(status));}catch{}}

@@ -6,7 +6,8 @@ const calls=[],storage=()=>{const m=new Map();return{getItem:k=>m.get(k)||null,s
 const clientExports={};const location={origin:'https://www.stockstobuynow.ai',pathname:'/',search:'?utm_source=sharedFromAppUser&utm_campaign=postShares&utm_content=creator-42&utm_term=options'};
 const auth={currentUser:{uid:'alice'},app:{}};const accountCalls=[];
 let failNext=false;
-const modules={'./browser-identity':{browserIdentity:()=> 'd'.repeat(32)},'./site-auth':{getSiteAuth:async()=>auth},'firebase/functions':{getFunctions:()=>({}),httpsCallable:()=>async data=>{accountCalls.push(data);if(failNext){failNext=false;throw Error('offline')}return {data:{saved:true,sourceKnown:true,needsSourceQuestion:false,status:'recorded'}}}}};
+let attribution={originPage:"pentagon-pizza-index",visitCountry:"US"};
+const modules={'./analytics-preferences':{analyticsExcluded:()=>false},'./billing-attribution':{rememberBillingOrigin:()=>{},billingAttribution:async()=>attribution},'./browser-identity':{browserIdentity:()=> 'd'.repeat(32)},'./site-auth':{getSiteAuth:async()=>auth},'firebase/functions':{getFunctions:()=>({}),httpsCallable:()=>async data=>{accountCalls.push(data);if(failNext){failNext=false;throw Error('offline')}return {data:{saved:true,sourceKnown:true,needsSourceQuestion:false,status:'recorded'}}}}};
 const context={process:{env:{}},exports:clientExports,require:name=>modules[name],window:{},location,crypto:require('crypto').webcrypto,URL,URLSearchParams,Uint8Array,AbortController,setTimeout,clearTimeout,localStorage:storage(),sessionStorage:storage(),document:{referrer:'https://l.instagram.com/'},fetch:async(url,options)=>{calls.push(JSON.parse(options.body));return {ok:true}}};
 vm.runInNewContext(source,context);
 clientExports.captureAcquisition();location.search='';clientExports.captureAcquisition({},'google');
@@ -40,10 +41,13 @@ console.log('Reload persistence, Play campaign, Apple campaign and campaign isol
  location.search='';
  await Promise.all([reloaded.exports.linkWebsiteAcquisition('alice'),reloaded.exports.linkWebsiteAcquisition('alice')]);
  assert.equal(accountCalls.length,1,'Concurrent signup and auth events share one call');
+ assert.equal(accountCalls[0].originPage,'pentagon-pizza-index');assert.equal(accountCalls[0].visitCountry,'US');
  await reloaded.exports.linkWebsiteAcquisition('alice');assert.equal(accountCalls.length,1,'Focus does not repeat saved capture');
  const nextReload={...context,exports:{}};vm.runInNewContext(source,nextReload);
  await nextReload.exports.linkWebsiteAcquisition('alice');assert.equal(accountCalls.length,1,'Reload uses successful session capture');
  await nextReload.exports.linkWebsiteAcquisition('alice','instagram');assert.equal(accountCalls.at(-1).reportedSource,'instagram');
+ attribution={originPage:'pentagon-pizza-index',visitCountry:'FR'};
+ await nextReload.exports.linkWebsiteAcquisition('alice');assert.equal(accountCalls.at(-1).visitCountry,'FR','New country details are not hidden by the signup cache');
  const firstId=accountCalls[0].visitorId;
  auth.currentUser={uid:'bob'};
  await nextReload.exports.linkWebsiteAcquisition('bob');
