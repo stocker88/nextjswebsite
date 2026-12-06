@@ -1,0 +1,15 @@
+const assert=require('node:assert/strict');
+const {mergeEnglish,newsXml}=require('./news-sitemaps.cjs');
+const base='https://www.stockstobuynow.ai',now=Date.parse('2026-12-06T12:00:00Z');
+const unrelated='<url><loc>'+base+'/prediction/mu/2030/</loc><lastmod>2026-11-27</lastmod></url>';
+const existing='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+unrelated+'</urlset>';
+const entry={path:'/news/test/',title:'A & B < grow',publishedAt:'2026-12-05T12:00:00Z'};
+const merged=mergeEnglish(existing,[entry]);assert(merged.includes(unrelated));assert(merged.includes(base+entry.path));assert.equal(mergeEnglish(merged,[entry]),merged);
+const old={...entry,path:'/news/old/',publishedAt:'2026-11-27T12:00:00Z'};
+const future={...entry,path:'/news/future/',publishedAt:'2026-12-07T12:00:00Z'};
+const xml=newsXml([entry,old,future],'',now);assert(xml.includes('A &amp; B &lt; grow'));assert(!xml.includes('/old/'));assert(!xml.includes('/future/'));
+const insider=newsXml([{...entry,path:'/insider-news/example/'}],'',now);
+assert(newsXml([entry],insider,now).includes('/insider-news/example/'));
+assert(!newsXml([],insider,now+3*86400000).includes('<url>'));
+assert.throws(()=>mergeEnglish('<html>oops</html>',[entry]));
+console.log('News discovery: preserves unrelated routes, idempotent merge, 48-hour freshness, escaping and future-date guard passed.');

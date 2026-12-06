@@ -4,9 +4,9 @@ const root=path.resolve(__dirname,'../..'),stage=path.join(root,'.mover-news-bui
 fs.rmSync(stage,{recursive:true,force:true});fs.mkdirSync(stage);
 for(const dir of ['components','lib','styles','data','context','contexts','hooks','utils','types','@types','interfaces','layouts','views','_posts'])if(fs.existsSync(path.join(root,dir)))fs.cpSync(path.join(root,dir),path.join(stage,dir),{recursive:true});
 for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.js','tailwind.config.js','tailwind.config.ts','stockerSession.tsx','mathjax-config.js'])if(fs.existsSync(path.join(root,f)))fs.copyFileSync(path.join(root,f),path.join(stage,f));
-const routes=['news'];
+const routes=['news','catalysts'];
 for(const f of ['_app.tsx','_document.tsx']){const dest=path.join(stage,'pages',f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'pages',f),dest);}
-fs.cpSync(path.join(root,'pages/news'),path.join(stage,'pages/news'),{recursive:true});
+for(const route of routes)fs.cpSync(path.join(root,'pages',route),path.join(stage,'pages',route),{recursive:true});
 fs.mkdirSync(path.join(stage,'public'),{recursive:true});
 
 fs.writeFileSync(path.join(stage,'lib/research-server.ts'),"import data from '../data/research.json';\nimport type {ResearchPreview} from './research';\nexport async function fetchResearch():Promise<ResearchPreview[]>{return data as ResearchPreview[];}\n");
@@ -23,3 +23,10 @@ for(const route of routes){const html=fs.readFileSync(path.join(out,route,'index
 const articles=JSON.parse(fs.readFileSync(path.join(root,'data/mover-research.json'),'utf8'));
 for(const a of articles){const html=fs.readFileSync(path.join(out,'news',a.slug,'index.html'),'utf8');if(!html.includes(a.postId)||!html.includes('Financials'))throw Error('Missing reviewed article '+a.postId);}
 console.log('Verified',articles.length,'mover article pages');
+const briefings=JSON.parse(fs.readFileSync(path.join(root,'data/market-briefings.json'),'utf8'));
+for(const a of briefings){
+ const route=['premarket','post_close','weekly'].includes(a.kind)?'news/briefings':'catalysts';
+ const html=fs.readFileSync(path.join(out,route,a.slug,'index.html'),'utf8');
+ if(!html.includes(a.postId))throw Error('Missing reviewed briefing '+a.postId);
+}
+console.log('Verified',briefings.length,'recap and earnings-preview pages');

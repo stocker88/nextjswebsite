@@ -1,4 +1,4 @@
-"""Add the isolated Leopold page/assets while preserving deployed modules and assets."""
+"""Publish only news, briefings, catalysts and discovery; preserve other services."""
 import tempfile,base64,os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
 root=pathlib.Path(__file__).resolve().parents[2]
 base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-research'
@@ -32,7 +32,7 @@ parts,entry=detach_overlay(parts,entry,'mover-news-overlay.mjs')
 wrapper='import previous from '+json.dumps('./'+entry)+""";
 export default {...previous,async fetch(request,env,ctx){
  const url=new URL(request.url);
- if(url.pathname==='/news'||url.pathname.startsWith('/news/')||url.pathname.startsWith('/_mover-news-assets/'))return env.MOVER_NEWS.fetch(request);
+ if(url.pathname==='/news'||url.pathname.startsWith('/news/')||url.pathname==='/catalysts'||url.pathname.startsWith('/catalysts/')||['/sitemap.xml','/sitemaps/en-1.xml','/news-sitemap.xml'].includes(url.pathname)||url.pathname.startsWith('/_mover-news-assets/'))return env.MOVER_NEWS.fetch(request);
  return previous.fetch(request,env,ctx);
 }};"""
 subprocess.run(['node','--input-type=module','--check'],input=wrapper.encode(),check=True,capture_output=True)
@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory() as temp:
   dest=pathlib.Path(temp)/n;assert dest.resolve().is_relative_to(pathlib.Path(temp));dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
  test="""import handler from './mover-news-overlay.mjs';
 const env={MOVER_NEWS:{fetch:async()=>new Response('news')},ASSETS:{fetch:async()=>new Response('existing')}};
-for(const p of ['/news','/news/','/news/article/','/_mover-news-assets/_next/test.js']){if(await (await handler.fetch(new Request('https://www.stockstobuynow.ai'+p),env,{})).text()!=='news')throw Error('Missing news route');}
+for(const p of ['/news','/news/','/news/article/','/news/briefings/recap/','/catalysts/preview/','/sitemap.xml','/sitemaps/en-1.xml','/news-sitemap.xml','/_mover-news-assets/_next/test.js']){if(await (await handler.fetch(new Request('https://www.stockstobuynow.ai'+p),env,{})).text()!=='news')throw Error('Missing news route');}
 if(await (await handler.fetch(new Request('https://www.stockstobuynow.ai/untouched-test/'),env,{})).text()!=='existing')throw Error('Changed fallback');
 """
  (pathlib.Path(temp)/'check.mjs').write_text(test);subprocess.run(['node',str(pathlib.Path(temp)/'check.mjs')],check=True)
@@ -53,7 +53,7 @@ asset_config.setdefault('html_handling','auto-trailing-slash')
 asset_config.setdefault('not_found_handling','404-page')
 existing=asset_config.get('run_worker_first',False)
 if existing is not True:
- asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/news','/news/*','/_mover-news-assets/*']))
+ asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/news','/news/*','/catalysts','/catalysts/*','/sitemap.xml','/sitemaps/en-1.xml','/news-sitemap.xml','/_mover-news-assets/*']))
 meta['assets']={'config':asset_config}
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('mover-news-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
