@@ -5,6 +5,13 @@ assets, `/sitemap.xml`, `/sitemaps/en-1.xml` and `/news-sitemap.xml`. It does no
 enable or invoke the full-site workflow and does not rebuild predictions,
 company tools, translations or the homepage.
 
+An exact content/rendering fingerprint reuses the news HTML/assets when inputs
+are unchanged. Sitemaps are regenerated even on that cache hit, so the 48-hour
+Google News window still expires correctly. A content or rendering change
+currently rebuilds the news/catalyst section, not the entire website; this is
+not a promise of single-article rendering. Missing cache safely rebuilds that
+section. No partial/fallback cache keys can serve mismatched article HTML.
+
 Existing publisher dispatches still work. An hourly scheduled run reconciles
 published movers, recaps and earnings previews from their public feeds, so a
 missed dispatch does not leave those sections permanently stale. Only already
