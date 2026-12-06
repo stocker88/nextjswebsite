@@ -38,6 +38,7 @@ jobs:
         run: |
           npx --yes wrangler@4.168.0 deploy --config wrangler.mover-news.jsonc
           python3 scripts/partial/deploy-mover-news.py
+          python3 scripts/partial/route-news-sitemaps.py
       - name: Verify live articles and sitemap coverage
         run: node scripts/partial/news-live-check.cjs
       - name: Submit refreshed news and English sitemaps

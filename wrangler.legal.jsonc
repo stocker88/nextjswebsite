@@ -8,8 +8,7 @@
   "routes": [
     {"pattern":"www.stockstobuynow.ai/legal*","zone_name":"stockstobuynow.ai"},
     {"pattern":"www.stockstobuynow.ai/_legal-assets/*","zone_name":"stockstobuynow.ai"},
-    {"pattern":"www.stockstobuynow.ai/sitemaps/legal.xml*","zone_name":"stockstobuynow.ai"},
-    {"pattern":"www.stockstobuynow.ai/sitemap.xml*","zone_name":"stockstobuynow.ai"}
+    {"pattern":"www.stockstobuynow.ai/sitemaps/legal.xml*","zone_name":"stockstobuynow.ai"}
   ],
   "assets":{"directory":"./legal-out","binding":"ASSETS","html_handling":"auto-trailing-slash","not_found_handling":"404-page"}
 }

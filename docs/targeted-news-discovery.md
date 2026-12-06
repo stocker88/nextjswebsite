@@ -28,6 +28,10 @@ The isolated asset service deploys first; the existing guarded overlay installer
 preserves other worker modules and routes. After live article/sitemap checks,
 the workflow submits the index, English sitemap and Google News sitemap to
 Search Console. Submission is not confirmation that Google indexed a URL.
+The three sitemap endpoints have explicit narrow Cloudflare routes to this
+asset service; the legacy legal wrapper no longer claims the sitemap index.
+The existing legal sitemap stays in the preserved index and its own route is
+unchanged. Route changes are backed up and unrelated routes checked unchanged.
 
 The shared `pages` concurrency group serializes cooperating publishers. Keep
 the main workflow disabled unless a separate full-site release is intended.
