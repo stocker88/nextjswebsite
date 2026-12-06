@@ -22,4 +22,9 @@ const crypto=require('node:crypto'),fs=require('node:fs');
   console.log(JSON.stringify(reports.at(-1)));
  }
  fs.writeFileSync('prediction-inspection.json',JSON.stringify(reports,null,2));
+ const end=new Date(Date.now()-3*86400000).toISOString().slice(0,10),start=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+ const analytics=await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site?.siteUrl||'sc-domain:stockstobuynow.ai')}/searchAnalytics/query`,{method:'POST',headers,body:JSON.stringify({startDate:start,endDate:end,dimensions:['date'],rowLimit:100,dimensionFilterGroups:[{filters:[{dimension:'page',operator:'equals',expression:'https://www.stockstobuynow.ai/prediction/micron-technology-mu-stock-price-prediction/2030/'}]}]})});
+ const performance={startDate:start,endDate:end,status:analytics.status,data:await analytics.json()};
+ console.log('MU 2030 search performance:',JSON.stringify(performance));
+ fs.writeFileSync('prediction-performance.json',JSON.stringify(performance,null,2));
 })().catch(e=>{console.error(e.message);process.exitCode=1});

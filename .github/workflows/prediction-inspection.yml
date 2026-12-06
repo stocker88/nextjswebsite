@@ -20,4 +20,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: prediction-inspection
-          path: prediction-inspection.json
+          path: |
+            prediction-inspection.json
+            prediction-performance.json
