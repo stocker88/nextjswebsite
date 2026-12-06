@@ -87,3 +87,10 @@ for(const sector of ['Technology','Healthcare','Financial Services','Energy']){
 const routes=require('../lib/localization/routes.ts');
 assert.deepEqual(routes.availableLanguages('/prediction/test-stock-price-prediction/2035/'),['en']);
 console.log('2035: 30x higher illustration across sectors; unchanged alternative cases and slider controls; English-only language availability.');
+
+assert.equal(p.predictionPriceAgeLimit("2035","2026-12-06"),30);
+assert.equal(p.predictionPriceAgeLimit("next-month","2026-12-06"),7);
+assert(p.projection({...detail,priceDate:"2026-11-25"},"2035","2026-12-06"));
+assert.equal(p.projection({...detail,priceDate:"2026-11-05"},"2035","2026-12-06"),null);
+assert.equal(p.projection({...detail,priceDate:"2026-11-25"},"next-month","2026-12-06"),null);
+console.log("Annual indexing recovery: dated 11-day reference retained, 31-day price and stale short-term models rejected.");

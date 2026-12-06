@@ -41,9 +41,10 @@ export const upside2030:Record<string,number>={NVDA:400,MU:2000,SNDK:250,TSLA:10
 const sectorBySymbol=new Map(catalog.map(company=>[company.symbol,company.sector]));
 export function isTechnology(detail:Detail){return (detail.sector||sectorBySymbol.get(detail.symbol)||'').trim().toLowerCase()==='technology';}
 export function requiredGrowth(price:number,target:number,years:number,valuation=-3){return (Math.pow(target/price,1/years)/(1+valuation/100)-1)*100;}
+export function predictionPriceAgeLimit(period:string,today:string){return /^\d{4}$/.test(period)&&Number(period)>Number(today.slice(0,4))?30:7;}
 export function projection(detail:Detail|null,period:string,today:string,growth?:number,valuation=-3,scenarioIndex=1){
  const price=detail?.price,date=detail?.priceDate;
- if(!price||!Number.isFinite(price)||price<=0||!date||!Number.isFinite(Date.parse(date))||date>today||Date.parse(today)-Date.parse(date)>7*86400000)return null;
+ if(!price||!Number.isFinite(price)||price<=0||!date||!Number.isFinite(Date.parse(date))||date>today||Date.parse(today)-Date.parse(date)>predictionPriceAgeLimit(period,today)*86400000)return null;
  const end=horizonEnd(period,today),days=(Date.parse(end)-Date.parse(date))/86400000;
  if(days<=0||period==='today')return null;
  const long=days>180,sigma=volatility(detail,date),years=days/365.25;

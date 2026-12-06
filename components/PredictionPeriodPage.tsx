@@ -1,3 +1,4 @@
+import {predictionPriceAgeLimit} from '../lib/prediction-periods';
 import {useRouter} from 'next/router';
 import {useSiteLanguage} from '../lib/localization/use-site-language';
 import {message} from '../lib/localization/translate';
@@ -44,6 +45,8 @@ export default function PredictionPeriodPage({stock,period:initialPeriod,detail,
  const name=stock.ticker==='NVDA'?'NVIDIA':predictionName(stock),path=href(periodPath(stock,period));
  const label=period==='tomorrow'?'tomorrow / next session':period==='2026'?'end of 2026':periods.find(p=>p.id===period)!.label.toLowerCase();
  const end=horizonEnd(period,today),expired=end<today;
+ // Future-year scenarios retain their dated reference price longer than near-term forecasts.
+ const priceAgeLimitDays=predictionPriceAgeLimit(period,today);
  const titlePeriod=/^\d{4}$/.test(period)?period:t(label);
  const {title,description}=predictionSeo(name,stock.ticker,titlePeriod,language,expired?undefined:original?.values[2]);
 
@@ -62,7 +65,7 @@ export default function PredictionPeriodPage({stock,period:initialPeriod,detail,
   {q:'How often are the figures updated?',a:'Price data refreshes with website updates. Check the timestamp on the chart to see which price is available; this is not a streaming quote feed. The illustrative growth and valuation assumptions are a versioned methodology, not automatically revised analyst forecasts. Review short-term views when new prices or events arrive, and long-term assumptions after earnings or material changes—not only every six months.'},
   {q:'Does the chart include dividends, dilution or a guaranteed trading result?',a:'No. The chart shows price scenarios, excluding dividends, fees and taxes. Long-term growth is per share, so any dilution must be reflected in that assumption. The short-term ranges are not calibrated confidence intervals. Actual prices can fall outside every illustrated range.'},
  ];
- return <SpanishContent><ResearchPage title={title} path={path} description={description} noindex={expired||!detail?.priceDate||Date.parse(detail.priceDate)>Date.parse(today)||Date.parse(today)-Date.parse(detail.priceDate)>7*86400000} hideAppDownload predictionLayout>
+ return <SpanishContent><ResearchPage title={title} path={path} description={description} noindex={expired||!detail?.priceDate||!Number.isFinite(Date.parse(detail.priceDate))||Date.parse(detail.priceDate)>Date.parse(today)||Date.parse(today)-Date.parse(detail.priceDate)>priceAgeLimitDays*86400000} hideAppDownload predictionLayout>
  <Head><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'WebPage',name:title,description,url:'https://www.stockstobuynow.ai'+path,about:{'@type':'Corporation',name:stock.name,tickerSymbol:stock.ticker},isAccessibleForFree:true,inLanguage:language==='en'?'en-US':language})}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(breadcrumbs([{name:'Home',path:'/'},{name:'Stock predictions',path:'/prediction/'},{name:stock.ticker,path:predictionPath(stock)+'/'},{name:label,path}]))}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))})}}/></Head>
  <div className="public-copy"><span className={styles.eyebrow}>{stock.ticker} · Price scenarios · {label}</span><h1 className={styles.heading}>{title}</h1><p>{language!=='en'?context.focus:<>{context.focus}. Explore the horizon, the numbers and what would have to change to support them.</>}</p></div>{!detail&&<PredictionPeriodSelector stock={stock} selected={period}/>}
  <section className={`${styles.panel} ${styles.chartPanel}`} id={`${stock.ticker.toLowerCase()}-${period}-price-chart`}>

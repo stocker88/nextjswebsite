@@ -23,3 +23,5 @@ MU 2030's reported average position changed from 4.11 on November 26 to 7.98 on
 December 3. These are observed aggregate metrics, not proof that any particular
 code change caused the ranking change. Reinspect rather than treating these
 observations as permanent status.
+
+December 6 sitemap recovery: prediction builds now refresh both company snapshots and the broader market-history cache. Future-year scenarios keep a clearly dated reference price indexable for up to 30 days; near-term views retain the 7-day limit. Missing, future-dated, expired or older prices remain excluded. This prevents annual scenario URLs disappearing solely because a build occurred more than a week after a valid reference price.
