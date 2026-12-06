@@ -1,0 +1,38 @@
+name: Refresh IPO snapshot only
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ipo-snapshot-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/ipo-calendar-check.cjs
+      - run: node scripts/sync-ipo-calendar.cjs --force
+      - name: Require fresh snapshot
+        run: node -e "const d=require('./public/data/ipo-calendar.json');if(Date.now()-Date.parse(d.updatedAt)>3600000)throw Error('Provider refresh failed; refusing stale publish')"
+      - name: Publish only IPO JSON
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/partial/deploy-ipo-snapshot.py
+      - name: Verify public snapshot
+        run: |
+          node -e "(async()=>{const d=await(await fetch('https://www.stockstobuynow.ai/data/ipo-calendar.json?verify='+Date.now())).json();if(Date.now()-Date.parse(d.updatedAt)>3600000||d.coverageMonths.length!==3)throw Error('Live IPO snapshot not fresh');console.log(JSON.stringify({updatedAt:d.updatedAt,coverageMonths:d.coverageMonths,count:d.items.length}));})().catch(e=>{console.error(e);process.exit(1)})"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ipo-snapshot
+          path: |
+            data/ipo-calendar.json
+            public/data/ipo-calendar.json
+            ipo-deployment-before.json
