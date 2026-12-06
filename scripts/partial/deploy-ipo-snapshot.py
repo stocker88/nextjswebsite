@@ -15,6 +15,13 @@ def api(url):
 snapshot = json.loads((root / 'public/data/ipo-calendar.json').read_text())
 assert snapshot['version'] == 1 and len(snapshot['coverageMonths']) == 3
 settings = api(base + '/settings')
+print('Asset routing configuration:', json.dumps(settings.get('assets', {})))
+try:
+    zones = api('https://api.cloudflare.com/client/v4/zones?name=stockstobuynow.ai')
+    routes = api('https://api.cloudflare.com/client/v4/zones/' + zones[0]['id'] + '/workers/routes')
+    print('Data routes:', json.dumps([r for r in routes if 'data' in r.get('pattern', '') or r.get('pattern', '').endswith('ai/*')]))
+except Exception as error:
+    print('Route inspection unavailable:', str(error))
 assert any(b.get('type') == 'assets' for b in settings['bindings'])
 service = base.replace('/scripts/', '/services/')
 environment = api(service)['default_environment']['environment']
