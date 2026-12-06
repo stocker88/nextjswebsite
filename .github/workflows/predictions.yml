@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
-      - run: node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs
+      - run: node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs
       - name: Refresh company prices from the approved source
         if: ${{ inputs.refresh_prices }}
         run: node scripts/sync-earnings.cjs

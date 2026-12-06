@@ -19,6 +19,9 @@ async function get(path){
   assert.equal(data.buildId,'prediction-'+language+'-v1',route+' must use the current prediction service');
   assert.equal(data.props.pageProps.stock.ticker,symbol);assert.equal(data.props.pageProps.period,year);
   const title=html.match(/<title[^>]*>(.*?)<\/title>/s)[1];assert(!title.includes('$'),route+' title must stay price-free');
+  const heading=html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1];
+  assert.equal(heading,title,route+' visible heading must match its own metadata title');
+  if(language==='en'&&symbol==='MU')assert.equal(title,`Micron Technology (MU) Stock Price Prediction ${year}`);
   const nav=JSON.parse(await get('/_next/data/'+data.buildId+route.slice(0,-1)+'.json'));assert.equal(nav.pageProps.stock.ticker,symbol);
   for(const m of html.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?[^"]*)?"/g))if(m[1].startsWith('/_prediction-assets/'))assets.add(m[1]);
   console.log('PASS',route,'price date',data.props.pageProps.detail?.priceDate);

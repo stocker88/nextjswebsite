@@ -44,7 +44,8 @@ export default function PredictionPeriodPage({stock,period:initialPeriod,detail,
  const name=stock.ticker==='NVDA'?'NVIDIA':predictionName(stock),path=href(periodPath(stock,period));
  const label=period==='tomorrow'?'tomorrow / next session':period==='2026'?'end of 2026':periods.find(p=>p.id===period)!.label.toLowerCase();
  const end=horizonEnd(period,today),expired=end<today;
- const {title,description}=predictionSeo(name,stock.ticker,t(label),language,expired?undefined:original?.values[2]);
+ const titlePeriod=/^\d{4}$/.test(period)?period:t(label);
+ const {title,description}=predictionSeo(name,stock.ticker,titlePeriod,language,expired?undefined:original?.values[2]);
 
 
 
@@ -63,7 +64,7 @@ export default function PredictionPeriodPage({stock,period:initialPeriod,detail,
  ];
  return <SpanishContent><ResearchPage title={title} path={path} description={description} noindex={expired||!detail?.priceDate||Date.parse(detail.priceDate)>Date.parse(today)||Date.parse(today)-Date.parse(detail.priceDate)>7*86400000} hideAppDownload predictionLayout>
  <Head><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'WebPage',name:title,description,url:'https://www.stockstobuynow.ai'+path,about:{'@type':'Corporation',name:stock.name,tickerSymbol:stock.ticker},isAccessibleForFree:true,inLanguage:language==='en'?'en-US':language})}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(breadcrumbs([{name:'Home',path:'/'},{name:'Stock predictions',path:'/prediction/'},{name:stock.ticker,path:predictionPath(stock)+'/'},{name:label,path}]))}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))})}}/></Head>
- <div className="public-copy"><span className={styles.eyebrow}>{stock.ticker} · Price scenarios · {label}</span><h1 className={styles.heading}>{message('{name} stock price prediction for {period}: price chart & forecast',language,{name,period:t(label)})}</h1><p>{language!=='en'?context.focus:<>{context.focus}. Explore the horizon, the numbers and what would have to change to support them.</>}</p></div>{!detail&&<PredictionPeriodSelector stock={stock} selected={period}/>}
+ <div className="public-copy"><span className={styles.eyebrow}>{stock.ticker} · Price scenarios · {label}</span><h1 className={styles.heading}>{title}</h1><p>{language!=='en'?context.focus:<>{context.focus}. Explore the horizon, the numbers and what would have to change to support them.</>}</p></div>{!detail&&<PredictionPeriodSelector stock={stock} selected={period}/>}
  <section className={`${styles.panel} ${styles.chartPanel}`} id={`${stock.ticker.toLowerCase()}-${period}-price-chart`}>
  <div className={styles.chartHeading}><h2>{message('{symbol} price chart and {period} outlook',language,{symbol:stock.ticker,period:t(label)})}</h2></div>
  <p>Explore the interactive price chart, compare scenarios and adjust the assumptions. The chart shows the available price and its timestamp.</p>
