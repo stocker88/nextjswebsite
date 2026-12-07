@@ -10,12 +10,15 @@ export async function loadComments(query,fetcher=fetch){
  try{const r=await fetcher(API+'?'+new URLSearchParams(query),{signal:AbortSignal.timeout(6000),cf:{cacheTtl:30,cacheEverything:true}});if(!r.ok)return [];const d=await r.json();return Array.isArray(d.items)?d.items:[];}catch{return [];}
 }
 export default {async fetch(request,env){
- const response=await env.ASSETS.fetch(request);
  const path=new URL(request.url).pathname;
- if(request.method!=='GET'||response.status!==200||!response.headers.get('Content-Type')?.includes('text/html')||!/^\/(?:catalysts|news(?:\/(?:briefings|movers))?)\/[a-z0-9-]+\/$/.test(path))return response;
+ const article=request.method==='GET'&&/^\/(?:catalysts|news(?:\/(?:briefings|movers))?)\/[a-z0-9-]+\/$/.test(path);
+ if(!article)return env.ASSETS.fetch(request);
+ // An asset-only ETag cannot validate comments added, edited or deleted later.
+ const headers=new Headers(request.headers);headers.delete('If-None-Match');headers.delete('If-Modified-Since');
+ const response=await env.ASSETS.fetch(new Request(request,{headers}));
+ if(response.status!==200||!response.headers.get('Content-Type')?.includes('text/html'))return response;
  const html=commentHTML(await loadComments({path}));
- if(!html)return response;
  let added=false;
- const rewritten=new HTMLRewriter().on('body',{element(e){if(!added){e.append(html,{html:true});added=true;}}}).transform(response);
- const out=new Response(rewritten.body,rewritten);out.headers.set('Cache-Control','public,max-age=60,s-maxage=60');out.headers.delete('ETag');out.headers.delete('Content-Length');return out;
+ const rewritten=html?new HTMLRewriter().on('body',{element(e){if(!added){e.append(html,{html:true});added=true;}}}).transform(response):response;
+ const out=new Response(rewritten.body,rewritten);out.headers.set('Cache-Control','public,max-age=60,s-maxage=60');out.headers.delete('ETag');out.headers.delete('Last-Modified');out.headers.delete('Content-Length');return out;
 }};
