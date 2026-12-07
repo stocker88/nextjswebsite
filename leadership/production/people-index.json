@@ -1,0 +1,5825 @@
+[
+  {
+    "name": "William M. Brown",
+    "url": "/ceo/william-m-brown/",
+    "companies": [
+      "MMM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stephen M. Shafer",
+    "url": "/ceo/stephen-m-shafer/",
+    "companies": [
+      "AOS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert B. Ford",
+    "url": "/ceo/robert-b-ford/",
+    "companies": [
+      "ABT"
+    ],
+    "biography": true,
+    "wiki": "Robert B. Ford",
+    "portrait": true
+  },
+  {
+    "name": "Robert A. Michael",
+    "url": "/ceo/robert-a-michael/",
+    "companies": [
+      "ABBV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Julie Sweet",
+    "url": "/ceo/julie-sweet/",
+    "companies": [
+      "ACN"
+    ],
+    "biography": true,
+    "wiki": "Julie Sweet",
+    "portrait": true
+  },
+  {
+    "name": "Anil Chakravarthy",
+    "url": "/ceo/anil-chakravarthy/",
+    "companies": [
+      "ADBE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lisa Su",
+    "url": "/ceo/lisa-su/",
+    "companies": [
+      "AMD"
+    ],
+    "biography": true,
+    "wiki": "Lisa Su",
+    "portrait": true
+  },
+  {
+    "name": "Dan Amos",
+    "url": "/ceo/dan-amos/",
+    "companies": [
+      "AFL"
+    ],
+    "biography": true,
+    "wiki": "Dan Amos",
+    "portrait": true
+  },
+  {
+    "name": "Padraig McDonnell",
+    "url": "/ceo/padraig-mcdonnell/",
+    "companies": [
+      "A"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Eduardo F. Menezes",
+    "url": "/ceo/eduardo-f-menezes/",
+    "companies": [
+      "APD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian Chesky",
+    "url": "/ceo/brian-chesky/",
+    "companies": [
+      "ABNB"
+    ],
+    "biography": true,
+    "wiki": "Brian Chesky",
+    "portrait": true
+  },
+  {
+    "name": "F. Thomson Leighton",
+    "url": "/ceo/f-thomson-leighton/",
+    "companies": [
+      "AKAM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "J. Kent Masters, Jr.",
+    "url": "/ceo/j-kent-masters-jr/",
+    "companies": [
+      "ALB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Peter M. Moglia",
+    "url": "/ceo/peter-m-moglia/",
+    "companies": [
+      "ARE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joseph M. Hogan",
+    "url": "/ceo/joseph-m-hogan/",
+    "companies": [
+      "ALGN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John H. Stone",
+    "url": "/ceo/john-h-stone/",
+    "companies": [
+      "ALLE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lisa M. Barton",
+    "url": "/ceo/lisa-m-barton/",
+    "companies": [
+      "LNT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Thomas J. Wilson",
+    "url": "/ceo/thomas-j-wilson/",
+    "companies": [
+      "ALL"
+    ],
+    "biography": true,
+    "wiki": "Thomas J. Wilson",
+    "portrait": false
+  },
+  {
+    "name": "Sundar Pichai",
+    "url": "/ceo/sundar-pichai/",
+    "companies": [
+      "GOOGL",
+      "GOOG"
+    ],
+    "biography": true,
+    "wiki": "Sundar Pichai",
+    "portrait": true
+  },
+  {
+    "name": "Salvatore Mancuso",
+    "url": "/ceo/salvatore-mancuso/",
+    "companies": [
+      "MO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andy Jassy",
+    "url": "/ceo/andy-jassy/",
+    "companies": [
+      "AMZN"
+    ],
+    "biography": true,
+    "wiki": "Andy Jassy",
+    "portrait": true
+  },
+  {
+    "name": "Peter Konieczny",
+    "url": "/ceo/peter-konieczny/",
+    "companies": [
+      "AMCR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Martin J. Lyons, Jr.",
+    "url": "/ceo/martin-j-lyons-jr/",
+    "companies": [
+      "AEE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "William J. Fehrman",
+    "url": "/ceo/william-j-fehrman/",
+    "companies": [
+      "AEP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stephen Squeri",
+    "url": "/ceo/stephen-squeri/",
+    "companies": [
+      "AXP"
+    ],
+    "biography": true,
+    "wiki": "Stephen Squeri",
+    "portrait": false
+  },
+  {
+    "name": "Eric Andersen",
+    "url": "/ceo/eric-andersen/",
+    "companies": [
+      "AIG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Steven O. Vondran",
+    "url": "/ceo/steven-o-vondran/",
+    "companies": [
+      "AMT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John C. Griffith",
+    "url": "/ceo/john-c-griffith/",
+    "companies": [
+      "AWK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James Cracchiolo",
+    "url": "/ceo/james-cracchiolo/",
+    "companies": [
+      "AMP"
+    ],
+    "biography": true,
+    "wiki": "James Cracchiolo",
+    "portrait": false
+  },
+  {
+    "name": "David A. Zapico",
+    "url": "/ceo/david-a-zapico/",
+    "companies": [
+      "AME"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert A. Bradway",
+    "url": "/ceo/robert-a-bradway/",
+    "companies": [
+      "AMGN"
+    ],
+    "biography": true,
+    "wiki": "Robert A. Bradway",
+    "portrait": true
+  },
+  {
+    "name": "Richard Adam Norwitt",
+    "url": "/ceo/richard-adam-norwitt/",
+    "companies": [
+      "APH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Vincent T. Roche",
+    "url": "/ceo/vincent-t-roche/",
+    "companies": [
+      "ADI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gregory C. Case",
+    "url": "/ceo/gregory-c-case/",
+    "companies": [
+      "AON"
+    ],
+    "biography": true,
+    "wiki": "Gregory C. Case",
+    "portrait": true
+  },
+  {
+    "name": "John J. Christmann, IV",
+    "url": "/ceo/john-j-christmann-iv/",
+    "companies": [
+      "APA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Marc Rowan",
+    "url": "/ceo/marc-rowan/",
+    "companies": [
+      "APO"
+    ],
+    "biography": true,
+    "wiki": "Marc Rowan",
+    "portrait": true
+  },
+  {
+    "name": "John Ternus",
+    "url": "/ceo/john-ternus/",
+    "companies": [
+      "AAPL"
+    ],
+    "biography": true,
+    "wiki": "John Ternus",
+    "portrait": true
+  },
+  {
+    "name": "Gary E. Dickerson",
+    "url": "/ceo/gary-e-dickerson/",
+    "companies": [
+      "AMAT"
+    ],
+    "biography": true,
+    "wiki": "Gary E. Dickerson",
+    "portrait": false
+  },
+  {
+    "name": "Adam Foroughi",
+    "url": "/ceo/adam-foroughi/",
+    "companies": [
+      "APP"
+    ],
+    "biography": true,
+    "wiki": "Adam Foroughi",
+    "portrait": false
+  },
+  {
+    "name": "Kevin P. Clark",
+    "url": "/ceo/kevin-p-clark/",
+    "companies": [
+      "APTV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Nicolas Papadopoulo",
+    "url": "/ceo/nicolas-papadopoulo/",
+    "companies": [
+      "ACGL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Juan R. Luciano",
+    "url": "/ceo/juan-r-luciano/",
+    "companies": [
+      "ADM"
+    ],
+    "biography": true,
+    "wiki": "Juan R. Luciano",
+    "portrait": false
+  },
+  {
+    "name": "Michael J Arougheti",
+    "url": "/ceo/michael-j-arougheti/",
+    "companies": [
+      "ARES"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jayshree Ullal",
+    "url": "/ceo/jayshree-ullal/",
+    "companies": [
+      "ANET"
+    ],
+    "biography": true,
+    "wiki": "Jayshree Ullal",
+    "portrait": true
+  },
+  {
+    "name": "J. Patrick Gallagher, Jr.",
+    "url": "/ceo/j-patrick-gallagher-jr/",
+    "companies": [
+      "AJG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Keith W. Demmings",
+    "url": "/ceo/keith-w-demmings/",
+    "companies": [
+      "AIZ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John Stankey",
+    "url": "/ceo/john-stankey/",
+    "companies": [
+      "T"
+    ],
+    "biography": true,
+    "wiki": "John Stankey",
+    "portrait": true
+  },
+  {
+    "name": "J. Kevin Akers",
+    "url": "/ceo/j-kevin-akers/",
+    "companies": [
+      "ATO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew Anagnost",
+    "url": "/ceo/andrew-anagnost/",
+    "companies": [
+      "ADSK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Maria Black",
+    "url": "/ceo/maria-black/",
+    "companies": [
+      "ADP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Philip B. Daniele, III",
+    "url": "/ceo/philip-b-daniele-iii/",
+    "companies": [
+      "AZO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Deon Stander",
+    "url": "/ceo/deon-stander/",
+    "companies": [
+      "AVY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Patrick W. Smith",
+    "url": "/ceo/patrick-w-smith/",
+    "companies": [
+      "AXON"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lorenzo Simonelli",
+    "url": "/ceo/lorenzo-simonelli/",
+    "companies": [
+      "BKR"
+    ],
+    "biography": true,
+    "wiki": "Lorenzo Simonelli (business manager)",
+    "portrait": true
+  },
+  {
+    "name": "Ronald J. Lewis",
+    "url": "/ceo/ronald-j-lewis/",
+    "companies": [
+      "BALL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian Moynihan",
+    "url": "/ceo/brian-moynihan/",
+    "companies": [
+      "BAC"
+    ],
+    "biography": true,
+    "wiki": "Brian Moynihan",
+    "portrait": true
+  },
+  {
+    "name": "Andrew Hider",
+    "url": "/ceo/andrew-hider/",
+    "companies": [
+      "BAX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Thomas E. Polen",
+    "url": "/ceo/thomas-e-polen/",
+    "companies": [
+      "BDX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jason Bonfig",
+    "url": "/ceo/jason-bonfig/",
+    "companies": [
+      "BBY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chris Viehbacher",
+    "url": "/ceo/chris-viehbacher/",
+    "companies": [
+      "BIIB"
+    ],
+    "biography": true,
+    "wiki": "Chris Viehbacher",
+    "portrait": false
+  },
+  {
+    "name": "Larry Fink",
+    "url": "/ceo/larry-fink/",
+    "companies": [
+      "BLK"
+    ],
+    "biography": true,
+    "wiki": "Larry Fink",
+    "portrait": true
+  },
+  {
+    "name": "Stephen A. Schwarzman",
+    "url": "/ceo/stephen-a-schwarzman/",
+    "companies": [
+      "BX"
+    ],
+    "biography": true,
+    "wiki": "Stephen A. Schwarzman",
+    "portrait": true
+  },
+  {
+    "name": "Jack Dorsey",
+    "url": "/ceo/jack-dorsey/",
+    "companies": [
+      "XYZ"
+    ],
+    "biography": true,
+    "wiki": "Jack Dorsey",
+    "portrait": true
+  },
+  {
+    "name": "KR Sridhar",
+    "url": "/ceo/kr-sridhar/",
+    "companies": [
+      "BE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robin Vince",
+    "url": "/ceo/robin-vince/",
+    "companies": [
+      "BNY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert K. (Kelly) Ortberg",
+    "url": "/ceo/robert-k-kelly-ortberg/",
+    "companies": [
+      "BA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Glenn D. Fogel",
+    "url": "/ceo/glenn-d-fogel/",
+    "companies": [
+      "BKNG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael F. Mahoney",
+    "url": "/ceo/michael-f-mahoney/",
+    "companies": [
+      "BSX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher Boerner, Ph.D.",
+    "url": "/ceo/christopher-boerner-ph-d/",
+    "companies": [
+      "BMY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Hock Tan",
+    "url": "/ceo/hock-tan/",
+    "companies": [
+      "AVGO"
+    ],
+    "biography": true,
+    "wiki": "Hock Tan",
+    "portrait": true
+  },
+  {
+    "name": "Timothy C. Gokey",
+    "url": "/ceo/timothy-c-gokey/",
+    "companies": [
+      "BR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "J. Powell Brown",
+    "url": "/ceo/j-powell-brown/",
+    "companies": [
+      "BRO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gregory A. Heckman",
+    "url": "/ceo/gregory-a-heckman/",
+    "companies": [
+      "BG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Owen D. Thomas",
+    "url": "/ceo/owen-d-thomas/",
+    "companies": [
+      "BXP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David P. Bozeman",
+    "url": "/ceo/david-p-bozeman/",
+    "companies": [
+      "CHRW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Anirudh Devgan, Ph.D.",
+    "url": "/ceo/anirudh-devgan-ph-d/",
+    "companies": [
+      "CDNS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Alexander J. Jessett",
+    "url": "/ceo/alexander-j-jessett/",
+    "companies": [
+      "CPT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Richard Fairbank",
+    "url": "/ceo/richard-fairbank/",
+    "companies": [
+      "COF"
+    ],
+    "biography": true,
+    "wiki": "Richard Fairbank",
+    "portrait": false
+  },
+  {
+    "name": "Jason M. Hollar",
+    "url": "/ceo/jason-m-hollar/",
+    "companies": [
+      "CAH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Josh Weinstein",
+    "url": "/ceo/josh-weinstein/",
+    "companies": [
+      "CCL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David L. Gitlin",
+    "url": "/ceo/david-l-gitlin/",
+    "companies": [
+      "CARR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ernie Garcia, III",
+    "url": "/ceo/ernie-garcia-iii/",
+    "companies": [
+      "CVNA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Darren M. Rebelez",
+    "url": "/ceo/darren-m-rebelez/",
+    "companies": [
+      "CASY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joseph E. Creed",
+    "url": "/ceo/joseph-e-creed/",
+    "companies": [
+      "CAT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Craig Donohue",
+    "url": "/ceo/craig-donohue/",
+    "companies": [
+      "CBOE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert E. Sulentic",
+    "url": "/ceo/robert-e-sulentic/",
+    "companies": [
+      "CBRE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christine A. Leahy",
+    "url": "/ceo/christine-a-leahy/",
+    "companies": [
+      "CDW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert P. Mauch",
+    "url": "/ceo/robert-p-mauch/",
+    "companies": [
+      "COR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Sarah London",
+    "url": "/ceo/sarah-london/",
+    "companies": [
+      "CNC"
+    ],
+    "biography": true,
+    "wiki": "Sarah London",
+    "portrait": false
+  },
+  {
+    "name": "Jason P. Wells",
+    "url": "/ceo/jason-p-wells/",
+    "companies": [
+      "CNP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher D. Bohn",
+    "url": "/ceo/christopher-d-bohn/",
+    "companies": [
+      "CF"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Birgit Girshick",
+    "url": "/ceo/birgit-girshick/",
+    "companies": [
+      "CRL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Richard A. Wurster",
+    "url": "/ceo/richard-a-wurster/",
+    "companies": [
+      "SCHW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chris Winfrey",
+    "url": "/ceo/chris-winfrey/",
+    "companies": [
+      "CHTR"
+    ],
+    "biography": true,
+    "wiki": "Chris Winfrey",
+    "portrait": false
+  },
+  {
+    "name": "Mike Wirth",
+    "url": "/ceo/mike-wirth/",
+    "companies": [
+      "CVX"
+    ],
+    "biography": true,
+    "wiki": "Mike Wirth",
+    "portrait": false
+  },
+  {
+    "name": "Scott Boatwright",
+    "url": "/ceo/scott-boatwright/",
+    "companies": [
+      "CMG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Evan G. Greenberg",
+    "url": "/ceo/evan-g-greenberg/",
+    "companies": [
+      "CB"
+    ],
+    "biography": true,
+    "wiki": "Evan G. Greenberg",
+    "portrait": true
+  },
+  {
+    "name": "Richard Dierker",
+    "url": "/ceo/richard-dierker/",
+    "companies": [
+      "CHD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gary B. Smith",
+    "url": "/ceo/gary-b-smith/",
+    "companies": [
+      "CIEN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian C. Evanko",
+    "url": "/ceo/brian-c-evanko/",
+    "companies": [
+      "CI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stephen M. Spray",
+    "url": "/ceo/stephen-m-spray/",
+    "companies": [
+      "CINF"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Todd M. Schneider",
+    "url": "/ceo/todd-m-schneider/",
+    "companies": [
+      "CTAS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chuck Robbins",
+    "url": "/ceo/chuck-robbins/",
+    "companies": [
+      "CSCO"
+    ],
+    "biography": true,
+    "wiki": "Chuck Robbins",
+    "portrait": true
+  },
+  {
+    "name": "Jane Fraser",
+    "url": "/ceo/jane-fraser/",
+    "companies": [
+      "C"
+    ],
+    "biography": true,
+    "wiki": "Jane Fraser (businesswoman)",
+    "portrait": true
+  },
+  {
+    "name": "Bruce Van Saun",
+    "url": "/ceo/bruce-van-saun/",
+    "companies": [
+      "CFG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Linda Rendle",
+    "url": "/ceo/linda-rendle/",
+    "companies": [
+      "CLX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Terrence A. Duffy",
+    "url": "/ceo/terrence-a-duffy/",
+    "companies": [
+      "CME"
+    ],
+    "biography": true,
+    "wiki": "Terrence A. Duffy",
+    "portrait": true
+  },
+  {
+    "name": "Garrick Rochow",
+    "url": "/ceo/garrick-rochow/",
+    "companies": [
+      "CMS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Henrique Braun",
+    "url": "/ceo/henrique-braun/",
+    "companies": [
+      "KO"
+    ],
+    "biography": true,
+    "wiki": "Henrique Braun",
+    "portrait": false
+  },
+  {
+    "name": "Ravi Kumar S",
+    "url": "/ceo/ravi-kumar-s/",
+    "companies": [
+      "CTSH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James R. Anderson",
+    "url": "/ceo/james-r-anderson/",
+    "companies": [
+      "COHR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian Armstrong",
+    "url": "/ceo/brian-armstrong/",
+    "companies": [
+      "COIN"
+    ],
+    "biography": true,
+    "wiki": "Brian Armstrong (businessman)",
+    "portrait": true
+  },
+  {
+    "name": "Noel R. Wallace",
+    "url": "/ceo/noel-r-wallace/",
+    "companies": [
+      "CL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian L. Roberts",
+    "url": "/ceo/brian-l-roberts/",
+    "companies": [
+      "CMCSA"
+    ],
+    "biography": true,
+    "wiki": "Brian L. Roberts",
+    "portrait": true
+  },
+  {
+    "name": "Michael J. Cavanagh",
+    "url": "/ceo/michael-j-cavanagh/",
+    "companies": [
+      "CMCSA"
+    ],
+    "biography": true,
+    "wiki": "Michael J. Cavanagh",
+    "portrait": false
+  },
+  {
+    "name": "Brian E. Lane",
+    "url": "/ceo/brian-e-lane/",
+    "companies": [
+      "FIX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew M. O'Brien",
+    "url": "/ceo/andrew-m-o-brien/",
+    "companies": [
+      "COP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Timothy Cawley",
+    "url": "/ceo/timothy-cawley/",
+    "companies": [
+      "ED"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Nicholas I. Fink",
+    "url": "/ceo/nicholas-i-fink/",
+    "companies": [
+      "STZ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joseph Dominguez",
+    "url": "/ceo/joseph-dominguez/",
+    "companies": [
+      "CEG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Walt Rosebrough",
+    "url": "/ceo/walt-rosebrough/",
+    "companies": [
+      "COO"
+    ],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jay Adair",
+    "url": "/ceo/jay-adair/",
+    "companies": [
+      "CPRT"
+    ],
+    "biography": true,
+    "wiki": "Jay Adair",
+    "portrait": false
+  },
+  {
+    "name": "Wendell Weeks",
+    "url": "/ceo/wendell-weeks/",
+    "companies": [
+      "GLW"
+    ],
+    "biography": true,
+    "wiki": "Wendell Weeks",
+    "portrait": false
+  },
+  {
+    "name": "Ronald F. Clarke",
+    "url": "/ceo/ronald-f-clarke/",
+    "companies": [
+      "CPAY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew Florance",
+    "url": "/ceo/andrew-florance/",
+    "companies": [
+      "CSGP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ron Vachris",
+    "url": "/ceo/ron-vachris/",
+    "companies": [
+      "COST"
+    ],
+    "biography": true,
+    "wiki": "Ron Vachris",
+    "portrait": false
+  },
+  {
+    "name": "Jim Mintern",
+    "url": "/ceo/jim-mintern/",
+    "companies": [
+      "CRH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "George Kurtz",
+    "url": "/ceo/george-kurtz/",
+    "companies": [
+      "CRWD"
+    ],
+    "biography": true,
+    "wiki": "George Kurtz",
+    "portrait": true
+  },
+  {
+    "name": "Christian H. Hillabrant",
+    "url": "/ceo/christian-h-hillabrant/",
+    "companies": [
+      "CCI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Steve Angel",
+    "url": "/ceo/steve-angel/",
+    "companies": [
+      "CSX"
+    ],
+    "biography": true,
+    "wiki": "Steve Angel",
+    "portrait": true
+  },
+  {
+    "name": "Jennifer Rumsey",
+    "url": "/ceo/jennifer-rumsey/",
+    "companies": [
+      "CMI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "J. David Joyner",
+    "url": "/ceo/j-david-joyner/",
+    "companies": [
+      "CVS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Julie Sawyer Montgomery",
+    "url": "/ceo/julie-sawyer-montgomery/",
+    "companies": [
+      "DHR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ricardo Cardenas",
+    "url": "/ceo/ricardo-cardenas/",
+    "companies": [
+      "DRI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Olivier Pomel",
+    "url": "/ceo/olivier-pomel/",
+    "companies": [
+      "DDOG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Javier J. Rodriguez",
+    "url": "/ceo/javier-j-rodriguez/",
+    "companies": [
+      "DVA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stefano Caroti",
+    "url": "/ceo/stefano-caroti/",
+    "companies": [
+      "DECK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John C. May",
+    "url": "/ceo/john-c-may/",
+    "companies": [
+      "DE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael Dell",
+    "url": "/ceo/michael-dell/",
+    "companies": [
+      "DELL"
+    ],
+    "biography": true,
+    "wiki": "Michael Dell",
+    "portrait": true
+  },
+  {
+    "name": "Ed Bastian",
+    "url": "/ceo/ed-bastian/",
+    "companies": [
+      "DAL"
+    ],
+    "biography": true,
+    "wiki": "Ed Bastian",
+    "portrait": true
+  },
+  {
+    "name": "Clay M. Gaspar",
+    "url": "/ceo/clay-m-gaspar/",
+    "companies": [
+      "DVN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jacob S. Leach",
+    "url": "/ceo/jacob-s-leach/",
+    "companies": [
+      "DXCM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kaes Van't Hof",
+    "url": "/ceo/kaes-van-t-hof/",
+    "companies": [
+      "FANG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew P. Power",
+    "url": "/ceo/andrew-p-power/",
+    "companies": [
+      "DLR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Todd J. Vasos",
+    "url": "/ceo/todd-j-vasos/",
+    "companies": [
+      "DG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael C. Creedon, Jr.",
+    "url": "/ceo/michael-c-creedon-jr/",
+    "companies": [
+      "DLTR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert M. Blue",
+    "url": "/ceo/robert-m-blue/",
+    "companies": [
+      "D"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joseph H. Jordan",
+    "url": "/ceo/joseph-h-jordan/",
+    "companies": [
+      "DPZ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Tony Xu",
+    "url": "/ceo/tony-xu/",
+    "companies": [
+      "DASH"
+    ],
+    "biography": true,
+    "wiki": "Tony Xu",
+    "portrait": true
+  },
+  {
+    "name": "Richard J. Tobin",
+    "url": "/ceo/richard-j-tobin/",
+    "companies": [
+      "DOV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Karen S. Carter",
+    "url": "/ceo/karen-s-carter/",
+    "companies": [
+      "DOW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Paul J. Romanowski",
+    "url": "/ceo/paul-j-romanowski/",
+    "companies": [
+      "DHI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joi M. Harris",
+    "url": "/ceo/joi-m-harris/",
+    "companies": [
+      "DTE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Harry K. Sideris",
+    "url": "/ceo/harry-k-sideris/",
+    "companies": [
+      "DUK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lori D. Koch",
+    "url": "/ceo/lori-d-koch/",
+    "companies": [
+      "DD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Paulo Ruiz",
+    "url": "/ceo/paulo-ruiz/",
+    "companies": [
+      "ETN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jamie Iannone",
+    "url": "/ceo/jamie-iannone/",
+    "companies": [
+      "EBAY"
+    ],
+    "biography": true,
+    "wiki": "Jamie Iannone",
+    "portrait": true
+  },
+  {
+    "name": "Charlie Ergen",
+    "url": "/ceo/charlie-ergen/",
+    "companies": [
+      "ECHO"
+    ],
+    "biography": true,
+    "wiki": "Charlie Ergen",
+    "portrait": false
+  },
+  {
+    "name": "Christophe Beck",
+    "url": "/ceo/christophe-beck/",
+    "companies": [
+      "ECL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Pedro J. Pizarro",
+    "url": "/ceo/pedro-j-pizarro/",
+    "companies": [
+      "EIX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Bernard J. Zovighian",
+    "url": "/ceo/bernard-j-zovighian/",
+    "companies": [
+      "EW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gail Boudreaux",
+    "url": "/ceo/gail-boudreaux/",
+    "companies": [
+      "ELV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mr. Anthony J. Guzzi",
+    "url": "/ceo/mr-anthony-j-guzzi/",
+    "companies": [
+      "EME"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Surendralal (Lal) L. Karsanbhai",
+    "url": "/ceo/surendralal-lal-l-karsanbhai/",
+    "companies": [
+      "EMR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew S. Marsh",
+    "url": "/ceo/andrew-s-marsh/",
+    "companies": [
+      "ETR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ezra Y. Yacob",
+    "url": "/ceo/ezra-y-yacob/",
+    "companies": [
+      "EOG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Toby Z. Rice",
+    "url": "/ceo/toby-z-rice/",
+    "companies": [
+      "EQT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark Begor",
+    "url": "/ceo/mark-begor/",
+    "companies": [
+      "EFX"
+    ],
+    "biography": true,
+    "wiki": "Mark Begor",
+    "portrait": false
+  },
+  {
+    "name": "Adaire Fox-Martin",
+    "url": "/ceo/adaire-fox-martin/",
+    "companies": [
+      "EQIX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian W. Bolash",
+    "url": "/ceo/brian-w-bolash/",
+    "companies": [
+      "ERIE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Angela L. Kleiman",
+    "url": "/ceo/angela-l-kleiman/",
+    "companies": [
+      "ESS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "St\u00e9phane de La Faverie",
+    "url": "/ceo/stephane-de-la-faverie/",
+    "companies": [
+      "EL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jim Williamson",
+    "url": "/ceo/jim-williamson/",
+    "companies": [
+      "EG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David A. Campbell",
+    "url": "/ceo/david-a-campbell/",
+    "companies": [
+      "EVRG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Charles Giancarlo",
+    "url": "/ceo/charles-giancarlo/",
+    "companies": [
+      "P"
+    ],
+    "biography": true,
+    "wiki": "Charles Giancarlo",
+    "portrait": true
+  },
+  {
+    "name": "Joseph R. Nolan, Jr.",
+    "url": "/ceo/joseph-r-nolan-jr/",
+    "companies": [
+      "ES"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Calvin Butler",
+    "url": "/ceo/calvin-butler/",
+    "companies": [
+      "EXC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Daniel E. Brown",
+    "url": "/ceo/daniel-e-brown/",
+    "companies": [
+      "EXE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ariane Gorin",
+    "url": "/ceo/ariane-gorin/",
+    "companies": [
+      "EXPE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Daniel R. Wall",
+    "url": "/ceo/daniel-r-wall/",
+    "companies": [
+      "EXPD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joseph D. Margolis",
+    "url": "/ceo/joseph-d-margolis/",
+    "companies": [
+      "EXR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Darren Woods",
+    "url": "/ceo/darren-woods/",
+    "companies": [
+      "XOM"
+    ],
+    "biography": true,
+    "wiki": "Darren Woods",
+    "portrait": true
+  },
+  {
+    "name": "Francois Locoh-Donou",
+    "url": "/ceo/francois-locoh-donou/",
+    "companies": [
+      "FFIV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Sanoke Viswanathan",
+    "url": "/ceo/sanoke-viswanathan/",
+    "companies": [
+      "FDS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "William J. Lansing",
+    "url": "/ceo/william-j-lansing/",
+    "companies": [
+      "FICO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jeffery M. Watts",
+    "url": "/ceo/jeffery-m-watts/",
+    "companies": [
+      "FAST"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Donald C. Wood",
+    "url": "/ceo/donald-c-wood/",
+    "companies": [
+      "FRT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Raj Subramaniam",
+    "url": "/ceo/raj-subramaniam/",
+    "companies": [
+      "FDX"
+    ],
+    "biography": true,
+    "wiki": "Raj Subramaniam",
+    "portrait": true
+  },
+  {
+    "name": "John A. Smith",
+    "url": "/ceo/john-a-smith/",
+    "companies": [
+      "FDXF"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kevin Murphy",
+    "url": "/ceo/kevin-murphy/",
+    "companies": [
+      "FERG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stephanie L. Ferris",
+    "url": "/ceo/stephanie-l-ferris/",
+    "companies": [
+      "FIS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Timothy N. Spence",
+    "url": "/ceo/timothy-n-spence/",
+    "companies": [
+      "FITB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark R. Widmar",
+    "url": "/ceo/mark-r-widmar/",
+    "companies": [
+      "FSLR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian X. Tierney",
+    "url": "/ceo/brian-x-tierney/",
+    "companies": [
+      "FE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Takis Georgakopoulos",
+    "url": "/ceo/takis-georgakopoulos/",
+    "companies": [
+      "FISV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Revathi Advaithi",
+    "url": "/ceo/revathi-advaithi/",
+    "companies": [
+      "FLEX"
+    ],
+    "biography": true,
+    "wiki": "Revathi Advaithi",
+    "portrait": true
+  },
+  {
+    "name": "James D. Farley, Jr.",
+    "url": "/ceo/james-d-farley-jr/",
+    "companies": [
+      "F"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ken Xie",
+    "url": "/ceo/ken-xie/",
+    "companies": [
+      "FTNT"
+    ],
+    "biography": true,
+    "wiki": "Ken Xie",
+    "portrait": true
+  },
+  {
+    "name": "Olumide Soroye",
+    "url": "/ceo/olumide-soroye/",
+    "companies": [
+      "FTV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lachlan Murdoch",
+    "url": "/ceo/lachlan-murdoch/",
+    "companies": [
+      "FOXA",
+      "FOX"
+    ],
+    "biography": true,
+    "wiki": "Lachlan Murdoch",
+    "portrait": true
+  },
+  {
+    "name": "Jennifer M. Johnson",
+    "url": "/ceo/jennifer-m-johnson/",
+    "companies": [
+      "BEN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kathleen L. Quirk",
+    "url": "/ceo/kathleen-l-quirk/",
+    "companies": [
+      "FCX"
+    ],
+    "biography": true,
+    "wiki": "Kathleen L. Quirk",
+    "portrait": false
+  },
+  {
+    "name": "Clifton A. Pemble",
+    "url": "/ceo/clifton-a-pemble/",
+    "companies": [
+      "GRMN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Eugene A. Hall",
+    "url": "/ceo/eugene-a-hall/",
+    "companies": [
+      "IT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Larry Culp",
+    "url": "/ceo/larry-culp/",
+    "companies": [
+      "GE"
+    ],
+    "biography": true,
+    "wiki": "Larry Culp",
+    "portrait": true
+  },
+  {
+    "name": "Peter J. Arduini",
+    "url": "/ceo/peter-j-arduini/",
+    "companies": [
+      "GEHC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Scott Strazik",
+    "url": "/ceo/scott-strazik/",
+    "companies": [
+      "GEV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Vincent Pilette",
+    "url": "/ceo/vincent-pilette/",
+    "companies": [
+      "GEN"
+    ],
+    "biography": true,
+    "wiki": "Vincent Pilette",
+    "portrait": true
+  },
+  {
+    "name": "Aaron Jagdfeld",
+    "url": "/ceo/aaron-jagdfeld/",
+    "companies": [
+      "GNRC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Phebe Novakovic",
+    "url": "/ceo/phebe-novakovic/",
+    "companies": [
+      "GD"
+    ],
+    "biography": true,
+    "wiki": "Phebe Novakovic",
+    "portrait": false
+  },
+  {
+    "name": "Jeff Harmening",
+    "url": "/ceo/jeff-harmening/",
+    "companies": [
+      "GIS"
+    ],
+    "biography": true,
+    "wiki": "Jeff Harmening",
+    "portrait": false
+  },
+  {
+    "name": "Mary Barra",
+    "url": "/ceo/mary-barra/",
+    "companies": [
+      "GM"
+    ],
+    "biography": true,
+    "wiki": "Mary Barra",
+    "portrait": true
+  },
+  {
+    "name": "William P. Stengel, II",
+    "url": "/ceo/william-p-stengel-ii/",
+    "companies": [
+      "GPC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Daniel P. O'Day",
+    "url": "/ceo/daniel-p-o-day/",
+    "companies": [
+      "GILD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Cameron M. Bready",
+    "url": "/ceo/cameron-m-bready/",
+    "companies": [
+      "GPN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "J. Matthew Darden",
+    "url": "/ceo/j-matthew-darden/",
+    "companies": [
+      "GL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Frank M. Svoboda",
+    "url": "/ceo/frank-m-svoboda/",
+    "companies": [
+      "GL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Aman Bhutani",
+    "url": "/ceo/aman-bhutani/",
+    "companies": [
+      "GDDY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David M. Solomon",
+    "url": "/ceo/david-m-solomon/",
+    "companies": [
+      "GS"
+    ],
+    "biography": true,
+    "wiki": "David M. Solomon",
+    "portrait": true
+  },
+  {
+    "name": "Jeffrey A. Miller",
+    "url": "/ceo/jeffrey-a-miller/",
+    "companies": [
+      "HAL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher J. Swift",
+    "url": "/ceo/christopher-j-swift/",
+    "companies": [
+      "HIG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chris Cocks",
+    "url": "/ceo/chris-cocks/",
+    "companies": [
+      "HAS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Samuel N. Hazen",
+    "url": "/ceo/samuel-n-hazen/",
+    "companies": [
+      "HCA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Scott M. Brinker",
+    "url": "/ceo/scott-m-brinker/",
+    "companies": [
+      "DOC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Frederick Lowery",
+    "url": "/ceo/frederick-lowery/",
+    "companies": [
+      "HSIC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kirk Tanner",
+    "url": "/ceo/kirk-tanner/",
+    "companies": [
+      "HSY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Antonio Neri",
+    "url": "/ceo/antonio-neri/",
+    "companies": [
+      "HPE"
+    ],
+    "biography": true,
+    "wiki": "Antonio Neri (businessman)",
+    "portrait": true
+  },
+  {
+    "name": "Christopher J. Nassetta",
+    "url": "/ceo/christopher-j-nassetta/",
+    "companies": [
+      "HLT"
+    ],
+    "biography": true,
+    "wiki": "Christopher J. Nassetta",
+    "portrait": true
+  },
+  {
+    "name": "Richard V. McPhail",
+    "url": "/ceo/richard-v-mcphail/",
+    "companies": [
+      "HD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James Currier",
+    "url": "/ceo/james-currier/",
+    "companies": [
+      "HONA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Vimal Kapur",
+    "url": "/ceo/vimal-kapur/",
+    "companies": [
+      "HON"
+    ],
+    "biography": true,
+    "wiki": "Vimal Kapur",
+    "portrait": true
+  },
+  {
+    "name": "John F. Ghingo",
+    "url": "/ceo/john-f-ghingo/",
+    "companies": [
+      "HRL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James F. Risoleo",
+    "url": "/ceo/james-f-risoleo/",
+    "companies": [
+      "HST"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John C. Plant",
+    "url": "/ceo/john-c-plant/",
+    "companies": [
+      "HWM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Bruce D. Broussard",
+    "url": "/ceo/bruce-d-broussard/",
+    "companies": [
+      "HPQ"
+    ],
+    "biography": true,
+    "wiki": "Bruce D. Broussard",
+    "portrait": true
+  },
+  {
+    "name": "Gerben W. Bakker",
+    "url": "/ceo/gerben-w-bakker/",
+    "companies": [
+      "HUBB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jim Rechtin",
+    "url": "/ceo/jim-rechtin/",
+    "companies": [
+      "HUM"
+    ],
+    "biography": true,
+    "wiki": "Jim Rechtin",
+    "portrait": true
+  },
+  {
+    "name": "Stephen D. Steinour",
+    "url": "/ceo/stephen-d-steinour/",
+    "companies": [
+      "HBAN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher D. Kastner",
+    "url": "/ceo/christopher-d-kastner/",
+    "companies": [
+      "HII"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Arvind Krishna",
+    "url": "/ceo/arvind-krishna/",
+    "companies": [
+      "IBM"
+    ],
+    "biography": true,
+    "wiki": "Arvind Krishna",
+    "portrait": true
+  },
+  {
+    "name": "Eric D. Ashleman",
+    "url": "/ceo/eric-d-ashleman/",
+    "companies": [
+      "IEX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael (Mike) G. Erickson, PhD",
+    "url": "/ceo/michael-mike-g-erickson-phd/",
+    "companies": [
+      "IDXX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher A. O'Herlihy",
+    "url": "/ceo/christopher-a-o-herlihy/",
+    "companies": [
+      "ITW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jacob Thaysen",
+    "url": "/ceo/jacob-thaysen/",
+    "companies": [
+      "ILMN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "William J. Meury",
+    "url": "/ceo/william-j-meury/",
+    "companies": [
+      "INCY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Vicente Reynal",
+    "url": "/ceo/vicente-reynal/",
+    "companies": [
+      "IR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ashley McEvoy",
+    "url": "/ceo/ashley-mcevoy/",
+    "companies": [
+      "PODD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lip-Bu Tan",
+    "url": "/ceo/lip-bu-tan/",
+    "companies": [
+      "INTC"
+    ],
+    "biography": true,
+    "wiki": "Lip-Bu Tan",
+    "portrait": true
+  },
+  {
+    "name": "Milan Galik",
+    "url": "/ceo/milan-galik/",
+    "companies": [
+      "IBKR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jeffrey Sprecher",
+    "url": "/ceo/jeffrey-sprecher/",
+    "companies": [
+      "ICE"
+    ],
+    "biography": true,
+    "wiki": "Jeffrey Sprecher",
+    "portrait": true
+  },
+  {
+    "name": "Jon Erik Fyrwald",
+    "url": "/ceo/jon-erik-fyrwald/",
+    "companies": [
+      "IFF"
+    ],
+    "biography": true,
+    "wiki": "Jon Erik Fyrwald",
+    "portrait": true
+  },
+  {
+    "name": "Andrew K. Silvernail",
+    "url": "/ceo/andrew-k-silvernail/",
+    "companies": [
+      "IP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Sasan Goodarzi",
+    "url": "/ceo/sasan-goodarzi/",
+    "companies": [
+      "INTU"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David J. Rosa",
+    "url": "/ceo/david-j-rosa/",
+    "companies": [
+      "ISRG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew R. Schlossberg",
+    "url": "/ceo/andrew-r-schlossberg/",
+    "companies": [
+      "IVZ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Dallas B. Tanner",
+    "url": "/ceo/dallas-b-tanner/",
+    "companies": [
+      "INVH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ari Bousbib",
+    "url": "/ceo/ari-bousbib/",
+    "companies": [
+      "IQV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "William L. Meaney",
+    "url": "/ceo/william-l-meaney/",
+    "companies": [
+      "IRM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Shelley Simpson",
+    "url": "/ceo/shelley-simpson/",
+    "companies": [
+      "JBHT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael Dastoor",
+    "url": "/ceo/michael-dastoor/",
+    "companies": [
+      "JBL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gregory R. Adelson",
+    "url": "/ceo/gregory-r-adelson/",
+    "companies": [
+      "JKHY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Bob Pragada",
+    "url": "/ceo/bob-pragada/",
+    "companies": [
+      "J"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joaqu\u00edn Duato",
+    "url": "/ceo/joaquin-duato/",
+    "companies": [
+      "JNJ"
+    ],
+    "biography": true,
+    "wiki": "Joaqu\u00edn Duato",
+    "portrait": true
+  },
+  {
+    "name": "Joakim Weidemanis",
+    "url": "/ceo/joakim-weidemanis/",
+    "companies": [
+      "JCI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jamie Dimon",
+    "url": "/ceo/jamie-dimon/",
+    "companies": [
+      "JPM"
+    ],
+    "biography": true,
+    "wiki": "Jamie Dimon",
+    "portrait": false
+  },
+  {
+    "name": "Timothy Cofer",
+    "url": "/ceo/timothy-cofer/",
+    "companies": [
+      "KDP"
+    ],
+    "biography": true,
+    "wiki": "Timothy Cofer",
+    "portrait": false
+  },
+  {
+    "name": "Christopher M. Gorman",
+    "url": "/ceo/christopher-m-gorman/",
+    "companies": [
+      "KEY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Satish Dhanasekaran",
+    "url": "/ceo/satish-dhanasekaran/",
+    "companies": [
+      "KEYS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael D. Hsu",
+    "url": "/ceo/michael-d-hsu/",
+    "companies": [
+      "KMB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Conor C. Flynn",
+    "url": "/ceo/conor-c-flynn/",
+    "companies": [
+      "KIM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kim Dang",
+    "url": "/ceo/kim-dang/",
+    "companies": [
+      "KMI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Joseph Bae",
+    "url": "/ceo/joseph-bae/",
+    "companies": [
+      "KKR"
+    ],
+    "biography": true,
+    "wiki": "Joseph Bae",
+    "portrait": false
+  },
+  {
+    "name": "Scott Nuttall",
+    "url": "/ceo/scott-nuttall/",
+    "companies": [
+      "KKR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Richard P. Wallace",
+    "url": "/ceo/richard-p-wallace/",
+    "companies": [
+      "KLAC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Steve Cahillane",
+    "url": "/ceo/steve-cahillane/",
+    "companies": [
+      "KHC"
+    ],
+    "biography": true,
+    "wiki": "Steve Cahillane",
+    "portrait": true
+  },
+  {
+    "name": "Greg Foran",
+    "url": "/ceo/greg-foran/",
+    "companies": [
+      "KR"
+    ],
+    "biography": true,
+    "wiki": "Greg Foran",
+    "portrait": true
+  },
+  {
+    "name": "Sam Mehta",
+    "url": "/ceo/sam-mehta/",
+    "companies": [
+      "LHX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Adam H. Schechter",
+    "url": "/ceo/adam-h-schechter/",
+    "companies": [
+      "LH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Timothy M. Archer",
+    "url": "/ceo/timothy-m-archer/",
+    "companies": [
+      "LRCX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Patrick Dumont",
+    "url": "/ceo/patrick-dumont/",
+    "companies": [
+      "LVS"
+    ],
+    "biography": true,
+    "wiki": "Patrick Dumont",
+    "portrait": false
+  },
+  {
+    "name": "Thomas A. Bell",
+    "url": "/ceo/thomas-a-bell/",
+    "companies": [
+      "LDOS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stuart Miller",
+    "url": "/ceo/stuart-miller/",
+    "companies": [
+      "LEN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Alok Maskara",
+    "url": "/ceo/alok-maskara/",
+    "companies": [
+      "LII"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David A. Ricks",
+    "url": "/ceo/david-a-ricks/",
+    "companies": [
+      "LLY"
+    ],
+    "biography": true,
+    "wiki": "David A. Ricks",
+    "portrait": true
+  },
+  {
+    "name": "Sanjiv Lamba",
+    "url": "/ceo/sanjiv-lamba/",
+    "companies": [
+      "LIN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael Rapino",
+    "url": "/ceo/michael-rapino/",
+    "companies": [
+      "LYV"
+    ],
+    "biography": true,
+    "wiki": "Michael Rapino",
+    "portrait": false
+  },
+  {
+    "name": "James Taiclet",
+    "url": "/ceo/james-taiclet/",
+    "companies": [
+      "LMT"
+    ],
+    "biography": true,
+    "wiki": "James Taiclet",
+    "portrait": true
+  },
+  {
+    "name": "Benjamin J. Tisch",
+    "url": "/ceo/benjamin-j-tisch/",
+    "companies": [
+      "L"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Marvin R. Ellison",
+    "url": "/ceo/marvin-r-ellison/",
+    "companies": [
+      "LOW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Heidi O\u2019Neill",
+    "url": "/ceo/heidi-oneill/",
+    "companies": [
+      "LULU"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael Hurlston",
+    "url": "/ceo/michael-hurlston/",
+    "companies": [
+      "LITE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Peter Vanacker",
+    "url": "/ceo/peter-vanacker/",
+    "companies": [
+      "LYB"
+    ],
+    "biography": true,
+    "wiki": "Peter Vanacker",
+    "portrait": false
+  },
+  {
+    "name": "Ren\u00e9 F. Jones",
+    "url": "/ceo/rene-f-jones/",
+    "companies": [
+      "MTB"
+    ],
+    "biography": true,
+    "wiki": "Ren\u00e9 F. Jones",
+    "portrait": false
+  },
+  {
+    "name": "Maryann T. Mannen",
+    "url": "/ceo/maryann-t-mannen/",
+    "companies": [
+      "MPC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Anthony \"Tony\" Capuano",
+    "url": "/ceo/anthony-tony-capuano/",
+    "companies": [
+      "MAR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John Q. Doyle",
+    "url": "/ceo/john-q-doyle/",
+    "companies": [
+      "MRSH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "C. Howard Nye",
+    "url": "/ceo/c-howard-nye/",
+    "companies": [
+      "MLM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Matthew J. Murphy",
+    "url": "/ceo/matthew-j-murphy/",
+    "companies": [
+      "MRVL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jonathon J. Nudi",
+    "url": "/ceo/jonathon-j-nudi/",
+    "companies": [
+      "MAS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael Miebach",
+    "url": "/ceo/michael-miebach/",
+    "companies": [
+      "MA"
+    ],
+    "biography": true,
+    "wiki": "Michael Miebach",
+    "portrait": true
+  },
+  {
+    "name": "Brendan M. Foley",
+    "url": "/ceo/brendan-m-foley/",
+    "companies": [
+      "MKC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chris Kempczinski",
+    "url": "/ceo/chris-kempczinski/",
+    "companies": [
+      "MCD"
+    ],
+    "biography": true,
+    "wiki": "Chris Kempczinski",
+    "portrait": true
+  },
+  {
+    "name": "Brian S. Tyler",
+    "url": "/ceo/brian-s-tyler/",
+    "companies": [
+      "MCK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Geoffrey S. Martha",
+    "url": "/ceo/geoffrey-s-martha/",
+    "companies": [
+      "MDT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert M. Davis",
+    "url": "/ceo/robert-m-davis/",
+    "companies": [
+      "MRK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark Zuckerberg",
+    "url": "/ceo/mark-zuckerberg/",
+    "companies": [
+      "META"
+    ],
+    "biography": true,
+    "wiki": "Mark Zuckerberg",
+    "portrait": true
+  },
+  {
+    "name": "Michel A. Khalaf",
+    "url": "/ceo/michel-a-khalaf/",
+    "companies": [
+      "MET"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Patrick Kaltenbach",
+    "url": "/ceo/patrick-kaltenbach/",
+    "companies": [
+      "MTD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "William Hornbuckle",
+    "url": "/ceo/william-hornbuckle/",
+    "companies": [
+      "MGM"
+    ],
+    "biography": true,
+    "wiki": "William Hornbuckle",
+    "portrait": false
+  },
+  {
+    "name": "Steve Sanghi",
+    "url": "/ceo/steve-sanghi/",
+    "companies": [
+      "MCHP"
+    ],
+    "biography": true,
+    "wiki": "Steve Sanghi",
+    "portrait": false
+  },
+  {
+    "name": "Sanjay Mehrotra",
+    "url": "/ceo/sanjay-mehrotra/",
+    "companies": [
+      "MU"
+    ],
+    "biography": true,
+    "wiki": "Sanjay Mehrotra",
+    "portrait": true
+  },
+  {
+    "name": "Satya Nadella",
+    "url": "/ceo/satya-nadella/",
+    "companies": [
+      "MSFT"
+    ],
+    "biography": true,
+    "wiki": "Satya Nadella",
+    "portrait": true
+  },
+  {
+    "name": "A. Bradley Hill",
+    "url": "/ceo/a-bradley-hill/",
+    "companies": [
+      "MAA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "St\u00e9phane Bancel",
+    "url": "/ceo/stephane-bancel/",
+    "companies": [
+      "MRNA"
+    ],
+    "biography": true,
+    "wiki": "St\u00e9phane Bancel",
+    "portrait": true
+  },
+  {
+    "name": "Dirk Van de Put",
+    "url": "/ceo/dirk-van-de-put/",
+    "companies": [
+      "MDLZ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael R. Hsing",
+    "url": "/ceo/michael-r-hsing/",
+    "companies": [
+      "MPWR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Hilton Schlosberg",
+    "url": "/ceo/hilton-schlosberg/",
+    "companies": [
+      "MNST"
+    ],
+    "biography": true,
+    "wiki": "Hilton Schlosberg",
+    "portrait": false
+  },
+  {
+    "name": "Robert Fauber",
+    "url": "/ceo/robert-fauber/",
+    "companies": [
+      "MCO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ted Pick",
+    "url": "/ceo/ted-pick/",
+    "companies": [
+      "MS"
+    ],
+    "biography": true,
+    "wiki": "Ted Pick",
+    "portrait": false
+  },
+  {
+    "name": "Bruce M. Bodine",
+    "url": "/ceo/bruce-m-bodine/",
+    "companies": [
+      "MOS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "GREGORY Q. BROWN",
+    "url": "/ceo/gregory-q-brown/",
+    "companies": [
+      "MSI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Henry A. Fernandez",
+    "url": "/ceo/henry-a-fernandez/",
+    "companies": [
+      "MSCI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Adena T. Friedman",
+    "url": "/ceo/adena-t-friedman/",
+    "companies": [
+      "NDAQ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "George Kurian",
+    "url": "/ceo/george-kurian/",
+    "companies": [
+      "NTAP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ted Sarandos",
+    "url": "/ceo/ted-sarandos/",
+    "companies": [
+      "NFLX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Greg Peters",
+    "url": "/ceo/greg-peters/",
+    "companies": [
+      "NFLX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Natascha Viljoen",
+    "url": "/ceo/natascha-viljoen/",
+    "companies": [
+      "NEM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert J. Thomson",
+    "url": "/ceo/robert-j-thomson/",
+    "companies": [
+      "NWSA",
+      "NWS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John W. Ketchum",
+    "url": "/ceo/john-w-ketchum/",
+    "companies": [
+      "NEE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Elliott Hill",
+    "url": "/ceo/elliott-hill/",
+    "companies": [
+      "NKE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lloyd Yates",
+    "url": "/ceo/lloyd-yates/",
+    "companies": [
+      "NI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Sundaram Nagarajan",
+    "url": "/ceo/sundaram-nagarajan/",
+    "companies": [
+      "NDSN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark R. George",
+    "url": "/ceo/mark-r-george/",
+    "companies": [
+      "NSC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael G. O'Grady",
+    "url": "/ceo/michael-g-o-grady/",
+    "companies": [
+      "NTRS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kathy Warden",
+    "url": "/ceo/kathy-warden/",
+    "companies": [
+      "NOC"
+    ],
+    "biography": true,
+    "wiki": "Kathy Warden",
+    "portrait": true
+  },
+  {
+    "name": "John Chidsey",
+    "url": "/ceo/john-chidsey/",
+    "companies": [
+      "NCLH"
+    ],
+    "biography": true,
+    "wiki": "John Chidsey",
+    "portrait": false
+  },
+  {
+    "name": "Robert Gaudette",
+    "url": "/ceo/robert-gaudette/",
+    "companies": [
+      "NRG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Leon Topalian",
+    "url": "/ceo/leon-topalian/",
+    "companies": [
+      "NUE"
+    ],
+    "biography": true,
+    "wiki": "Leon Topalian",
+    "portrait": false
+  },
+  {
+    "name": "Jensen Huang",
+    "url": "/ceo/jensen-huang/",
+    "companies": [
+      "NVDA"
+    ],
+    "biography": true,
+    "wiki": "Jensen Huang",
+    "portrait": true
+  },
+  {
+    "name": "Eugene J. Bredow",
+    "url": "/ceo/eugene-j-bredow/",
+    "companies": [
+      "NVR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Rafael Sotomayor",
+    "url": "/ceo/rafael-sotomayor/",
+    "companies": [
+      "NXPI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brad Beckham",
+    "url": "/ceo/brad-beckham/",
+    "companies": [
+      "ORLY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Richard A. Jackson",
+    "url": "/ceo/richard-a-jackson/",
+    "companies": [
+      "OXY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Todd McKinnon",
+    "url": "/ceo/todd-mckinnon/",
+    "companies": [
+      "OKTA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kevin M. Freeman",
+    "url": "/ceo/kevin-m-freeman/",
+    "companies": [
+      "ODFL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John D. Wren",
+    "url": "/ceo/john-d-wren/",
+    "companies": [
+      "OMC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Hassane El-Khoury",
+    "url": "/ceo/hassane-el-khoury/",
+    "companies": [
+      "ON"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Pierce H. Norton II",
+    "url": "/ceo/pierce-h-norton-ii/",
+    "companies": [
+      "OKE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Clayton Magouyrk",
+    "url": "/ceo/clayton-magouyrk/",
+    "companies": [
+      "ORCL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael Sicilia",
+    "url": "/ceo/michael-sicilia/",
+    "companies": [
+      "ORCL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Judith F. Marks",
+    "url": "/ceo/judith-f-marks/",
+    "companies": [
+      "OTIS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "R. Preston Feight",
+    "url": "/ceo/r-preston-feight/",
+    "companies": [
+      "PCAR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark W. Kowlzan",
+    "url": "/ceo/mark-w-kowlzan/",
+    "companies": [
+      "PKG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Alex Karp",
+    "url": "/ceo/alex-karp/",
+    "companies": [
+      "PLTR"
+    ],
+    "biography": true,
+    "wiki": "Alex Karp",
+    "portrait": true
+  },
+  {
+    "name": "Nikesh Arora",
+    "url": "/ceo/nikesh-arora/",
+    "companies": [
+      "PANW"
+    ],
+    "biography": true,
+    "wiki": "Nikesh Arora",
+    "portrait": true
+  },
+  {
+    "name": "Jennifer A. Parmentier",
+    "url": "/ceo/jennifer-a-parmentier/",
+    "companies": [
+      "PH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John B. Gibson, Jr.",
+    "url": "/ceo/john-b-gibson-jr/",
+    "companies": [
+      "PAYX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Enrique Lores",
+    "url": "/ceo/enrique-lores/",
+    "companies": [
+      "PYPL"
+    ],
+    "biography": true,
+    "wiki": "Enrique Lores",
+    "portrait": true
+  },
+  {
+    "name": "John L. Stauch",
+    "url": "/ceo/john-l-stauch/",
+    "companies": [
+      "PNR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ram\u00f3n Laguarta",
+    "url": "/ceo/ramon-laguarta/",
+    "companies": [
+      "PEP"
+    ],
+    "biography": true,
+    "wiki": "Ram\u00f3n Laguarta",
+    "portrait": true
+  },
+  {
+    "name": "Albert Bourla",
+    "url": "/ceo/albert-bourla/",
+    "companies": [
+      "PFE"
+    ],
+    "biography": true,
+    "wiki": "Albert Bourla",
+    "portrait": true
+  },
+  {
+    "name": "Patti Poppe",
+    "url": "/ceo/patti-poppe/",
+    "companies": [
+      "PCG"
+    ],
+    "biography": true,
+    "wiki": "Patti Poppe",
+    "portrait": false
+  },
+  {
+    "name": "Jacek Olczak",
+    "url": "/ceo/jacek-olczak/",
+    "companies": [
+      "PM"
+    ],
+    "biography": true,
+    "wiki": "Jacek Olczak",
+    "portrait": true
+  },
+  {
+    "name": "Mark Lashier",
+    "url": "/ceo/mark-lashier/",
+    "companies": [
+      "PSX"
+    ],
+    "biography": true,
+    "wiki": "Mark Lashier",
+    "portrait": false
+  },
+  {
+    "name": "Theodore N. Geisler",
+    "url": "/ceo/theodore-n-geisler/",
+    "companies": [
+      "PNW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Bill Demchak",
+    "url": "/ceo/bill-demchak/",
+    "companies": [
+      "PNC"
+    ],
+    "biography": true,
+    "wiki": "Bill Demchak",
+    "portrait": false
+  },
+  {
+    "name": "Timothy M. Knavish",
+    "url": "/ceo/timothy-m-knavish/",
+    "companies": [
+      "PPG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Vincent Sorgi",
+    "url": "/ceo/vincent-sorgi/",
+    "companies": [
+      "PPL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Deanna D. Strable-Soethout",
+    "url": "/ceo/deanna-d-strable-soethout/",
+    "companies": [
+      "PFG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Shailesh Jejurikar",
+    "url": "/ceo/shailesh-jejurikar/",
+    "companies": [
+      "PG"
+    ],
+    "biography": true,
+    "wiki": "Shailesh Jejurikar",
+    "portrait": false
+  },
+  {
+    "name": "Susan Patricia (Tricia) Griffith",
+    "url": "/ceo/susan-patricia-tricia-griffith/",
+    "companies": [
+      "PGR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Daniel S. Letter",
+    "url": "/ceo/daniel-s-letter/",
+    "companies": [
+      "PLD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Andrew F. Sullivan",
+    "url": "/ceo/andrew-f-sullivan/",
+    "companies": [
+      "PRU"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Neil Barua",
+    "url": "/ceo/neil-barua/",
+    "companies": [
+      "PTC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ralph A. LaRossa",
+    "url": "/ceo/ralph-a-larossa/",
+    "companies": [
+      "PEG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "H. Thomas Boyle",
+    "url": "/ceo/h-thomas-boyle/",
+    "companies": [
+      "PSA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ryan R. Marshall",
+    "url": "/ceo/ryan-r-marshall/",
+    "companies": [
+      "PHM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jon Kemp",
+    "url": "/ceo/jon-kemp/",
+    "companies": [
+      "Q"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Cristiano Amon",
+    "url": "/ceo/cristiano-amon/",
+    "companies": [
+      "QCOM"
+    ],
+    "biography": true,
+    "wiki": "Cristiano Amon",
+    "portrait": true
+  },
+  {
+    "name": "Earl C. (Duke) Austin, Jr.",
+    "url": "/ceo/earl-c-duke-austin-jr/",
+    "companies": [
+      "PWR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James E. Davis",
+    "url": "/ceo/james-e-davis/",
+    "companies": [
+      "DGX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Patrice Louvet",
+    "url": "/ceo/patrice-louvet/",
+    "companies": [
+      "RL"
+    ],
+    "biography": true,
+    "wiki": "Patrice Louvet",
+    "portrait": true
+  },
+  {
+    "name": "Paul M. Shoukry",
+    "url": "/ceo/paul-m-shoukry/",
+    "companies": [
+      "RJF"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Steven Huffman",
+    "url": "/ceo/steven-huffman/",
+    "companies": [
+      "RDDT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Sumit Roy",
+    "url": "/ceo/sumit-roy/",
+    "companies": [
+      "O"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lisa Palmer",
+    "url": "/ceo/lisa-palmer/",
+    "companies": [
+      "REG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Leonard Schleifer, M.D., Ph.D.",
+    "url": "/ceo/leonard-schleifer-m-d-ph-d/",
+    "companies": [
+      "REGN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John M. Turner, Jr.",
+    "url": "/ceo/john-m-turner-jr/",
+    "companies": [
+      "RF"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jon Vander Ark",
+    "url": "/ceo/jon-vander-ark/",
+    "companies": [
+      "RSG"
+    ],
+    "biography": true,
+    "wiki": "Jon Vander Ark",
+    "portrait": false
+  },
+  {
+    "name": "Michael Farrell",
+    "url": "/ceo/michael-farrell/",
+    "companies": [
+      "RMD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Prahlad Singh",
+    "url": "/ceo/prahlad-singh/",
+    "companies": [
+      "RVTY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Vlad Tenev",
+    "url": "/ceo/vlad-tenev/",
+    "companies": [
+      "HOOD"
+    ],
+    "biography": true,
+    "wiki": "Vlad Tenev",
+    "portrait": true
+  },
+  {
+    "name": "Blake D. Moret",
+    "url": "/ceo/blake-d-moret/",
+    "companies": [
+      "ROK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jerry E. Gahlhoff, Jr.",
+    "url": "/ceo/jerry-e-gahlhoff-jr/",
+    "companies": [
+      "ROL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "L. Neil Hunn",
+    "url": "/ceo/l-neil-hunn/",
+    "companies": [
+      "ROP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James G. Conroy",
+    "url": "/ceo/james-g-conroy/",
+    "companies": [
+      "ROST"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jason T. Liberty",
+    "url": "/ceo/jason-t-liberty/",
+    "companies": [
+      "RCL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher T. Calio",
+    "url": "/ceo/christopher-t-calio/",
+    "companies": [
+      "RTX"
+    ],
+    "biography": true,
+    "wiki": "Christopher T. Calio",
+    "portrait": false
+  },
+  {
+    "name": "Martina Cheung",
+    "url": "/ceo/martina-cheung/",
+    "companies": [
+      "SPGI"
+    ],
+    "biography": true,
+    "wiki": "Martina Cheung",
+    "portrait": true
+  },
+  {
+    "name": "Marc Benioff",
+    "url": "/ceo/marc-benioff/",
+    "companies": [
+      "CRM"
+    ],
+    "biography": true,
+    "wiki": "Marc Benioff",
+    "portrait": true
+  },
+  {
+    "name": "David V. Goeckeler",
+    "url": "/ceo/david-v-goeckeler/",
+    "companies": [
+      "SNDK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brendan Cavanagh",
+    "url": "/ceo/brendan-cavanagh/",
+    "companies": [
+      "SBAC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Olivier Le Peuch",
+    "url": "/ceo/olivier-le-peuch/",
+    "companies": [
+      "SLB"
+    ],
+    "biography": true,
+    "wiki": "Olivier Le Peuch",
+    "portrait": false
+  },
+  {
+    "name": "William D. Mosley",
+    "url": "/ceo/william-d-mosley/",
+    "companies": [
+      "STX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jeffrey W. Martin",
+    "url": "/ceo/jeffrey-w-martin/",
+    "companies": [
+      "SRE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Bill McDermott",
+    "url": "/ceo/bill-mcdermott/",
+    "companies": [
+      "NOW"
+    ],
+    "biography": true,
+    "wiki": "Bill McDermott",
+    "portrait": true
+  },
+  {
+    "name": "Heidi G. Petz",
+    "url": "/ceo/heidi-g-petz/",
+    "companies": [
+      "SHW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Eli Simon",
+    "url": "/ceo/eli-simon/",
+    "companies": [
+      "SPG"
+    ],
+    "biography": true,
+    "wiki": "Eli Simon",
+    "portrait": false
+  },
+  {
+    "name": "David Ellison",
+    "url": "/ceo/david-ellison/",
+    "companies": [
+      "SKYD"
+    ],
+    "biography": true,
+    "wiki": "David Ellison",
+    "portrait": false
+  },
+  {
+    "name": "Ynon Kreiz",
+    "url": "/ceo/ynon-kreiz/",
+    "companies": [
+      "SKYD"
+    ],
+    "biography": true,
+    "wiki": "Ynon Kreiz",
+    "portrait": true
+  },
+  {
+    "name": "Philip G. Brace",
+    "url": "/ceo/philip-g-brace/",
+    "companies": [
+      "SWKS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark Smucker",
+    "url": "/ceo/mark-smucker/",
+    "companies": [
+      "SJM"
+    ],
+    "biography": true,
+    "wiki": "Mark Smucker",
+    "portrait": true
+  },
+  {
+    "name": "Tony Smurfit",
+    "url": "/ceo/tony-smurfit/",
+    "companies": [
+      "SW"
+    ],
+    "biography": true,
+    "wiki": "Tony Smurfit",
+    "portrait": true
+  },
+  {
+    "name": "Nicholas T. Pinchuk",
+    "url": "/ceo/nicholas-t-pinchuk/",
+    "companies": [
+      "SNA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Bryan Hanson",
+    "url": "/ceo/bryan-hanson/",
+    "companies": [
+      "SOLV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher C. Womack",
+    "url": "/ceo/christopher-c-womack/",
+    "companies": [
+      "SO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert E. Jordan",
+    "url": "/ceo/robert-e-jordan/",
+    "companies": [
+      "LUV"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher J. Nelson",
+    "url": "/ceo/christopher-j-nelson/",
+    "companies": [
+      "SWK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Brian Niccol",
+    "url": "/ceo/brian-niccol/",
+    "companies": [
+      "SBUX"
+    ],
+    "biography": true,
+    "wiki": "Brian Niccol",
+    "portrait": true
+  },
+  {
+    "name": "Ronald P. O'Hanley",
+    "url": "/ceo/ronald-p-o-hanley/",
+    "companies": [
+      "STT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark D. Millett",
+    "url": "/ceo/mark-d-millett/",
+    "companies": [
+      "STLD"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Daniel A. Carestio",
+    "url": "/ceo/daniel-a-carestio/",
+    "companies": [
+      "STE"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kevin A. Lobo",
+    "url": "/ceo/kevin-a-lobo/",
+    "companies": [
+      "SYK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Charles Liang",
+    "url": "/ceo/charles-liang/",
+    "companies": [
+      "SMCI"
+    ],
+    "biography": true,
+    "wiki": "Charles Liang",
+    "portrait": false
+  },
+  {
+    "name": "Brian Doubles",
+    "url": "/ceo/brian-doubles/",
+    "companies": [
+      "SYF"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Sassine Ghazi",
+    "url": "/ceo/sassine-ghazi/",
+    "companies": [
+      "SNPS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kevin P. Hourican",
+    "url": "/ceo/kevin-p-hourican/",
+    "companies": [
+      "SYY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Srini Gopalan",
+    "url": "/ceo/srini-gopalan/",
+    "companies": [
+      "TMUS"
+    ],
+    "biography": true,
+    "wiki": "Srini Gopalan",
+    "portrait": false
+  },
+  {
+    "name": "Robert W. Sharps",
+    "url": "/ceo/robert-w-sharps/",
+    "companies": [
+      "TROW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Strauss Zelnick",
+    "url": "/ceo/strauss-zelnick/",
+    "companies": [
+      "TTWO"
+    ],
+    "biography": true,
+    "wiki": "Strauss Zelnick",
+    "portrait": true
+  },
+  {
+    "name": "Joanne Crevoiserat",
+    "url": "/ceo/joanne-crevoiserat/",
+    "companies": [
+      "TPR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Matthew J. Meloy",
+    "url": "/ceo/matthew-j-meloy/",
+    "companies": [
+      "TRGP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael J. Fiddelke",
+    "url": "/ceo/michael-j-fiddelke/",
+    "companies": [
+      "TGT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Terrence Curtin",
+    "url": "/ceo/terrence-curtin/",
+    "companies": [
+      "TEL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "George C. Bobb III",
+    "url": "/ceo/george-c-bobb-iii/",
+    "companies": [
+      "TDY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gregory S. Smith",
+    "url": "/ceo/gregory-s-smith/",
+    "companies": [
+      "TER"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Elon Musk",
+    "url": "/ceo/elon-musk/",
+    "companies": [
+      "TSLA"
+    ],
+    "biography": true,
+    "wiki": "Elon Musk",
+    "portrait": true
+  },
+  {
+    "name": "Haviv Ilan",
+    "url": "/ceo/haviv-ilan/",
+    "companies": [
+      "TXN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Tyler Glover",
+    "url": "/ceo/tyler-glover/",
+    "companies": [
+      "TPL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Lisa M. Atherton",
+    "url": "/ceo/lisa-m-atherton/",
+    "companies": [
+      "TXT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Marc N. Casper",
+    "url": "/ceo/marc-n-casper/",
+    "companies": [
+      "TMO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ernie Herrman",
+    "url": "/ceo/ernie-herrman/",
+    "companies": [
+      "TJX"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ari Emanuel",
+    "url": "/ceo/ari-emanuel/",
+    "companies": [
+      "TKO"
+    ],
+    "biography": true,
+    "wiki": "Ari Emanuel",
+    "portrait": true
+  },
+  {
+    "name": "Harry A. Lawton III",
+    "url": "/ceo/harry-a-lawton-iii/",
+    "companies": [
+      "TSCO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David S. Regnery",
+    "url": "/ceo/david-s-regnery/",
+    "companies": [
+      "TT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael J. Lisman",
+    "url": "/ceo/michael-j-lisman/",
+    "companies": [
+      "TDG"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Alan D. Schnitzer",
+    "url": "/ceo/alan-d-schnitzer/",
+    "companies": [
+      "TRV"
+    ],
+    "biography": true,
+    "wiki": "Alan D. Schnitzer",
+    "portrait": true
+  },
+  {
+    "name": "Robert Painter",
+    "url": "/ceo/robert-painter/",
+    "companies": [
+      "TRMB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michael P. Lyons",
+    "url": "/ceo/michael-p-lyons/",
+    "companies": [
+      "TFC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Khozema Shipchandler",
+    "url": "/ceo/khozema-shipchandler/",
+    "companies": [
+      "TWLO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "H. Lynn Moore Jr.",
+    "url": "/ceo/h-lynn-moore-jr/",
+    "companies": [
+      "TYL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jeffrey K. Schomburger",
+    "url": "/ceo/jeffrey-k-schomburger/",
+    "companies": [
+      "TSN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Gunjan Kedia",
+    "url": "/ceo/gunjan-kedia/",
+    "companies": [
+      "USB"
+    ],
+    "biography": true,
+    "wiki": "Gunjan Kedia",
+    "portrait": false
+  },
+  {
+    "name": "Dara Khosrowshahi",
+    "url": "/ceo/dara-khosrowshahi/",
+    "companies": [
+      "UBER"
+    ],
+    "biography": true,
+    "wiki": "Dara Khosrowshahi",
+    "portrait": true
+  },
+  {
+    "name": "Thomas W. Toomey",
+    "url": "/ceo/thomas-w-toomey/",
+    "companies": [
+      "UDR"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kecia Steelman",
+    "url": "/ceo/kecia-steelman/",
+    "companies": [
+      "ULTA"
+    ],
+    "biography": true,
+    "wiki": "Kecia Steelman",
+    "portrait": true
+  },
+  {
+    "name": "V. James Vena",
+    "url": "/ceo/v-james-vena/",
+    "companies": [
+      "UNP"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Scott Kirby",
+    "url": "/ceo/scott-kirby/",
+    "companies": [
+      "UAL"
+    ],
+    "biography": true,
+    "wiki": "Scott Kirby",
+    "portrait": true
+  },
+  {
+    "name": "Carol Tom\u00e9",
+    "url": "/ceo/carol-tome/",
+    "companies": [
+      "UPS"
+    ],
+    "biography": true,
+    "wiki": "Carol Tom\u00e9",
+    "portrait": false
+  },
+  {
+    "name": "Matthew J. Flannery",
+    "url": "/ceo/matthew-j-flannery/",
+    "companies": [
+      "URI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Stephen J. Hemsley",
+    "url": "/ceo/stephen-j-hemsley/",
+    "companies": [
+      "UNH"
+    ],
+    "biography": true,
+    "wiki": "Stephen J. Hemsley",
+    "portrait": true
+  },
+  {
+    "name": "Marc D. Miller",
+    "url": "/ceo/marc-d-miller/",
+    "companies": [
+      "UHS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "R. Lane Riggs",
+    "url": "/ceo/r-lane-riggs/",
+    "companies": [
+      "VLO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Peter Gassner",
+    "url": "/ceo/peter-gassner/",
+    "companies": [
+      "VEEV"
+    ],
+    "biography": true,
+    "wiki": "Peter Gassner",
+    "portrait": false
+  },
+  {
+    "name": "Debra Cafaro",
+    "url": "/ceo/debra-cafaro/",
+    "companies": [
+      "VTR"
+    ],
+    "biography": true,
+    "wiki": "Debra Cafaro",
+    "portrait": false
+  },
+  {
+    "name": "Jennifer L. Honeycutt",
+    "url": "/ceo/jennifer-l-honeycutt/",
+    "companies": [
+      "VLTO"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "James Bidzos",
+    "url": "/ceo/james-bidzos/",
+    "companies": [
+      "VRSN"
+    ],
+    "biography": true,
+    "wiki": "James Bidzos",
+    "portrait": false
+  },
+  {
+    "name": "Lee M. Shavel",
+    "url": "/ceo/lee-m-shavel/",
+    "companies": [
+      "VRSK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Daniel H. Schulman",
+    "url": "/ceo/daniel-h-schulman/",
+    "companies": [
+      "VZ"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Reshma Kewalramani",
+    "url": "/ceo/reshma-kewalramani/",
+    "companies": [
+      "VRTX"
+    ],
+    "biography": true,
+    "wiki": "Reshma Kewalramani",
+    "portrait": true
+  },
+  {
+    "name": "Giordano Albertazzi",
+    "url": "/ceo/giordano-albertazzi/",
+    "companies": [
+      "VRT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Scott A. Smith",
+    "url": "/ceo/scott-a-smith/",
+    "companies": [
+      "VTRS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Edward B. Pitoniak",
+    "url": "/ceo/edward-b-pitoniak/",
+    "companies": [
+      "VICI"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ryan McInerney",
+    "url": "/ceo/ryan-mcinerney/",
+    "companies": [
+      "V"
+    ],
+    "biography": true,
+    "wiki": "Ryan McInerney",
+    "portrait": true
+  },
+  {
+    "name": "James A. Burke",
+    "url": "/ceo/james-a-burke/",
+    "companies": [
+      "VST"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Benjamin W. Schall",
+    "url": "/ceo/benjamin-w-schall/",
+    "companies": [
+      "VMRK"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ronnie A. Pruitt",
+    "url": "/ceo/ronnie-a-pruitt/",
+    "companies": [
+      "VMC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chuck Magro",
+    "url": "/ceo/chuck-magro/",
+    "companies": [
+      "VYLR"
+    ],
+    "biography": true,
+    "wiki": "Chuck Magro",
+    "portrait": false
+  },
+  {
+    "name": "W. Robert Berkley, Jr.",
+    "url": "/ceo/w-robert-berkley-jr/",
+    "companies": [
+      "WRB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Donald G. Macpherson",
+    "url": "/ceo/donald-g-macpherson/",
+    "companies": [
+      "GWW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Rafael O. Santana",
+    "url": "/ceo/rafael-o-santana/",
+    "companies": [
+      "WAB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "John Furner",
+    "url": "/ceo/john-furner/",
+    "companies": [
+      "WMT"
+    ],
+    "biography": true,
+    "wiki": "John Furner",
+    "portrait": true
+  },
+  {
+    "name": "Josh D'Amaro",
+    "url": "/ceo/josh-d-amaro/",
+    "companies": [
+      "DIS"
+    ],
+    "biography": true,
+    "wiki": "Josh D'Amaro",
+    "portrait": true
+  },
+  {
+    "name": "James C. Fish, Jr.",
+    "url": "/ceo/james-c-fish-jr/",
+    "companies": [
+      "WM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Dr. Udit Batra",
+    "url": "/ceo/dr-udit-batra/",
+    "companies": [
+      "WAT"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Scott J. Lauber",
+    "url": "/ceo/scott-j-lauber/",
+    "companies": [
+      "WEC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Charles Scharf",
+    "url": "/ceo/charles-scharf/",
+    "companies": [
+      "WFC"
+    ],
+    "biography": true,
+    "wiki": "Charles Scharf",
+    "portrait": true
+  },
+  {
+    "name": "Shankh Mitra",
+    "url": "/ceo/shankh-mitra/",
+    "companies": [
+      "WELL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Michel Lagarde",
+    "url": "/ceo/michel-lagarde/",
+    "companies": [
+      "WST"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Irving Tan",
+    "url": "/ceo/irving-tan/",
+    "companies": [
+      "WDC"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Devin W. Stockfish",
+    "url": "/ceo/devin-w-stockfish/",
+    "companies": [
+      "WY"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Laura J. Alber",
+    "url": "/ceo/laura-j-alber/",
+    "companies": [
+      "WSM"
+    ],
+    "biography": true,
+    "wiki": "Laura J. Alber",
+    "portrait": true
+  },
+  {
+    "name": "Chad J. Zamarin",
+    "url": "/ceo/chad-j-zamarin/",
+    "companies": [
+      "WMB"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Carl Hess",
+    "url": "/ceo/carl-hess/",
+    "companies": [
+      "WTW"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Aneel Bhusri",
+    "url": "/ceo/aneel-bhusri/",
+    "companies": [
+      "WDAY"
+    ],
+    "biography": true,
+    "wiki": "Aneel Bhusri",
+    "portrait": true
+  },
+  {
+    "name": "Craig Billings",
+    "url": "/ceo/craig-billings/",
+    "companies": [
+      "WYNN"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Robert Frenzel",
+    "url": "/ceo/robert-frenzel/",
+    "companies": [
+      "XEL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Matthew F. Pine",
+    "url": "/ceo/matthew-f-pine/",
+    "companies": [
+      "XYL"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Christopher Turner",
+    "url": "/ceo/christopher-turner/",
+    "companies": [
+      "YUM"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "William Burns",
+    "url": "/ceo/william-burns/",
+    "companies": [
+      "ZBRA"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Ivan Tornos",
+    "url": "/ceo/ivan-tornos/",
+    "companies": [
+      "ZBH"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Kristin Peck",
+    "url": "/ceo/kristin-peck/",
+    "companies": [
+      "ZTS"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Jeff Bezos",
+    "url": "/ceo/jeff-bezos/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Jeff Bezos",
+    "portrait": true
+  },
+  {
+    "name": "Larry Page",
+    "url": "/ceo/larry-page/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Larry Page",
+    "portrait": true
+  },
+  {
+    "name": "Sergey Brin",
+    "url": "/ceo/sergey-brin/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Sergey Brin",
+    "portrait": true
+  },
+  {
+    "name": "Amancio Ortega",
+    "url": "/ceo/amancio-ortega/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Amancio Ortega",
+    "portrait": true
+  },
+  {
+    "name": "Rob Walton",
+    "url": "/ceo/rob-walton/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Rob Walton",
+    "portrait": true
+  },
+  {
+    "name": "Jim Walton",
+    "url": "/ceo/jim-walton/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Jim Walton",
+    "portrait": true
+  },
+  {
+    "name": "Steve Ballmer",
+    "url": "/ceo/steve-ballmer/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Steve Ballmer",
+    "portrait": true
+  },
+  {
+    "name": "Alice Walton",
+    "url": "/ceo/alice-walton/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Alice Walton",
+    "portrait": true
+  },
+  {
+    "name": "Larry Ellison",
+    "url": "/ceo/larry-ellison/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Larry Ellison",
+    "portrait": true
+  },
+  {
+    "name": "Carlos Slim",
+    "url": "/ceo/carlos-slim/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Carlos Slim",
+    "portrait": true
+  },
+  {
+    "name": "Bill Gates",
+    "url": "/ceo/bill-gates/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Bill Gates",
+    "portrait": true
+  },
+  {
+    "name": "Bernard Arnault",
+    "url": "/ceo/bernard-arnault/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Bernard Arnault",
+    "portrait": true
+  },
+  {
+    "name": "Changpeng Zhao",
+    "url": "/ceo/changpeng-zhao/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Changpeng Zhao",
+    "portrait": true
+  },
+  {
+    "name": "Fran\u00e7oise Bettencourt Meyers",
+    "url": "/ceo/francoise-bettencourt-meyers/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Fran\u00e7oise Bettencourt Meyers",
+    "portrait": false
+  },
+  {
+    "name": "Michael Bloomberg",
+    "url": "/ceo/michael-bloomberg/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Michael Bloomberg",
+    "portrait": true
+  },
+  {
+    "name": "Mukesh Ambani",
+    "url": "/ceo/mukesh-ambani/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Mukesh Ambani",
+    "portrait": true
+  },
+  {
+    "name": "Giancarlo Devasini",
+    "url": "/ceo/giancarlo-devasini/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Giancarlo Devasini",
+    "portrait": false
+  },
+  {
+    "name": "Thomas Peterffy",
+    "url": "/ceo/thomas-peterffy/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Thomas Peterffy",
+    "portrait": false
+  },
+  {
+    "name": "Julia Koch",
+    "url": "/ceo/julia-koch/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Julia Koch",
+    "portrait": true
+  },
+  {
+    "name": "Zhang Yiming",
+    "url": "/ceo/zhang-yiming/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Zhang Yiming",
+    "portrait": true
+  },
+  {
+    "name": "Gautam Adani",
+    "url": "/ceo/gautam-adani/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Gautam Adani",
+    "portrait": true
+  },
+  {
+    "name": "Jeff Yass",
+    "url": "/ceo/jeff-yass/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Jeff Yass",
+    "portrait": false
+  },
+  {
+    "name": "Charles Koch",
+    "url": "/ceo/charles-koch/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Charles Koch",
+    "portrait": true
+  },
+  {
+    "name": "Tadashi Yanai",
+    "url": "/ceo/tadashi-yanai/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Tadashi Yanai",
+    "portrait": false
+  },
+  {
+    "name": "Zhong Shanshan",
+    "url": "/ceo/zhong-shanshan/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Zhong Shanshan",
+    "portrait": false
+  },
+  {
+    "name": "Dieter Schwarz",
+    "url": "/ceo/dieter-schwarz/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Dieter Schwarz",
+    "portrait": false
+  },
+  {
+    "name": "Liang Wenfeng",
+    "url": "/ceo/liang-wenfeng/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Liang Wenfeng",
+    "portrait": true
+  },
+  {
+    "name": "Ken Griffin",
+    "url": "/ceo/ken-griffin/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Ken Griffin",
+    "portrait": true
+  },
+  {
+    "name": "Germ\u00e1n Larrea Mota-Velasco",
+    "url": "/ceo/german-larrea-mota-velasco/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Germ\u00e1n Larrea Mota-Velasco",
+    "portrait": false
+  },
+  {
+    "name": "Aliko Dangote",
+    "url": "/ceo/aliko-dangote/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Aliko Dangote",
+    "portrait": true
+  },
+  {
+    "name": "Eric Schmidt",
+    "url": "/ceo/eric-schmidt/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Eric Schmidt",
+    "portrait": true
+  },
+  {
+    "name": "Jacqueline Mars",
+    "url": "/ceo/jacqueline-mars/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Jacqueline Mars",
+    "portrait": false
+  },
+  {
+    "name": "John Mars",
+    "url": "/ceo/john-mars/",
+    "companies": [],
+    "biography": true,
+    "wiki": "John Mars",
+    "portrait": false
+  },
+  {
+    "name": "Lukas Walton",
+    "url": "/ceo/lukas-walton/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Lukas Walton",
+    "portrait": false
+  },
+  {
+    "name": "Li Ka-shing",
+    "url": "/ceo/li-ka-shing/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Li Ka-shing",
+    "portrait": true
+  },
+  {
+    "name": "Gianluigi Aponte",
+    "url": "/ceo/gianluigi-aponte/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Gianluigi Aponte",
+    "portrait": true
+  },
+  {
+    "name": "Rafaela Aponte-Diamant",
+    "url": "/ceo/rafaela-aponte-diamant/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Rafaela Aponte-Diamant",
+    "portrait": false
+  },
+  {
+    "name": "Giovanni Ferrero",
+    "url": "/ceo/giovanni-ferrero/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Giovanni Ferrero",
+    "portrait": false
+  },
+  {
+    "name": "Mark Mateschitz",
+    "url": "/ceo/mark-mateschitz/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Mark Mateschitz",
+    "portrait": false
+  },
+  {
+    "name": "Abigail Johnson",
+    "url": "/ceo/abigail-johnson/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Abigail Johnson",
+    "portrait": true
+  },
+  {
+    "name": "Savitri Jindal",
+    "url": "/ceo/savitri-jindal/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Savitri Jindal",
+    "portrait": false
+  },
+  {
+    "name": "He Xiangjian",
+    "url": "/ceo/he-xiangjian/",
+    "companies": [],
+    "biography": true,
+    "wiki": "He Xiangjian",
+    "portrait": false
+  },
+  {
+    "name": "Masayoshi Son",
+    "url": "/ceo/masayoshi-son/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Masayoshi Son",
+    "portrait": true
+  },
+  {
+    "name": "Alain Wertheimer",
+    "url": "/ceo/alain-wertheimer/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Alain Wertheimer",
+    "portrait": false
+  },
+  {
+    "name": "G\u00e9rard Wertheimer",
+    "url": "/ceo/gerard-wertheimer/",
+    "companies": [],
+    "biography": true,
+    "wiki": "G\u00e9rard Wertheimer",
+    "portrait": false
+  },
+  {
+    "name": "Andrea Pignataro",
+    "url": "/ceo/andrea-pignataro/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Andrea Pignataro",
+    "portrait": false
+  },
+  {
+    "name": "Iris Fontbona",
+    "url": "/ceo/iris-fontbona/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Iris Fontbona",
+    "portrait": false
+  },
+  {
+    "name": "Thomas F. Frist Jr.",
+    "url": "/ceo/thomas-f-frist-jr/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Thomas F. Frist Jr.",
+    "portrait": true
+  },
+  {
+    "name": "Pony Ma",
+    "url": "/ceo/pony-ma/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Pony Ma",
+    "portrait": true
+  },
+  {
+    "name": "Andy Bechtolsheim",
+    "url": "/ceo/andy-bechtolsheim/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Andy Bechtolsheim",
+    "portrait": true
+  },
+  {
+    "name": "Jean-Louis van der Velde",
+    "url": "/ceo/jean-louis-van-der-velde/",
+    "companies": [],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Paolo Ardoino",
+    "url": "/ceo/paolo-ardoino/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Paolo Ardoino",
+    "portrait": true
+  },
+  {
+    "name": "Alexei Mordashov",
+    "url": "/ceo/alexei-mordashov/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Alexei Mordashov",
+    "portrait": true
+  },
+  {
+    "name": "Ph\u1ea1m Nh\u1eadt V\u01b0\u1ee3ng",
+    "url": "/ceo/pham-nhat-vuong/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Ph\u1ea1m Nh\u1eadt V\u01b0\u1ee3ng",
+    "portrait": true
+  },
+  {
+    "name": "Marilyn Simons",
+    "url": "/ceo/marilyn-simons/",
+    "companies": [],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Eduardo Saverin",
+    "url": "/ceo/eduardo-saverin/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Eduardo Saverin",
+    "portrait": true
+  },
+  {
+    "name": "Ding Lei",
+    "url": "/ceo/ding-lei/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Ding Lei",
+    "portrait": false
+  },
+  {
+    "name": "Len Blavatnik",
+    "url": "/ceo/len-blavatnik/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Len Blavatnik",
+    "portrait": true
+  },
+  {
+    "name": "Robin Zeng",
+    "url": "/ceo/robin-zeng/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Robin Zeng",
+    "portrait": true
+  },
+  {
+    "name": "Idan Ofer",
+    "url": "/ceo/idan-ofer/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Idan Ofer",
+    "portrait": true
+  },
+  {
+    "name": "Melinda French Gates",
+    "url": "/ceo/melinda-french-gates/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Melinda French Gates",
+    "portrait": false
+  },
+  {
+    "name": "Peter Thiel",
+    "url": "/ceo/peter-thiel/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Peter Thiel",
+    "portrait": true
+  },
+  {
+    "name": "Shiv Nadar",
+    "url": "/ceo/shiv-nadar/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Shiv Nadar",
+    "portrait": true
+  },
+  {
+    "name": "Eyal Ofer",
+    "url": "/ceo/eyal-ofer/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Eyal Ofer",
+    "portrait": true
+  },
+  {
+    "name": "Elaine Tettemer Marshall",
+    "url": "/ceo/elaine-tettemer-marshall/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Elaine Tettemer Marshall",
+    "portrait": false
+  },
+  {
+    "name": "Cyrus S. Poonawalla",
+    "url": "/ceo/cyrus-s-poonawalla/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Cyrus S. Poonawalla",
+    "portrait": false
+  },
+  {
+    "name": "Colin Huang",
+    "url": "/ceo/colin-huang/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Colin Huang",
+    "portrait": false
+  },
+  {
+    "name": "Miriam Adelson",
+    "url": "/ceo/miriam-adelson/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Miriam Adelson",
+    "portrait": true
+  },
+  {
+    "name": "Lakshmi Mittal",
+    "url": "/ceo/lakshmi-mittal/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Lakshmi Mittal",
+    "portrait": true
+  },
+  {
+    "name": "Vladimir Potanin",
+    "url": "/ceo/vladimir-potanin/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Vladimir Potanin",
+    "portrait": true
+  },
+  {
+    "name": "Henry Samueli",
+    "url": "/ceo/henry-samueli/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Henry Samueli",
+    "portrait": true
+  },
+  {
+    "name": "Robert Pera",
+    "url": "/ceo/robert-pera/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Robert Pera",
+    "portrait": false
+  },
+  {
+    "name": "Vagit Alekperov",
+    "url": "/ceo/vagit-alekperov/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Vagit Alekperov",
+    "portrait": true
+  },
+  {
+    "name": "Lyndal Stephens Greth",
+    "url": "/ceo/lyndal-stephens-greth/",
+    "companies": [],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David Tepper",
+    "url": "/ceo/david-tepper/",
+    "companies": [],
+    "biography": true,
+    "wiki": "David Tepper",
+    "portrait": true
+  },
+  {
+    "name": "Leonid Mikhelson",
+    "url": "/ceo/leonid-mikhelson/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Leonid Mikhelson",
+    "portrait": true
+  },
+  {
+    "name": "Tom Brown",
+    "url": "/ceo/tom-brown/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Tom Brown (AI)",
+    "portrait": false
+  },
+  {
+    "name": "Reinhold W\u00fcrth",
+    "url": "/ceo/reinhold-wurth/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Reinhold W\u00fcrth",
+    "portrait": true
+  },
+  {
+    "name": "Sam McCandlish",
+    "url": "/ceo/sam-mccandlish/",
+    "companies": [],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Chris Olah",
+    "url": "/ceo/chris-olah/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Chris Olah",
+    "portrait": false
+  },
+  {
+    "name": "Jared Kaplan",
+    "url": "/ceo/jared-kaplan/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Jared Kaplan",
+    "portrait": true
+  },
+  {
+    "name": "Jack Clark",
+    "url": "/ceo/jack-clark/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Jack Clark (AI)",
+    "portrait": false
+  },
+  {
+    "name": "Daniela Amodei",
+    "url": "/ceo/daniela-amodei/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Daniela Amodei",
+    "portrait": false
+  },
+  {
+    "name": "Dario Amodei",
+    "url": "/ceo/dario-amodei/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Dario Amodei",
+    "portrait": true
+  },
+  {
+    "name": "MacKenzie Scott",
+    "url": "/ceo/mackenzie-scott/",
+    "companies": [],
+    "biography": true,
+    "wiki": "MacKenzie Scott",
+    "portrait": false
+  },
+  {
+    "name": "Dilip Shanghvi",
+    "url": "/ceo/dilip-shanghvi/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Dilip Shanghvi",
+    "portrait": false
+  },
+  {
+    "name": "Stan Kroenke",
+    "url": "/ceo/stan-kroenke/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Stan Kroenke",
+    "portrait": true
+  },
+  {
+    "name": "Israel Englander",
+    "url": "/ceo/israel-englander/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Israel Englander",
+    "portrait": true
+  },
+  {
+    "name": "Lee Jae-yong",
+    "url": "/ceo/lee-jae-yong/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Lee Jae-yong",
+    "portrait": true
+  },
+  {
+    "name": "Chen Tianshi",
+    "url": "/ceo/chen-tianshi/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Chen Tianshi",
+    "portrait": false
+  },
+  {
+    "name": "Steve Cohen",
+    "url": "/ceo/steve-cohen/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Steve Cohen (businessman)",
+    "portrait": true
+  },
+  {
+    "name": "Rupert Murdoch",
+    "url": "/ceo/rupert-murdoch/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Rupert Murdoch",
+    "portrait": true
+  },
+  {
+    "name": "Vinod Adani",
+    "url": "/ceo/vinod-adani/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Vinod Adani",
+    "portrait": false
+  },
+  {
+    "name": "John Tu",
+    "url": "/ceo/john-tu/",
+    "companies": [],
+    "biography": true,
+    "wiki": "John Tu",
+    "portrait": false
+  },
+  {
+    "name": "Suleyman Kerimov",
+    "url": "/ceo/suleyman-kerimov/",
+    "companies": [],
+    "biography": true,
+    "wiki": "Suleyman Kerimov",
+    "portrait": true
+  },
+  {
+    "name": "Greg Abel",
+    "url": "/ceo/greg-abel/",
+    "companies": [
+      "BRK.B"
+    ],
+    "biography": true,
+    "wiki": "Greg Abel",
+    "portrait": true
+  },
+  {
+    "name": "Lawson Whiting",
+    "url": "/ceo/lawson-whiting/",
+    "companies": [
+      "BF.B"
+    ],
+    "biography": false,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Varun Krishna",
+    "url": "/ceo/varun-krishna/",
+    "companies": [
+      "RKT"
+    ],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "Mark Barrocas",
+    "url": "/ceo/mark-barrocas/",
+    "companies": [
+      "SN"
+    ],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  }
+]

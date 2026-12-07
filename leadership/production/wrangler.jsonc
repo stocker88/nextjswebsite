@@ -1,0 +1,16 @@
+{
+ "name":"stockstobuynow-leadership",
+ "account_id":"4e00a3eed53a095fe547ea7a997ebc51",
+ "compatibility_date":"2026-12-01",
+ "main":"worker.mjs",
+ "workers_dev":false,
+ "preview_urls":false,
+ "assets":{"directory":"./public","binding":"ASSETS","run_worker_first":true,"html_handling":"auto-trailing-slash","not_found_handling":"none"},
+ "routes":[
+  {"pattern":"www.stockstobuynow.ai/ceo","zone_name":"stockstobuynow.ai"},
+  {"pattern":"www.stockstobuynow.ai/ceo/*","zone_name":"stockstobuynow.ai"},
+  {"pattern":"www.stockstobuynow.ai/richest-people","zone_name":"stockstobuynow.ai"},
+  {"pattern":"www.stockstobuynow.ai/richest-people/*","zone_name":"stockstobuynow.ai"},
+  {"pattern":"www.stockstobuynow.ai/_leadership-assets/*","zone_name":"stockstobuynow.ai"}
+ ]
+}

@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-filter]').forEach(i=>i.addEventListener('input',()=>{const q=i.value.toLowerCase().trim();document.querySelectorAll(i.dataset.filter).forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q))}));

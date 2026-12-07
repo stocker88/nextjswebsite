@@ -1,0 +1,902 @@
+[
+  {
+    "rank": 1,
+    "name": "Elon Musk",
+    "wealthSource": "Tesla, SpaceX",
+    "worth": "$826.4B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/elon-musk"
+  },
+  {
+    "rank": 2,
+    "name": "Jeff Bezos",
+    "wealthSource": "Amazon",
+    "worth": "$373.7B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jeff-bezos"
+  },
+  {
+    "rank": 3,
+    "name": "Larry Page",
+    "wealthSource": "Google",
+    "worth": "$238.4B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/larry-page"
+  },
+  {
+    "rank": 4,
+    "name": "Mark Zuckerberg",
+    "wealthSource": "Facebook",
+    "worth": "$223.2B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/mark-zuckerberg"
+  },
+  {
+    "rank": 5,
+    "name": "Sergey Brin",
+    "wealthSource": "Google",
+    "worth": "$219.5B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/sergey-brin"
+  },
+  {
+    "rank": 6,
+    "name": "Michael Dell",
+    "wealthSource": "Dell Technologies",
+    "worth": "$191.7B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/michael-dell"
+  },
+  {
+    "rank": 7,
+    "name": "Amancio Ortega",
+    "wealthSource": "Zara",
+    "worth": "$149B",
+    "country": "Spain",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/amancio-ortega"
+  },
+  {
+    "rank": 8,
+    "name": "Rob Walton & family",
+    "wealthSource": "Walmart",
+    "worth": "$148.5B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/rob-walton"
+  },
+  {
+    "rank": 9,
+    "name": "Jim Walton & family",
+    "wealthSource": "Walmart",
+    "worth": "$145.2B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jim-walton"
+  },
+  {
+    "rank": 10,
+    "name": "Steve Ballmer",
+    "wealthSource": "Microsoft",
+    "worth": "$144.3B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/steve-ballmer"
+  },
+  {
+    "rank": 11,
+    "name": "Alice Walton",
+    "wealthSource": "Walmart",
+    "worth": "$134.7B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/alice-walton"
+  },
+  {
+    "rank": 12,
+    "name": "Larry Ellison",
+    "wealthSource": "Oracle",
+    "worth": "$129.7B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/larry-ellison"
+  },
+  {
+    "rank": 13,
+    "name": "Carlos Slim Helu & family",
+    "wealthSource": "Telecom",
+    "worth": "$121.5B",
+    "country": "Mexico",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/carlos-slim-helu"
+  },
+  {
+    "rank": 14,
+    "name": "Bill Gates",
+    "wealthSource": "Microsoft",
+    "worth": "$119.4B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/bill-gates"
+  },
+  {
+    "rank": 15,
+    "name": "Bernard Arnault & family",
+    "wealthSource": "LVMH",
+    "worth": "$117.2B",
+    "country": "France",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/bernard-arnault"
+  },
+  {
+    "rank": 16,
+    "name": "Changpeng Zhao",
+    "wealthSource": "Cryptocurrency exchange",
+    "worth": "$114.6B",
+    "country": "Canada",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/changpeng-zhao"
+  },
+  {
+    "rank": 17,
+    "name": "Jensen Huang",
+    "wealthSource": "Nvidia",
+    "worth": "$113.3B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jensen-huang"
+  },
+  {
+    "rank": 18,
+    "name": "Francoise Bettencourt Meyers & family",
+    "wealthSource": "L'Or\u00e9al",
+    "worth": "$105.5B",
+    "country": "France",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/francoise-bettencourt-meyers"
+  },
+  {
+    "rank": 19,
+    "name": "Michael Bloomberg",
+    "wealthSource": "Bloomberg LP",
+    "worth": "$94.92B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/michael-bloomberg"
+  },
+  {
+    "rank": 20,
+    "name": "Mukesh Ambani",
+    "wealthSource": "Diversified",
+    "worth": "$93.12B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/mukesh-ambani"
+  },
+  {
+    "rank": 21,
+    "name": "Giancarlo Devasini",
+    "wealthSource": "Cryptocurrency",
+    "worth": "$89.3B",
+    "country": "Italy",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/giancarlo-devasini"
+  },
+  {
+    "rank": 22,
+    "name": "Thomas Peterffy",
+    "wealthSource": "Discount brokerage",
+    "worth": "$88.79B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/thomas-peterffy"
+  },
+  {
+    "rank": 23,
+    "name": "Julia Koch & family",
+    "wealthSource": "Koch, Inc.",
+    "worth": "$84.63B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/julia-koch"
+  },
+  {
+    "rank": 24,
+    "name": "Zhang Yiming",
+    "wealthSource": "TikTok",
+    "worth": "$84B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/zhang-yiming"
+  },
+  {
+    "rank": 25,
+    "name": "Gautam Adani",
+    "wealthSource": "Infrastructure, commodities",
+    "worth": "$80.36B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/gautam-adani-1"
+  },
+  {
+    "rank": 26,
+    "name": "Jeff Yass",
+    "wealthSource": "Trading, investments",
+    "worth": "$77.79B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jeff-yass"
+  },
+  {
+    "rank": 27,
+    "name": "Charles Koch & family",
+    "wealthSource": "Koch, Inc.",
+    "worth": "$76.94B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/charles-koch"
+  },
+  {
+    "rank": 28,
+    "name": "Tadashi Yanai & family",
+    "wealthSource": "Fashion retail",
+    "worth": "$67.32B",
+    "country": "Japan",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/tadashi-yanai"
+  },
+  {
+    "rank": 29,
+    "name": "Zhong Shanshan",
+    "wealthSource": "Beverages, pharmaceuticals",
+    "worth": "$66.05B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/zhong-shanshan"
+  },
+  {
+    "rank": 30,
+    "name": "Dieter Schwarz",
+    "wealthSource": "Retail",
+    "worth": "$60.97B",
+    "country": "Germany",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/dieter-schwarz"
+  },
+  {
+    "rank": 31,
+    "name": "Liang Wenfeng",
+    "wealthSource": "AI, hedge fund",
+    "worth": "$59.33B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/liang-wenfeng"
+  },
+  {
+    "rank": 32,
+    "name": "Ken Griffin",
+    "wealthSource": "Hedge funds",
+    "worth": "$55.82B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/ken-griffin"
+  },
+  {
+    "rank": 33,
+    "name": "Germ\u00e1n Larrea Mota Velasco & family",
+    "wealthSource": "Mining",
+    "worth": "$54.03B",
+    "country": "Mexico",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/german-larrea-mota-velasco"
+  },
+  {
+    "rank": 34,
+    "name": "Aliko Dangote",
+    "wealthSource": "Cement, sugar",
+    "worth": "$53.89B",
+    "country": "Nigeria",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/aliko-dangote"
+  },
+  {
+    "rank": 35,
+    "name": "Eric Schmidt",
+    "wealthSource": "Google",
+    "worth": "$52.59B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/eric-schmidt"
+  },
+  {
+    "rank": 36,
+    "name": "Jacqueline Mars",
+    "wealthSource": "Candy, pet food",
+    "worth": "$50.35B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jacqueline-mars"
+  },
+  {
+    "rank": 36,
+    "name": "John Mars",
+    "wealthSource": "Candy, pet food",
+    "worth": "$50.35B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/john-mars"
+  },
+  {
+    "rank": 38,
+    "name": "Lukas Walton",
+    "wealthSource": "Walmart",
+    "worth": "$49.69B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/lukas-walton"
+  },
+  {
+    "rank": 39,
+    "name": "Li Ka-shing",
+    "wealthSource": "Diversified",
+    "worth": "$48.4B",
+    "country": "Hong Kong",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/li-ka-shing"
+  },
+  {
+    "rank": 40,
+    "name": "Gianluigi Aponte",
+    "wealthSource": "Shipping",
+    "worth": "$44.94B",
+    "country": "Switzerland",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/gianluigi-aponte"
+  },
+  {
+    "rank": 40,
+    "name": "Rafaela Aponte-Diamant",
+    "wealthSource": "Shipping",
+    "worth": "$44.94B",
+    "country": "Switzerland",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/rafaela-aponte-diamant"
+  },
+  {
+    "rank": 42,
+    "name": "Giovanni Ferrero",
+    "wealthSource": "Nutella, chocolates",
+    "worth": "$44.77B",
+    "country": "Italy",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/giovanni-ferrero"
+  },
+  {
+    "rank": 43,
+    "name": "Stephen Schwarzman",
+    "wealthSource": "Investments",
+    "worth": "$42.25B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/stephen-schwarzman"
+  },
+  {
+    "rank": 44,
+    "name": "Mark Mateschitz",
+    "wealthSource": "Red Bull",
+    "worth": "$42.05B",
+    "country": "Austria",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/mark-mateschitz"
+  },
+  {
+    "rank": 45,
+    "name": "Abigail Johnson",
+    "wealthSource": "Fidelity",
+    "worth": "$41.64B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/abigail-johnson"
+  },
+  {
+    "rank": 46,
+    "name": "Savitri Jindal & family",
+    "wealthSource": "Steel",
+    "worth": "$40.88B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/savitri-jindal"
+  },
+  {
+    "rank": 47,
+    "name": "He Xiangjian & family",
+    "wealthSource": "Home appliances",
+    "worth": "$40.22B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/he-xiangjian"
+  },
+  {
+    "rank": 48,
+    "name": "Masayoshi Son",
+    "wealthSource": "Telecom, Investments",
+    "worth": "$39.56B",
+    "country": "Japan",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/masayoshi-son"
+  },
+  {
+    "rank": 49,
+    "name": "Alain Wertheimer",
+    "wealthSource": "Chanel",
+    "worth": "$39.38B",
+    "country": "France",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/alain-wertheimer"
+  },
+  {
+    "rank": 49,
+    "name": "Gerard Wertheimer",
+    "wealthSource": "Chanel",
+    "worth": "$39.38B",
+    "country": "France",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/gerard-wertheimer-1"
+  },
+  {
+    "rank": 51,
+    "name": "Andrea Pignataro",
+    "wealthSource": "Financial software",
+    "worth": "$39.14B",
+    "country": "Italy",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/andrea-pignataro"
+  },
+  {
+    "rank": 52,
+    "name": "Iris Fontbona & family",
+    "wealthSource": "Mining",
+    "worth": "$39.08B",
+    "country": "Chile",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/iris-fontbona"
+  },
+  {
+    "rank": 53,
+    "name": "Thomas Frist Jr & family",
+    "wealthSource": "Hospitals",
+    "worth": "$38.5B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/thomas-frist-jr"
+  },
+  {
+    "rank": 54,
+    "name": "Ma Huateng",
+    "wealthSource": "Online games",
+    "worth": "$38.3B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/ma-huateng"
+  },
+  {
+    "rank": 55,
+    "name": "Andreas von Bechtolsheim & family",
+    "wealthSource": "Google",
+    "worth": "$38.2B",
+    "country": "Germany",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/andreas-von-bechtolsheim"
+  },
+  {
+    "rank": 56,
+    "name": "Jean-Louis van der Velde",
+    "wealthSource": "Cryptocurrency",
+    "worth": "$38B",
+    "country": "Netherlands",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jean-louis-van-der-velde"
+  },
+  {
+    "rank": 56,
+    "name": "Paolo Ardoino",
+    "wealthSource": "Cryptocurrency",
+    "worth": "$38B",
+    "country": "Italy",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/paolo-ardoino"
+  },
+  {
+    "rank": 58,
+    "name": "Alexey Mordashov & family",
+    "wealthSource": "Steel, investments",
+    "worth": "$36.89B",
+    "country": "Russia",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/alexey-mordashov"
+  },
+  {
+    "rank": 59,
+    "name": "Pham Nhat Vuong",
+    "wealthSource": "Diversified",
+    "worth": "$36.62B",
+    "country": "Vietnam",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/pham-nhat-vuong"
+  },
+  {
+    "rank": 60,
+    "name": "Marilyn Simons & family",
+    "wealthSource": "Hedge funds",
+    "worth": "$36.57B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/marilyn-simons"
+  },
+  {
+    "rank": 61,
+    "name": "Eduardo Saverin",
+    "wealthSource": "Facebook",
+    "worth": "$36.08B",
+    "country": "Brazil",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/eduardo-saverin"
+  },
+  {
+    "rank": 62,
+    "name": "William Ding",
+    "wealthSource": "Online games",
+    "worth": "$35.99B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/william-ding"
+  },
+  {
+    "rank": 63,
+    "name": "Len Blavatnik",
+    "wealthSource": "Music, chemicals",
+    "worth": "$35.2B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/len-blavatnik"
+  },
+  {
+    "rank": 64,
+    "name": "Robin Zeng",
+    "wealthSource": "Batteries",
+    "worth": "$35.03B",
+    "country": "Hong Kong",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/robin-zeng"
+  },
+  {
+    "rank": 65,
+    "name": "Idan Ofer",
+    "wealthSource": "Shipping",
+    "worth": "$34.74B",
+    "country": "Israel",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/idan-ofer"
+  },
+  {
+    "rank": 66,
+    "name": "Melinda French Gates",
+    "wealthSource": "Microsoft",
+    "worth": "$34.44B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/melinda-french-gates"
+  },
+  {
+    "rank": 67,
+    "name": "Peter Thiel",
+    "wealthSource": "Facebook, investments",
+    "worth": "$34.14B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/peter-thiel"
+  },
+  {
+    "rank": 68,
+    "name": "Shiv Nadar",
+    "wealthSource": "Software services",
+    "worth": "$33.38B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/shiv-nadar"
+  },
+  {
+    "rank": 69,
+    "name": "Eyal Ofer",
+    "wealthSource": "Real estate, shipping",
+    "worth": "$33.12B",
+    "country": "Israel",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/eyal-ofer"
+  },
+  {
+    "rank": 70,
+    "name": "Elaine Marshall & family",
+    "wealthSource": "Koch, Inc.",
+    "worth": "$32.24B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/elaine-marshall"
+  },
+  {
+    "rank": 71,
+    "name": "Cyrus Poonawalla",
+    "wealthSource": "Vaccines",
+    "worth": "$31.7B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/cyrus-poonawalla"
+  },
+  {
+    "rank": 72,
+    "name": "Colin Huang",
+    "wealthSource": "E-commerce",
+    "worth": "$30.63B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/colin-huang"
+  },
+  {
+    "rank": 73,
+    "name": "Miriam Adelson & family",
+    "wealthSource": "Casinos",
+    "worth": "$30.48B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/miriam-adelson"
+  },
+  {
+    "rank": 74,
+    "name": "Lakshmi Mittal",
+    "wealthSource": "Steel",
+    "worth": "$29.8B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/lakshmi-mittal"
+  },
+  {
+    "rank": 75,
+    "name": "Vladimir Potanin",
+    "wealthSource": "Metals",
+    "worth": "$29.74B",
+    "country": "Russia",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/vladimir-potanin"
+  },
+  {
+    "rank": 76,
+    "name": "Henry Samueli",
+    "wealthSource": "Semiconductors",
+    "worth": "$29.68B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/henry-samueli"
+  },
+  {
+    "rank": 77,
+    "name": "Robert Pera",
+    "wealthSource": "Wireless networking",
+    "worth": "$29.62B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/robert-pera"
+  },
+  {
+    "rank": 78,
+    "name": "Vagit Alekperov",
+    "wealthSource": "Oil",
+    "worth": "$29.48B",
+    "country": "Russia",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/vagit-alekperov"
+  },
+  {
+    "rank": 79,
+    "name": "Lyndal Stephens Greth & family",
+    "wealthSource": "Oil & gas",
+    "worth": "$28.62B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/lyndal-stephens-greth"
+  },
+  {
+    "rank": 80,
+    "name": "David Tepper",
+    "wealthSource": "Hedge funds",
+    "worth": "$28.5B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/david-tepper"
+  },
+  {
+    "rank": 81,
+    "name": "Leonid Mikhelson & family",
+    "wealthSource": "Gas, chemicals",
+    "worth": "$28.3B",
+    "country": "Russia",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/leonid-mikhelson"
+  },
+  {
+    "rank": 82,
+    "name": "Tom Brown",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$28.08B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/tom-brown"
+  },
+  {
+    "rank": 83,
+    "name": "Reinhold Wuerth & family",
+    "wealthSource": "Fasteners",
+    "worth": "$28.01B",
+    "country": "Germany",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/reinhold-wuerth"
+  },
+  {
+    "rank": 84,
+    "name": "Sam McCandlish",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$27.99B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/sam-mccandlish"
+  },
+  {
+    "rank": 85,
+    "name": "Christopher Olah",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$27.93B",
+    "country": "Canada",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/christopher-olah"
+  },
+  {
+    "rank": 86,
+    "name": "Jared Kaplan",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$27.87B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jared-kaplan"
+  },
+  {
+    "rank": 87,
+    "name": "Jack Clark",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$27.86B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jack-clark"
+  },
+  {
+    "rank": 88,
+    "name": "Daniela Amodei",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$27.74B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/daniela-amodei"
+  },
+  {
+    "rank": 89,
+    "name": "Dario Amodei",
+    "wealthSource": "Artificial intelligence",
+    "worth": "$27.67B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/dario-amodei"
+  },
+  {
+    "rank": 90,
+    "name": "MacKenzie Scott",
+    "wealthSource": "Amazon",
+    "worth": "$27.64B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/mackenzie-scott"
+  },
+  {
+    "rank": 91,
+    "name": "Dilip Shanghvi",
+    "wealthSource": "Pharmaceuticals",
+    "worth": "$27.59B",
+    "country": "India",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/dilip-shanghvi"
+  },
+  {
+    "rank": 92,
+    "name": "Stanley Kroenke",
+    "wealthSource": "Sports, real estate",
+    "worth": "$27.59B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/stanley-kroenke"
+  },
+  {
+    "rank": 93,
+    "name": "Israel Englander",
+    "wealthSource": "Hedge funds",
+    "worth": "$27.56B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/israel-englander"
+  },
+  {
+    "rank": 94,
+    "name": "Jay Y. Lee",
+    "wealthSource": "Samsung",
+    "worth": "$27.41B",
+    "country": "South Korea",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/jay-y-lee"
+  },
+  {
+    "rank": 95,
+    "name": "Chen Tianshi",
+    "wealthSource": "Semiconductors",
+    "worth": "$27.01B",
+    "country": "China",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/chen-tianshi"
+  },
+  {
+    "rank": 96,
+    "name": "Steve Cohen",
+    "wealthSource": "Hedge funds",
+    "worth": "$26.67B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/steve-cohen"
+  },
+  {
+    "rank": 97,
+    "name": "Rupert Murdoch & family",
+    "wealthSource": "Newspapers, TV network",
+    "worth": "$26.41B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/rupert-murdoch"
+  },
+  {
+    "rank": 98,
+    "name": "Vinod Adani",
+    "wealthSource": "Infrastructure, commodities",
+    "worth": "$26.13B",
+    "country": "Cyprus",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/vinod-adani"
+  },
+  {
+    "rank": 99,
+    "name": "John Tu",
+    "wealthSource": "Computer hardware",
+    "worth": "$25.67B",
+    "country": "United States",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/john-tu"
+  },
+  {
+    "rank": 100,
+    "name": "Suleiman Kerimov & family",
+    "wealthSource": "Gold",
+    "worth": "$25.66B",
+    "country": "Russia",
+    "sourceUrl": "https://billionairetracker.us/billionaires",
+    "profileSource": "https://billionairetracker.us/suleiman-kerimov-family"
+  }
+]
