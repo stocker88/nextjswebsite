@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import handler,{commentHTML,loadComments} from './article-comments.mjs';
+const item={id:'x',author:'Aness',publishedAt:'2026-12-07T12:00:00Z',text:'<script>alert(1)</script>\nA & B'};
+test('server-rendered comments escape HTML and preserve paragraphs',()=>{const h=commentHTML([item]);assert(h.includes('&lt;script&gt;'));assert(!h.includes('<script>'));assert(h.includes('A &amp; B'));assert(h.includes('white-space:pre-wrap'));assert(!commentHTML([]));});
+test('does not attribute arbitrary records to Aness',()=>assert.equal(commentHTML([{...item,author:'Other'}]),''));
+test('failure removes commentary instead of serving stale copies',async()=>{assert.deepEqual(await loadComments({postId:'p'},async()=>new Response('',{status:503})),[]);assert.deepEqual(await loadComments({postId:'p'},async()=>{throw Error('offline')}),[]);});
+test('assets, unrelated pages and errors pass through unchanged',async()=>{for(const p of ['/_mover-news-assets/file.js','/news/','/unrelated/']){const response=new Response('original',{headers:{'Content-Type':'text/html'}});assert.equal(await handler.fetch(new Request('https://example.com'+p),{ASSETS:{fetch:()=>response}}),response);}});
