@@ -1,0 +1,50 @@
+name: Publish options Results and submit sitemap
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: yarn
+      - run: corepack enable && yarn install --frozen-lockfile
+      - run: STRICT_OPTION_RESULTS=1 node scripts/sync-option-results.cjs
+      - run: node scripts/partial/option-results.cjs
+      - name: Publish only Results and dedicated assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@4.168.0 deploy --config wrangler.option-results.jsonc
+          python3 scripts/partial/deploy-option-results.py
+      - name: Verify live Results
+        run: node scripts/partial/option-results-live-check.cjs
+      - name: Submit Results sitemap to Google
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+          GSC_SITEMAP_URL: https://www.stockstobuynow.ai/results/sitemap.xml
+        run: |
+          test -n "$GSC_SERVICE_ACCOUNT_JSON$GSC_OAUTH_JSON"
+          node scripts/submit-google-news-sitemap.cjs
+          node scripts/inspect-option-results.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: option-results-publication
+          path: |
+            option-results-out/results/sitemap.xml
+            option-results-live-check.json
+            option-results-google-index-status.json
