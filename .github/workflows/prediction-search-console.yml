@@ -1,4 +1,4 @@
-name: Submit leadership sitemap to Google
+name: Resubmit prediction sitemaps to Google
 on:
   workflow_dispatch:
 permissions:
@@ -13,10 +13,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Submit the deployed CEO and wealth ranking sitemap
+      - name: Submit all prediction sitemaps in six languages
         env:
-          GSC_SITEMAP_URL: https://www.stockstobuynow.ai/ceo/sitemap.xml
-          GSC_SITE_URL: sc-domain:stockstobuynow.ai
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
-        run: node scripts/submit-google-news-sitemap.cjs
+        run: node scripts/resubmit-prediction-sitemaps.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prediction-search-console-receipt
+          path: prediction-search-console-receipt.json

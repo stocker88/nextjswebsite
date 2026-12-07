@@ -1,0 +1,12 @@
+Production deployment: 2026-12-07
+Worker: stockstobuynow-leadership
+Version: 72a9d92b-6bf2-4abd-abb3-7b76c8ae466d
+Routes: /ceo, /ceo/*, /richest-people, /richest-people/*, /_leadership-assets/*
+Coverage: 500 distinct S&P company CIKs, 100 richest ranking entries, 601 distinct profiles.
+Indexable URLs: 605. Dated profile copies: 601, canonical to latest and noindex/follow.
+Validation: 1,206 HTML pages checked locally; 611 live page/asset/regression checks passed.
+Biographical coverage: 244 profiles have standalone sourced biographical prose. Remaining profiles present verified leadership records and company background, with no invented personal wealth, ages or education.
+Source: dated Forbes estimates reported by Billionaire Tracker; Wikipedia biographies and company histories licensed CC BY-SA with revision/author attribution; company announcements and SEC-linked leadership records.
+Weekly refresh: Codex Scheduled automation refresh-ceo-and-richest-people-pages, Mondays 09:00 Europe/Paris.
+Do not run raw collect.py/enrich_all.py against production data without review: identity-review.json records rejected ambiguous person matches. Preserve dated snapshots.
+Google Search Console: submitted successfully via signed-in UI; Success, 605 discovered pages, December 7, 2026. Branch workflow run 47923179057 failed before steps; do not rely on it for submission. No environment protections were changed.
