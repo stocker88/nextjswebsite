@@ -20,3 +20,11 @@ export function optionResultHighlight(result:Pick<OptionResult,'moves'|'images'>
 export function findOptionResult(slug:string,reports:OptionResultPreviewData[]=optionResults){
  return reports.find(result=>optionResultSlug(result)===slug);
 }
+
+export function optionResultPeriod(result:Pick<OptionResult,'stock'|'moves'|'sessionDay'>){
+ if(result.stock?.basis==='dated_session_close'){
+  const date=(day:string)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(day+'T12:00:00Z'));
+  return date(result.moves[0].previousSession)+' – '+date(result.sessionDay);
+ }
+ return result.stock?.basis==='past_24_hours'?'Past 24 hours':'Since previous session close';
+}

@@ -20,3 +20,7 @@ assert(fs.readFileSync('components/OptionResultCard.tsx','utf8').includes('fetch
 for(const result of optionResults){assert.equal(result.recap,undefined);assert.equal(result.quickTake,undefined);assert.equal(result.text,undefined);}
 assert(fs.readFileSync('pages/results/[slug].tsx','utf8').includes('fallback:false'));
 console.log('PASS: unique result routes, exact report lookup, unknown IDs, premium calculations and matching highlighted-contract images.');
+
+assert.equal(mod.exports.optionResultPeriod({...base,stock:{basis:'dated_session_close'},moves:[{previousSession:'2026-11-03'}],sessionDay:'2026-12-07'}),'Nov 3, 2026 – Dec 7, 2026');
+assert.equal(mod.exports.optionResultPeriod({...base,stock:{basis:'previous_session_close'}}),'Since previous session close');
+assert.equal(mod.exports.optionResultPeriod({...base,stock:{basis:'past_24_hours'}}),'Past 24 hours');

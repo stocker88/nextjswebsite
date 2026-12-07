@@ -6,7 +6,7 @@ import {clearResultMemberContent,fetchResultMemberContent,lastKnownResultMemberC
 import {lastKnownMembershipStatus} from '../lib/membership-status';
 import OptionResultPayoff from './OptionResultPayoff';
 import ResearchImages from './ResearchImages';
-import {optionResultUrl,type OptionResultPreviewData} from '../lib/option-results';
+import {optionResultPeriod,optionResultUrl,type OptionResultPreviewData} from '../lib/option-results';
 import styles from '../styles/OptionResults.module.css';
 const money=(n:number)=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
 const date=(value:string)=>new Date(value+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -66,7 +66,7 @@ function UltraResultBody({preview}:{preview:OptionResultPreviewData}){
  return <div data-ultra-results={preview.id}>
   <ResearchImages images={result.images} appOnly={false}/>
   <p className={styles.intro}>{date(result.moves[0].previousSession)} close → price on {date(result.sessionDay)}, before costs.{result.moves.some(m=>m.priceSelection)&&' This comparison uses the higher of two recorded prices for the same contract that day.'}</p>
-  {result.stock&&<p className={styles.intro}><strong>{result.symbol} stock: {result.stock.movePct>=0?'+':''}{result.stock.movePct.toFixed(2)}%</strong> {result.stock.basis==='past_24_hours'?'over 24 hours':'since the previous close'} · {money(result.stock.price)} on {new Date(result.stock.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'})}.</p>}
+  {result.stock&&<p className={styles.intro}><strong>{result.symbol} stock: {result.stock.movePct>=0?'+':''}{result.stock.movePct.toFixed(2)}%</strong> {optionResultPeriod(result)} · {money(result.stock.price)} on {new Date(result.stock.asOf).toLocaleDateString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric'})}.</p>}
   {!compact&&<>
    <section className={styles.recap}><h3>What happened</h3><ul>{result.recap.map((bullet,i)=><li key={i}>{bullet}</li>)}</ul></section>
    {result.quickTake&&<section className={styles.recap}><h3>Quick Take</h3><p className={styles.intro}>{result.quickTake}</p></section>}
@@ -74,7 +74,7 @@ function UltraResultBody({preview}:{preview:OptionResultPreviewData}){
   <OptionResultPayoff key={result.id} result={result}/>
   <div className={styles.calls}>{result.moves.map(m=><section key={m.id} className={styles.call} aria-label={`${result.symbol} $${m.strike} ${m.optionType||'call'} performance`}>
    <div className={styles.callLabel}>${m.strike} {m.optionType==='put'?'PUT':'CALL'} <span>{date(m.expiry)} expiry</span></div>
-   <strong className={styles.performance}>{m.sessionPct>0?'+':''}{m.sessionPct.toFixed(2)}%</strong><span className={styles.basis}>Since previous session close</span>
+   <strong className={styles.performance}>{m.sessionPct>0?'+':''}{m.sessionPct.toFixed(2)}%</strong><span className={styles.basis}>{optionResultPeriod(result)}</span>
    <div className={styles.prices}>{money(m.previousClose)} <span>→</span> {money(m.sessionClose)}</div>
    <p>Per {m.multiplier}-share contract: {money(m.previousClose*m.multiplier)} → {money(m.sessionClose*m.multiplier)}</p>
    <p><strong>Maximum premium loss: {money(m.previousClose*m.multiplier)}</strong> {m.optionType==='put'?'if the stock finishes at or above the strike at expiry and the bought put becomes worthless.':'if the call expires worthless because the stock finishes at or below the strike.'}</p>
