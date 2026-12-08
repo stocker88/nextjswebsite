@@ -14,3 +14,4 @@ Google Search Console: submitted successfully via signed-in UI; Success, 605 dis
 Update deployed: December 8, 2026
 Version: 401e0dc5-42ab-489a-b606-cef6718655dc
 153 locally hosted attributed portraits, shared-site navigation styling/data with section tabs, sourced ages and latest dated estimates. 602 profiles; 607 indexable URLs; 500 companies and 100 current ranking entries. David Sun entered today’s top 100; prior Vinod Adani profile and historical ranking retained.
+Live verification December 8: all 769 page/asset checks passed, including every hosted portrait. Browser verified directory, William Brown portrait, header and mobile menu.
