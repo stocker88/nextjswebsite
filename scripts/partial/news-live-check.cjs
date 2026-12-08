@@ -8,7 +8,7 @@ async function main(){
  const sitemap=await get('/sitemaps/en-1.xml');
  for(const a of rows)if(!sitemap.includes('<loc>'+base+a.path+'</loc>'))throw Error('Missing sitemap URL '+a.path);
  const latest=new Map();for(const a of [...rows].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)))if(!latest.has(a.kind||'mover'))latest.set(a.kind||'mover',a);
- for(const a of latest.values()){const html=await get(a.path);if(!html.includes(a.postId))throw Error('Wrong article at '+a.path);}
+ for(const a of latest.values()){const html=await get(a.path);if(!html.includes(a.postId||a.id))throw Error('Wrong article at '+a.path);}
  const news=await get('/news-sitemap.xml');for(const m of news.matchAll(/<news:publication_date>([^<]+)</g))if(Date.now()-Date.parse(m[1])>48*3600000+300000)throw Error('Expired Google News entry');
  console.log('Verified',rows.length,'sitemap entries and',latest.size,'latest article types live.');
 }

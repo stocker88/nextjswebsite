@@ -30,7 +30,7 @@ export default function MoverStory({article:a,research,socialImage,optionResult}
  const session=date(a.sessionDate+'T12:00:00Z');
  return <ResearchPage title={a.title} path={path} description={a.summary} socialImageUrl={socialImage.url} socialImageAlt={socialImage.alt} socialImageWidth={socialImage.width} socialImageHeight={socialImage.height} ogType="article" hideAppDownload>
  <Head><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(moverArticleSchema(a))}}/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd(breadcrumbs([{name:'Home',path:'/'},{name:'Stock Movers News',path:'/news/'},{name:a.title,path}]))}}/><meta property="article:published_time" content={a.publishedAt}/><meta property="article:modified_time" content={a.updatedAt}/></Head>
- <article className={styles.story} data-app-post-id={a.postId}>
+ <article className={styles.story} data-article-id={a.id} data-app-post-id={a.postId||undefined}>
  <Link className={styles.back} href="/news/">← Stock movers news</Link>
  <header className={styles.hero}>
  <div className={styles.topline}><span className={styles.tag}>{sector?'Sector news':a.kind==='manual_news'?'Company news':a.earningsPeriod?'Earnings results':'Market movers'}</span><time dateTime={a.sessionDate}>{session}</time></div>
@@ -39,7 +39,7 @@ export default function MoverStory({article:a,research,socialImage,optionResult}
  <h1>{a.title}</h1>
  <EarningsResultsCard article={a}/>
  <p className={styles.byline}>By {a.author.name}<span>Published <time dateTime={a.publishedAt}>{date(a.publishedAt)}{!sector&&' · '+time(a.publishedAt)+' ET'}</time></span></p>
- <ArticlePostEngagement postId={a.postId} interactive/>
+ {a.postId&&<ArticlePostEngagement postId={a.postId} interactive/>}
  <nav className={styles.jumps} aria-label="In this research"><a href="#recap">The recap</a><a href="#reports">{sector?'Company financials':'Financials & technicals'}</a><a href="#company-research">Explore {sector?'the companies':a.symbol} ↓</a></nav>
  </header>
  <EditorialPhoto photo={a.leadImage} priority/>
@@ -47,7 +47,7 @@ export default function MoverStory({article:a,research,socialImage,optionResult}
  {(a.kind==='manual_news'||sector)&&a.sections?.map((section,i)=><section className={styles.textSection} key={i}><h2>{section.heading}</h2>{section.text.split('\n\n').map((p,j)=><p key={j}>{p}</p>)}</section>)}
  <section id="recap" className={styles.recap}><span className={styles.kicker}>AT A GLANCE</span><h2>{a.earningsPeriod?a.earningsPeriod+' earnings recap':'Latest company research'}</h2><p>{a.recap[0]}</p><ul>{a.recap.slice(1,7).map((point,i)=><li key={i}>{point}</li>)}</ul><p>{a.recap[7]}</p></section>
  <section id="reports" className={styles.reports}><span className={styles.kicker}>THE VISUAL RESEARCH</span><h2>{sector?'Three companies to watch':a.kind==='earnings_review'?'Financials, technicals and earnings':'Financials and technicals'}</h2><p className={styles.note}>Charts through {/^\d{4}-\d{2}-\d{2}$/.test(a.technicalDate)?date(a.technicalDate+'T12:00:00Z'):a.technicalDate}. {!sector&&a.kind!=='earnings_review'&&a.kind!=='manual_news'&&'The session move above may reflect later news.'}</p>
- <ResearchImages appOnly={false} images={a.images.map(image=>({url:image.url,filename:image.title+'.png',width:image.width,height:image.height}))}/>
+ <ResearchImages appOnly={false} images={a.images.map(image=>({url:image.url,thumbnailUrl:image.thumbnailUrl,filename:image.title+'.png',width:image.width,height:image.height}))}/>
 </section>
  <section className={styles.textSection}><span className={styles.kicker}>WHAT TO WATCH</span><h2>{sector?'Investor risks and next steps':'Technical setup and risks'}</h2><p>{a.setup}</p></section>
  <p className={styles.disclosure}>{a.disclosure}</p>
