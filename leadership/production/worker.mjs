@@ -11,7 +11,7 @@ export default {
   headers.set('X-Content-Type-Options','nosniff');
   headers.set('Referrer-Policy','strict-origin-when-cross-origin');
   headers.set('Cache-Control',url.pathname.startsWith('/_leadership-assets/')?'public, max-age=3600':'public, max-age=300');
-  headers.set('X-Leadership-Edition','2026-12-07');
+  headers.set('X-Leadership-Edition','2026-12-08');
   return new Response(response.body,{status:response.status,headers});
  }
 };

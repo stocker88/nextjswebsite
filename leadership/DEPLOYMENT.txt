@@ -10,3 +10,7 @@ Source: dated Forbes estimates reported by Billionaire Tracker; Wikipedia biogra
 Weekly refresh: Codex Scheduled automation refresh-ceo-and-richest-people-pages, Mondays 09:00 Europe/Paris.
 Do not run raw collect.py/enrich_all.py against production data without review: identity-review.json records rejected ambiguous person matches. Preserve dated snapshots.
 Google Search Console: submitted successfully via signed-in UI; Success, 605 discovered pages, December 7, 2026. Branch workflow run 47923179057 failed before steps; do not rely on it for submission. No environment protections were changed.
+
+Update deployed: December 8, 2026
+Version: 401e0dc5-42ab-489a-b606-cef6718655dc
+153 locally hosted attributed portraits, shared-site navigation styling/data with section tabs, sourced ages and latest dated estimates. 602 profiles; 607 indexable URLs; 500 companies and 100 current ranking entries. David Sun entered today’s top 100; prior Vinod Adani profile and historical ranking retained.

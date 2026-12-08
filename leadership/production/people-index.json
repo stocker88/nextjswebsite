@@ -5,9 +5,9 @@
     "companies": [
       "MMM"
     ],
-    "biography": false,
+    "biography": true,
     "wiki": null,
-    "portrait": false
+    "portrait": true
   },
   {
     "name": "Stephen M. Shafer",
@@ -5818,6 +5818,14 @@
     "companies": [
       "SN"
     ],
+    "biography": true,
+    "wiki": null,
+    "portrait": false
+  },
+  {
+    "name": "David Sun",
+    "url": "/ceo/david-sun/",
+    "companies": [],
     "biography": true,
     "wiki": null,
     "portrait": false

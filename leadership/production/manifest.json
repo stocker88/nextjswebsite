@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-07",
-  "people": 601,
+  "date": "2026-12-08",
+  "people": 602,
   "companies": 500,
   "ranking": 100,
-  "biographies": 244,
+  "biographies": 246,
   "pages": [
     "/ceo/",
     "/ceo/a-bradley-hill/",
@@ -141,6 +141,7 @@
     "/ceo/david-m-solomon/",
     "/ceo/david-p-bozeman/",
     "/ceo/david-s-regnery/",
+    "/ceo/david-sun/",
     "/ceo/david-tepper/",
     "/ceo/david-v-goeckeler/",
     "/ceo/deanna-d-strable-soethout/",
@@ -609,6 +610,7 @@
     "/ceo/zhong-shanshan/",
     "/richest-people/",
     "/richest-people/2026-12-07/",
+    "/richest-people/2026-12-08/",
     "/richest-people/archive/"
   ]
 }

@@ -3987,10 +3987,11 @@
       "rank": 6,
       "name": "Michael Dell",
       "wealthSource": "Dell Technologies",
-      "worth": "$191.7B",
+      "worth": "$193B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/michael-dell"
+      "profileSource": "https://billionairetracker.us/michael-dell",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 151488,
@@ -8612,10 +8613,11 @@
       "rank": 4,
       "name": "Mark Zuckerberg",
       "wealthSource": "Facebook",
-      "worth": "$223.2B",
+      "worth": "$223.4B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/mark-zuckerberg"
+      "profileSource": "https://billionairetracker.us/mark-zuckerberg",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 2844938,
@@ -9579,13 +9581,14 @@
       }
     ],
     "rich": {
-      "rank": 17,
+      "rank": 16,
       "name": "Jensen Huang",
       "wealthSource": "Nvidia",
-      "worth": "$113.3B",
+      "worth": "$114.7B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jensen-huang"
+      "profileSource": "https://billionairetracker.us/jensen-huang",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 2116495,
@@ -12372,10 +12375,11 @@
       "rank": 1,
       "name": "Elon Musk",
       "wealthSource": "Tesla, SpaceX",
-      "worth": "$826.4B",
+      "worth": "$822.6B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/elon-musk"
+      "profileSource": "https://billionairetracker.us/elon-musk",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 909036,
@@ -14257,10 +14261,11 @@
       "rank": 2,
       "name": "Jeff Bezos",
       "wealthSource": "Amazon",
-      "worth": "$373.7B",
+      "worth": "$374.3B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jeff-bezos"
+      "profileSource": "https://billionairetracker.us/jeff-bezos",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 142528,
@@ -14299,10 +14304,11 @@
       "rank": 3,
       "name": "Larry Page",
       "wealthSource": "Google",
-      "worth": "$238.4B",
+      "worth": "$238.1B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/larry-page"
+      "profileSource": "https://billionairetracker.us/larry-page",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 60903,
@@ -14340,10 +14346,11 @@
       "rank": 5,
       "name": "Sergey Brin",
       "wealthSource": "Google",
-      "worth": "$219.5B",
+      "worth": "$219.2B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/sergey-brin"
+      "profileSource": "https://billionairetracker.us/sergey-brin",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 60904,
@@ -14385,7 +14392,8 @@
       "worth": "$149B",
       "country": "Spain",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/amancio-ortega"
+      "profileSource": "https://billionairetracker.us/amancio-ortega",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 10841489,
@@ -14423,10 +14431,11 @@
       "rank": 8,
       "name": "Rob Walton & family",
       "wealthSource": "Walmart",
-      "worth": "$148.5B",
+      "worth": "$148.4B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/rob-walton"
+      "profileSource": "https://billionairetracker.us/rob-walton",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 884991,
@@ -14461,13 +14470,14 @@
     "name": "Jim Walton",
     "companies": [],
     "rich": {
-      "rank": 9,
+      "rank": 10,
       "name": "Jim Walton & family",
       "wealthSource": "Walmart",
-      "worth": "$145.2B",
+      "worth": "$145.1B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jim-walton"
+      "profileSource": "https://billionairetracker.us/jim-walton",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 898634,
@@ -14502,13 +14512,14 @@
     "name": "Steve Ballmer",
     "companies": [],
     "rich": {
-      "rank": 10,
+      "rank": 9,
       "name": "Steve Ballmer",
       "wealthSource": "Microsoft",
-      "worth": "$144.3B",
+      "worth": "$145.7B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/steve-ballmer"
+      "profileSource": "https://billionairetracker.us/steve-ballmer",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 29656,
@@ -14546,10 +14557,11 @@
       "rank": 11,
       "name": "Alice Walton",
       "wealthSource": "Walmart",
-      "worth": "$134.7B",
+      "worth": "$134.6B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/alice-walton"
+      "profileSource": "https://billionairetracker.us/alice-walton",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 897324,
@@ -14587,10 +14599,11 @@
       "rank": 12,
       "name": "Larry Ellison",
       "wealthSource": "Oracle",
-      "worth": "$129.7B",
+      "worth": "$131.8B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/larry-ellison"
+      "profileSource": "https://billionairetracker.us/larry-ellison",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 172395,
@@ -14628,10 +14641,11 @@
       "rank": 13,
       "name": "Carlos Slim Helu & family",
       "wealthSource": "Telecom",
-      "worth": "$121.5B",
+      "worth": "$121.6B",
       "country": "Mexico",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/carlos-slim-helu"
+      "profileSource": "https://billionairetracker.us/carlos-slim-helu",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 629851,
@@ -14669,10 +14683,11 @@
       "rank": 14,
       "name": "Bill Gates",
       "wealthSource": "Microsoft",
-      "worth": "$119.4B",
+      "worth": "$119.6B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/bill-gates"
+      "profileSource": "https://billionairetracker.us/bill-gates",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 3747,
@@ -14711,10 +14726,11 @@
       "rank": 15,
       "name": "Bernard Arnault & family",
       "wealthSource": "LVMH",
-      "worth": "$117.2B",
+      "worth": "$117.1B",
       "country": "France",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/bernard-arnault"
+      "profileSource": "https://billionairetracker.us/bernard-arnault",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 882504,
@@ -14749,13 +14765,14 @@
     "name": "Changpeng Zhao",
     "companies": [],
     "rich": {
-      "rank": 16,
+      "rank": 17,
       "name": "Changpeng Zhao",
       "wealthSource": "Cryptocurrency exchange",
       "worth": "$114.6B",
       "country": "Canada",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/changpeng-zhao"
+      "profileSource": "https://billionairetracker.us/changpeng-zhao",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 56786814,
@@ -14796,7 +14813,8 @@
       "worth": "$105.5B",
       "country": "France",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/francoise-bettencourt-meyers"
+      "profileSource": "https://billionairetracker.us/francoise-bettencourt-meyers",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 27993915,
@@ -14830,7 +14848,8 @@
       "worth": "$94.92B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/michael-bloomberg"
+      "profileSource": "https://billionairetracker.us/michael-bloomberg",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 38828,
@@ -14868,10 +14887,11 @@
       "rank": 20,
       "name": "Mukesh Ambani",
       "wealthSource": "Diversified",
-      "worth": "$93.12B",
+      "worth": "$92.92B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/mukesh-ambani"
+      "profileSource": "https://billionairetracker.us/mukesh-ambani",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1200969,
@@ -14912,7 +14932,8 @@
       "worth": "$89.3B",
       "country": "Italy",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/giancarlo-devasini"
+      "profileSource": "https://billionairetracker.us/giancarlo-devasini",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 79848721,
@@ -14943,10 +14964,11 @@
       "rank": 22,
       "name": "Thomas Peterffy",
       "wealthSource": "Discount brokerage",
-      "worth": "$88.79B",
+      "worth": "$88.72B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/thomas-peterffy"
+      "profileSource": "https://billionairetracker.us/thomas-peterffy",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 11326295,
@@ -14981,7 +15003,8 @@
       "worth": "$84.63B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/julia-koch"
+      "profileSource": "https://billionairetracker.us/julia-koch",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 61978699,
@@ -15022,7 +15045,8 @@
       "worth": "$84B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/zhang-yiming"
+      "profileSource": "https://billionairetracker.us/zhang-yiming",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 60417420,
@@ -15060,10 +15084,11 @@
       "rank": 25,
       "name": "Gautam Adani",
       "wealthSource": "Infrastructure, commodities",
-      "worth": "$80.36B",
+      "worth": "$78.14B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/gautam-adani-1"
+      "profileSource": "https://billionairetracker.us/gautam-adani-1",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 14270466,
@@ -15104,7 +15129,8 @@
       "worth": "$77.79B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jeff-yass"
+      "profileSource": "https://billionairetracker.us/jeff-yass",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 7019305,
@@ -15138,7 +15164,8 @@
       "worth": "$76.94B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/charles-koch"
+      "profileSource": "https://billionairetracker.us/charles-koch",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 30874510,
@@ -15176,10 +15203,11 @@
       "rank": 28,
       "name": "Tadashi Yanai & family",
       "wealthSource": "Fashion retail",
-      "worth": "$67.32B",
+      "worth": "$66.44B",
       "country": "Japan",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/tadashi-yanai"
+      "profileSource": "https://billionairetracker.us/tadashi-yanai",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 2142161,
@@ -15217,10 +15245,11 @@
       "rank": 29,
       "name": "Zhong Shanshan",
       "wealthSource": "Beverages, pharmaceuticals",
-      "worth": "$66.05B",
+      "worth": "$65.52B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/zhong-shanshan"
+      "profileSource": "https://billionairetracker.us/zhong-shanshan",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 65310401,
@@ -15254,7 +15283,8 @@
       "worth": "$60.97B",
       "country": "Germany",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/dieter-schwarz"
+      "profileSource": "https://billionairetracker.us/dieter-schwarz",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 9626943,
@@ -15288,7 +15318,8 @@
       "worth": "$59.33B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/liang-wenfeng"
+      "profileSource": "https://billionairetracker.us/liang-wenfeng",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 78950267,
@@ -15329,7 +15360,8 @@
       "worth": "$55.82B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/ken-griffin"
+      "profileSource": "https://billionairetracker.us/ken-griffin",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 2746299,
@@ -15367,10 +15399,11 @@
       "rank": 33,
       "name": "Germ\u00e1n Larrea Mota Velasco & family",
       "wealthSource": "Mining",
-      "worth": "$54.03B",
+      "worth": "$53.91B",
       "country": "Mexico",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/german-larrea-mota-velasco"
+      "profileSource": "https://billionairetracker.us/german-larrea-mota-velasco",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 16219873,
@@ -15404,7 +15437,8 @@
       "worth": "$53.89B",
       "country": "Nigeria",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/aliko-dangote"
+      "profileSource": "https://billionairetracker.us/aliko-dangote",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 8643423,
@@ -15442,10 +15476,11 @@
       "rank": 35,
       "name": "Eric Schmidt",
       "wealthSource": "Google",
-      "worth": "$52.59B",
+      "worth": "$52.45B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/eric-schmidt"
+      "profileSource": "https://billionairetracker.us/eric-schmidt",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 224584,
@@ -15486,7 +15521,8 @@
       "worth": "$50.35B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jacqueline-mars"
+      "profileSource": "https://billionairetracker.us/jacqueline-mars",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1251109,
@@ -15520,7 +15556,8 @@
       "worth": "$50.35B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/john-mars"
+      "profileSource": "https://billionairetracker.us/john-mars",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 7829422,
@@ -15551,10 +15588,11 @@
       "rank": 38,
       "name": "Lukas Walton",
       "wealthSource": "Walmart",
-      "worth": "$49.69B",
+      "worth": "$49.67B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/lukas-walton"
+      "profileSource": "https://billionairetracker.us/lukas-walton",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 48482635,
@@ -15585,10 +15623,11 @@
       "rank": 39,
       "name": "Li Ka-shing",
       "wealthSource": "Diversified",
-      "worth": "$48.4B",
+      "worth": "$48.68B",
       "country": "Hong Kong",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/li-ka-shing"
+      "profileSource": "https://billionairetracker.us/li-ka-shing",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 276834,
@@ -15629,7 +15668,8 @@
       "worth": "$44.94B",
       "country": "Switzerland",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/gianluigi-aponte"
+      "profileSource": "https://billionairetracker.us/gianluigi-aponte",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 23490476,
@@ -15670,7 +15710,8 @@
       "worth": "$44.94B",
       "country": "Switzerland",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/rafaela-aponte-diamant"
+      "profileSource": "https://billionairetracker.us/rafaela-aponte-diamant",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 75134855,
@@ -15704,7 +15745,8 @@
       "worth": "$44.77B",
       "country": "Italy",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/giovanni-ferrero"
+      "profileSource": "https://billionairetracker.us/giovanni-ferrero",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 44464474,
@@ -15735,10 +15777,11 @@
       "rank": 43,
       "name": "Stephen Schwarzman",
       "wealthSource": "Investments",
-      "worth": "$42.25B",
+      "worth": "$42.31B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/stephen-schwarzman"
+      "profileSource": "https://billionairetracker.us/stephen-schwarzman",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 885070,
@@ -15773,13 +15816,14 @@
     "name": "Mark Mateschitz",
     "companies": [],
     "rich": {
-      "rank": 44,
+      "rank": 45,
       "name": "Mark Mateschitz",
       "wealthSource": "Red Bull",
       "worth": "$42.05B",
       "country": "Austria",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/mark-mateschitz"
+      "profileSource": "https://billionairetracker.us/mark-mateschitz",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 72081946,
@@ -15807,13 +15851,14 @@
     "name": "Abigail Johnson",
     "companies": [],
     "rich": {
-      "rank": 45,
+      "rank": 46,
       "name": "Abigail Johnson",
       "wealthSource": "Fidelity",
       "worth": "$41.64B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/abigail-johnson"
+      "profileSource": "https://billionairetracker.us/abigail-johnson",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 610178,
@@ -15848,13 +15893,14 @@
     "name": "Savitri Jindal",
     "companies": [],
     "rich": {
-      "rank": 46,
+      "rank": 47,
       "name": "Savitri Jindal & family",
       "wealthSource": "Steel",
-      "worth": "$40.88B",
+      "worth": "$41.15B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/savitri-jindal"
+      "profileSource": "https://billionairetracker.us/savitri-jindal",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 24394428,
@@ -15882,13 +15928,14 @@
     "name": "He Xiangjian",
     "companies": [],
     "rich": {
-      "rank": 47,
+      "rank": 48,
       "name": "He Xiangjian & family",
       "wealthSource": "Home appliances",
-      "worth": "$40.22B",
+      "worth": "$39.86B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/he-xiangjian"
+      "profileSource": "https://billionairetracker.us/he-xiangjian",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 36161789,
@@ -15916,13 +15963,14 @@
     "name": "Masayoshi Son",
     "companies": [],
     "rich": {
-      "rank": 48,
+      "rank": 44,
       "name": "Masayoshi Son",
       "wealthSource": "Telecom, Investments",
-      "worth": "$39.56B",
+      "worth": "$42.13B",
       "country": "Japan",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/masayoshi-son"
+      "profileSource": "https://billionairetracker.us/masayoshi-son",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1409754,
@@ -15963,7 +16011,8 @@
       "worth": "$39.38B",
       "country": "France",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/alain-wertheimer"
+      "profileSource": "https://billionairetracker.us/alain-wertheimer",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1318803,
@@ -15997,7 +16046,8 @@
       "worth": "$39.38B",
       "country": "France",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/gerard-wertheimer-1"
+      "profileSource": "https://billionairetracker.us/gerard-wertheimer-1",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 3558964,
@@ -16025,13 +16075,14 @@
     "name": "Andrea Pignataro",
     "companies": [],
     "rich": {
-      "rank": 51,
+      "rank": 52,
       "name": "Andrea Pignataro",
       "wealthSource": "Financial software",
       "worth": "$39.14B",
       "country": "Italy",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/andrea-pignataro"
+      "profileSource": "https://billionairetracker.us/andrea-pignataro",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 79772213,
@@ -16059,13 +16110,14 @@
     "name": "Iris Fontbona",
     "companies": [],
     "rich": {
-      "rank": 52,
+      "rank": 53,
       "name": "Iris Fontbona & family",
       "wealthSource": "Mining",
       "worth": "$39.08B",
       "country": "Chile",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/iris-fontbona"
+      "profileSource": "https://billionairetracker.us/iris-fontbona",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 31001470,
@@ -16093,13 +16145,14 @@
     "name": "Thomas F. Frist Jr.",
     "companies": [],
     "rich": {
-      "rank": 53,
+      "rank": 54,
       "name": "Thomas Frist Jr & family",
       "wealthSource": "Hospitals",
-      "worth": "$38.5B",
+      "worth": "$38.55B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/thomas-frist-jr"
+      "profileSource": "https://billionairetracker.us/thomas-frist-jr",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 37396223,
@@ -16134,13 +16187,14 @@
     "name": "Ma Huateng",
     "companies": [],
     "rich": {
-      "rank": 54,
+      "rank": 51,
       "name": "Ma Huateng",
       "wealthSource": "Online games",
-      "worth": "$38.3B",
+      "worth": "$39.31B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/ma-huateng"
+      "profileSource": "https://billionairetracker.us/ma-huateng",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 6152047,
@@ -16178,10 +16232,11 @@
       "rank": 55,
       "name": "Andreas von Bechtolsheim & family",
       "wealthSource": "Google",
-      "worth": "$38.2B",
+      "worth": "$38.45B",
       "country": "Germany",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/andreas-von-bechtolsheim"
+      "profileSource": "https://billionairetracker.us/andreas-von-bechtolsheim",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 314927,
@@ -16222,7 +16277,8 @@
       "worth": "$38B",
       "country": "Netherlands",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jean-louis-van-der-velde"
+      "profileSource": "https://billionairetracker.us/jean-louis-van-der-velde",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "missing": true,
@@ -16239,7 +16295,8 @@
       "worth": "$38B",
       "country": "Italy",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/paolo-ardoino"
+      "profileSource": "https://billionairetracker.us/paolo-ardoino",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 76997063,
@@ -16280,7 +16337,8 @@
       "worth": "$36.89B",
       "country": "Russia",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/alexey-mordashov"
+      "profileSource": "https://billionairetracker.us/alexey-mordashov",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1324566,
@@ -16318,10 +16376,11 @@
       "rank": 59,
       "name": "Pham Nhat Vuong",
       "wealthSource": "Diversified",
-      "worth": "$36.62B",
+      "worth": "$36.76B",
       "country": "Vietnam",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/pham-nhat-vuong"
+      "profileSource": "https://billionairetracker.us/pham-nhat-vuong",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 39701244,
@@ -16362,7 +16421,8 @@
       "worth": "$36.57B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/marilyn-simons"
+      "profileSource": "https://billionairetracker.us/marilyn-simons",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "missing": true,
@@ -16376,10 +16436,11 @@
       "rank": 61,
       "name": "Eduardo Saverin",
       "wealthSource": "Facebook",
-      "worth": "$36.08B",
+      "worth": "$36.11B",
       "country": "Brazil",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/eduardo-saverin"
+      "profileSource": "https://billionairetracker.us/eduardo-saverin",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 23914678,
@@ -16417,10 +16478,11 @@
       "rank": 62,
       "name": "William Ding",
       "wealthSource": "Online games",
-      "worth": "$35.99B",
+      "worth": "$36.02B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/william-ding"
+      "profileSource": "https://billionairetracker.us/william-ding",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 7431700,
@@ -16451,10 +16513,11 @@
       "rank": 63,
       "name": "Len Blavatnik",
       "wealthSource": "Music, chemicals",
-      "worth": "$35.2B",
+      "worth": "$35.27B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/len-blavatnik"
+      "profileSource": "https://billionairetracker.us/len-blavatnik",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 5928640,
@@ -16489,13 +16552,14 @@
     "name": "Zeng Yuqun",
     "companies": [],
     "rich": {
-      "rank": 64,
+      "rank": 66,
       "name": "Robin Zeng",
       "wealthSource": "Batteries",
-      "worth": "$35.03B",
+      "worth": "$34.36B",
       "country": "Hong Kong",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/robin-zeng"
+      "profileSource": "https://billionairetracker.us/robin-zeng",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 67351542,
@@ -16530,13 +16594,14 @@
     "name": "Idan Ofer",
     "companies": [],
     "rich": {
-      "rank": 65,
+      "rank": 64,
       "name": "Idan Ofer",
       "wealthSource": "Shipping",
       "worth": "$34.74B",
       "country": "Israel",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/idan-ofer"
+      "profileSource": "https://billionairetracker.us/idan-ofer",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 45106382,
@@ -16571,13 +16636,14 @@
     "name": "Melinda French Gates",
     "companies": [],
     "rich": {
-      "rank": 66,
+      "rank": 65,
       "name": "Melinda French Gates",
       "wealthSource": "Microsoft",
-      "worth": "$34.44B",
+      "worth": "$34.43B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/melinda-french-gates"
+      "profileSource": "https://billionairetracker.us/melinda-french-gates",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 51725,
@@ -16615,10 +16681,11 @@
       "rank": 67,
       "name": "Peter Thiel",
       "wealthSource": "Facebook, investments",
-      "worth": "$34.14B",
+      "worth": "$34.19B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/peter-thiel"
+      "profileSource": "https://billionairetracker.us/peter-thiel",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 610532,
@@ -16656,10 +16723,11 @@
       "rank": 68,
       "name": "Shiv Nadar",
       "wealthSource": "Software services",
-      "worth": "$33.38B",
+      "worth": "$34.15B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/shiv-nadar"
+      "profileSource": "https://billionairetracker.us/shiv-nadar",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 12216851,
@@ -16697,10 +16765,11 @@
       "rank": 69,
       "name": "Eyal Ofer",
       "wealthSource": "Real estate, shipping",
-      "worth": "$33.12B",
+      "worth": "$33.11B",
       "country": "Israel",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/eyal-ofer"
+      "profileSource": "https://billionairetracker.us/eyal-ofer",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 40992700,
@@ -16741,7 +16810,8 @@
       "worth": "$32.24B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/elaine-marshall"
+      "profileSource": "https://billionairetracker.us/elaine-marshall",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 41215244,
@@ -16772,10 +16842,11 @@
       "rank": 71,
       "name": "Cyrus Poonawalla",
       "wealthSource": "Vaccines",
-      "worth": "$31.7B",
+      "worth": "$31.69B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/cyrus-poonawalla"
+      "profileSource": "https://billionairetracker.us/cyrus-poonawalla",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 32621638,
@@ -16813,10 +16884,11 @@
       "rank": 72,
       "name": "Colin Huang",
       "wealthSource": "E-commerce",
-      "worth": "$30.63B",
+      "worth": "$30.55B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/colin-huang"
+      "profileSource": "https://billionairetracker.us/colin-huang",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 58031822,
@@ -16847,10 +16919,11 @@
       "rank": 73,
       "name": "Miriam Adelson & family",
       "wealthSource": "Casinos",
-      "worth": "$30.48B",
+      "worth": "$30.5B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/miriam-adelson"
+      "profileSource": "https://billionairetracker.us/miriam-adelson",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 34504555,
@@ -16885,13 +16958,14 @@
     "name": "Lakshmi Mittal",
     "companies": [],
     "rich": {
-      "rank": 74,
+      "rank": 75,
       "name": "Lakshmi Mittal",
       "wealthSource": "Steel",
       "worth": "$29.8B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/lakshmi-mittal"
+      "profileSource": "https://billionairetracker.us/lakshmi-mittal",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 512243,
@@ -16926,13 +17000,14 @@
     "name": "Vladimir Potanin",
     "companies": [],
     "rich": {
-      "rank": 75,
+      "rank": 76,
       "name": "Vladimir Potanin",
       "wealthSource": "Metals",
       "worth": "$29.74B",
       "country": "Russia",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/vladimir-potanin"
+      "profileSource": "https://billionairetracker.us/vladimir-potanin",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 966006,
@@ -16967,13 +17042,14 @@
     "name": "Henry Samueli",
     "companies": [],
     "rich": {
-      "rank": 76,
+      "rank": 74,
       "name": "Henry Samueli",
       "wealthSource": "Semiconductors",
-      "worth": "$29.68B",
+      "worth": "$29.84B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/henry-samueli"
+      "profileSource": "https://billionairetracker.us/henry-samueli",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1576945,
@@ -17014,7 +17090,8 @@
       "worth": "$29.62B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/robert-pera"
+      "profileSource": "https://billionairetracker.us/robert-pera",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 36103134,
@@ -17048,7 +17125,8 @@
       "worth": "$29.48B",
       "country": "Russia",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/vagit-alekperov"
+      "profileSource": "https://billionairetracker.us/vagit-alekperov",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 965991,
@@ -17086,10 +17164,11 @@
       "rank": 79,
       "name": "Lyndal Stephens Greth & family",
       "wealthSource": "Oil & gas",
-      "worth": "$28.62B",
+      "worth": "$28.59B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/lyndal-stephens-greth"
+      "profileSource": "https://billionairetracker.us/lyndal-stephens-greth",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "missing": true,
@@ -17106,7 +17185,8 @@
       "worth": "$28.5B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/david-tepper"
+      "profileSource": "https://billionairetracker.us/david-tepper",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 4770341,
@@ -17147,7 +17227,8 @@
       "worth": "$28.3B",
       "country": "Russia",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/leonid-mikhelson"
+      "profileSource": "https://billionairetracker.us/leonid-mikhelson",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 27544155,
@@ -17182,13 +17263,14 @@
     "name": "Tom Brown",
     "companies": [],
     "rich": {
-      "rank": 82,
+      "rank": 84,
       "name": "Tom Brown",
       "wealthSource": "Artificial intelligence",
-      "worth": "$28.08B",
+      "worth": "$27.93B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/tom-brown"
+      "profileSource": "https://billionairetracker.us/tom-brown",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 84859765,
@@ -17222,7 +17304,8 @@
       "worth": "$28.01B",
       "country": "Germany",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/reinhold-wuerth"
+      "profileSource": "https://billionairetracker.us/reinhold-wuerth",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1324466,
@@ -17257,13 +17340,14 @@
     "name": "Sam McCandlish",
     "companies": [],
     "rich": {
-      "rank": 84,
+      "rank": 85,
       "name": "Sam McCandlish",
       "wealthSource": "Artificial intelligence",
-      "worth": "$27.99B",
+      "worth": "$27.84B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/sam-mccandlish"
+      "profileSource": "https://billionairetracker.us/sam-mccandlish",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "missing": true,
@@ -17274,13 +17358,14 @@
     "name": "Christopher Olah",
     "companies": [],
     "rich": {
-      "rank": 85,
+      "rank": 87,
       "name": "Christopher Olah",
       "wealthSource": "Artificial intelligence",
-      "worth": "$27.93B",
+      "worth": "$27.78B",
       "country": "Canada",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/christopher-olah"
+      "profileSource": "https://billionairetracker.us/christopher-olah",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 82338417,
@@ -17308,13 +17393,14 @@
     "name": "Jared Kaplan",
     "companies": [],
     "rich": {
-      "rank": 86,
+      "rank": 88,
       "name": "Jared Kaplan",
       "wealthSource": "Artificial intelligence",
-      "worth": "$27.87B",
+      "worth": "$27.72B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jared-kaplan"
+      "profileSource": "https://billionairetracker.us/jared-kaplan",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 82265813,
@@ -17349,13 +17435,14 @@
     "name": "Jack Clark",
     "companies": [],
     "rich": {
-      "rank": 87,
+      "rank": 89,
       "name": "Jack Clark",
       "wealthSource": "Artificial intelligence",
-      "worth": "$27.86B",
+      "worth": "$27.71B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jack-clark"
+      "profileSource": "https://billionairetracker.us/jack-clark",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 80302299,
@@ -17383,13 +17470,14 @@
     "name": "Daniela Amodei",
     "companies": [],
     "rich": {
-      "rank": 88,
+      "rank": 91,
       "name": "Daniela Amodei",
       "wealthSource": "Artificial intelligence",
-      "worth": "$27.74B",
+      "worth": "$27.6B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/daniela-amodei"
+      "profileSource": "https://billionairetracker.us/daniela-amodei",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 75667888,
@@ -17417,13 +17505,14 @@
     "name": "Dario Amodei",
     "companies": [],
     "rich": {
-      "rank": 89,
+      "rank": 94,
       "name": "Dario Amodei",
       "wealthSource": "Artificial intelligence",
-      "worth": "$27.67B",
+      "worth": "$27.52B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/dario-amodei"
+      "profileSource": "https://billionairetracker.us/dario-amodei",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 74329563,
@@ -17461,10 +17550,11 @@
       "rank": 90,
       "name": "MacKenzie Scott",
       "wealthSource": "Amazon",
-      "worth": "$27.64B",
+      "worth": "$27.69B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/mackenzie-scott"
+      "profileSource": "https://billionairetracker.us/mackenzie-scott",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 24808122,
@@ -17492,13 +17582,14 @@
     "name": "Dilip Shanghvi",
     "companies": [],
     "rich": {
-      "rank": 91,
+      "rank": 86,
       "name": "Dilip Shanghvi",
       "wealthSource": "Pharmaceuticals",
-      "worth": "$27.59B",
+      "worth": "$27.81B",
       "country": "India",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/dilip-shanghvi"
+      "profileSource": "https://billionairetracker.us/dilip-shanghvi",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1258683,
@@ -17532,7 +17623,8 @@
       "worth": "$27.59B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/stanley-kroenke"
+      "profileSource": "https://billionairetracker.us/stanley-kroenke",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 5336231,
@@ -17573,7 +17665,8 @@
       "worth": "$27.56B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/israel-englander"
+      "profileSource": "https://billionairetracker.us/israel-englander",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 38905478,
@@ -17608,13 +17701,14 @@
     "name": "Jay Y. Lee",
     "companies": [],
     "rich": {
-      "rank": 94,
+      "rank": 82,
       "name": "Jay Y. Lee",
       "wealthSource": "Samsung",
-      "worth": "$27.41B",
+      "worth": "$28.15B",
       "country": "South Korea",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/jay-y-lee"
+      "profileSource": "https://billionairetracker.us/jay-y-lee",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 43209272,
@@ -17652,10 +17746,11 @@
       "rank": 95,
       "name": "Chen Tianshi",
       "wealthSource": "Semiconductors",
-      "worth": "$27.01B",
+      "worth": "$26.98B",
       "country": "China",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/chen-tianshi"
+      "profileSource": "https://billionairetracker.us/chen-tianshi",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 79864929,
@@ -17688,7 +17783,8 @@
       "worth": "$26.67B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/steve-cohen"
+      "profileSource": "https://billionairetracker.us/steve-cohen",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 1981529,
@@ -17729,7 +17825,8 @@
       "worth": "$26.41B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/rupert-murdoch"
+      "profileSource": "https://billionairetracker.us/rupert-murdoch",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 26091,
@@ -17770,7 +17867,8 @@
       "worth": "$26.13B",
       "country": "Cyprus",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/vinod-adani"
+      "profileSource": "https://billionairetracker.us/vinod-adani",
+      "asOf": "2026-12-07"
     },
     "wiki": {
       "pageid": 72844470,
@@ -17798,13 +17896,14 @@
     "name": "John Tu",
     "companies": [],
     "rich": {
-      "rank": 99,
+      "rank": 98,
       "name": "John Tu",
       "wealthSource": "Computer hardware",
       "worth": "$25.67B",
       "country": "United States",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/john-tu"
+      "profileSource": "https://billionairetracker.us/john-tu",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 13360642,
@@ -17832,13 +17931,14 @@
     "name": "Suleiman Kerimov",
     "companies": [],
     "rich": {
-      "rank": 100,
+      "rank": 99,
       "name": "Suleiman Kerimov & family",
       "wealthSource": "Gold",
       "worth": "$25.66B",
       "country": "Russia",
       "sourceUrl": "https://billionairetracker.us/billionaires",
-      "profileSource": "https://billionairetracker.us/suleiman-kerimov-family"
+      "profileSource": "https://billionairetracker.us/suleiman-kerimov-family",
+      "asOf": "2026-12-08"
     },
     "wiki": {
       "pageid": 3548462,
@@ -17976,6 +18076,24 @@
     "rich": null,
     "wiki": {
       "missing": true
+    }
+  },
+  {
+    "name": "David Sun",
+    "companies": [],
+    "rich": {
+      "rank": 100,
+      "name": "David Sun",
+      "wealthSource": "Computer hardware",
+      "worth": "$25.65B",
+      "country": "United States",
+      "sourceUrl": "https://billionairetracker.us/billionaires",
+      "profileSource": "https://billionairetracker.us/david-sun",
+      "asOf": "2026-12-08"
+    },
+    "wiki": {
+      "missing": true,
+      "name": "David Sun"
     }
   }
 ]

@@ -10,6 +10,8 @@ for f in out.rglob('*.html'):
  for el in s.select('script[type="application/ld+json"]'):
   try:json.loads(el.string)
   except:errors.append((p,'invalid schema'))
+ for im in s.select('img[src^="/_leadership-assets/"]'):
+  if not (out/im['src'].lstrip('/')).exists():errors.append((p,'missing portrait '+im['src']))
  for a in s.select('[href]'):
   u=a['href'].split('#')[0].split('?')[0]
   if u.startswith(('/ceo/','/richest-people/','/_leadership-assets/')):
@@ -17,10 +19,10 @@ for f in out.rglob('*.html'):
    if u.endswith('/'):target=target/'index.html'
    if not target.exists():errors.append((p,'broken link '+u))
  if '—' in s.get_text():errors.append((p,'em dash'))
- if '/2026-12-07/' not in p and s.select_one('meta[name="robots"]')['content'].startswith('noindex'):errors.append((p,'unexpected noindex'))
+ if not re.search(r'/\d{4}-\d{2}-\d{2}/',p) and s.select_one('meta[name="robots"]')['content'].startswith('noindex'):errors.append((p,'unexpected noindex'))
 root=ET.parse(out/'ceo/sitemap.xml');locs=[e.text for e in root.findall('.//{*}loc')]
 assert len(locs)==len(set(locs))
-assert len(locs)==605,(len(locs),'expected 601 people plus 4 hubs/editions')
+assert len(locs)==len(m['pages']),(len(locs),len(m['pages']))
 assert m['companies']==500 and m['ranking']==100
 s=BeautifulSoup((out/'ceo/index.html').read_text(),'html.parser');assert len(s.select('.company-row'))==500
 s=BeautifulSoup((out/'richest-people/index.html').read_text(),'html.parser');assert len(s.select('.rank-row'))==110
