@@ -4,15 +4,22 @@ const root=path.resolve(__dirname,'../..'),stage=path.join(root,'.mover-news-bui
 fs.rmSync(stage,{recursive:true,force:true});fs.mkdirSync(stage);
 for(const dir of ['components','lib','styles','data','context','contexts','hooks','utils','types','@types','interfaces','layouts','views','_posts'])if(fs.existsSync(path.join(root,dir)))fs.cpSync(path.join(root,dir),path.join(stage,dir),{recursive:true});
 for(const f of ['package.json','tsconfig.json','next-env.d.ts','postcss.config.js','tailwind.config.js','tailwind.config.ts','stockerSession.tsx','mathjax-config.js'])if(fs.existsSync(path.join(root,f)))fs.copyFileSync(path.join(root,f),path.join(stage,f));
-const routes=['news','catalysts'];
+const routes=['news','catalysts','stock-market-news'];
 for(const f of ['_app.tsx','_document.tsx']){const dest=path.join(stage,'pages',f);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'pages',f),dest);}
-for(const route of routes)fs.cpSync(path.join(root,'pages',route),path.join(stage,'pages',route),{recursive:true});
+for(const route of ['news','catalysts'])fs.cpSync(path.join(root,'pages',route),path.join(stage,'pages',route),{recursive:true});
+// Refresh listing pages only; article and authenticated reader routes retain their owner.
+fs.mkdirSync(path.join(stage,'pages/stock-market-news/page'),{recursive:true});
+fs.copyFileSync(path.join(root,'pages/stock-market-news/index.tsx'),path.join(stage,'pages/stock-market-news/index.tsx'));
+const paging=fs.readFileSync(path.join(root,'pages/stock-market-news/page/[page].tsx'),'utf8')
+ .replace("export function getStaticPaths() {return {paths:[],fallback:'blocking'};}","export async function getStaticPaths(){const items=await fetchResearch();return {paths:Array.from({length:Math.max(0,Math.ceil(items.length/40)-1)},(_,i)=>({params:{page:String(i+2)}})),fallback:false};}")
+ .replace(/,?\s*revalidate:\s*60\s*,?/g,'');
+fs.writeFileSync(path.join(stage,'pages/stock-market-news/page/[page].tsx'),paging);
 fs.mkdirSync(path.join(stage,'public'),{recursive:true});
 
 fs.writeFileSync(path.join(stage,'lib/research-server.ts'),"import data from '../data/research.json';\nimport type {ResearchPreview} from './research';\nexport async function fetchResearch():Promise<ResearchPreview[]>{return data as ResearchPreview[];}\n");
 fs.symlinkSync(path.join(root,'node_modules'),path.join(stage,'node_modules'),'dir');
 // Static worker exports refresh data in the client; ISR is only for the main server build.
-for(const route of routes){const file=path.join(stage,'pages',route,'index.tsx');fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/,?\s*revalidate:\s*300\s*,?/g,''));}
+for(const route of routes){const file=path.join(stage,'pages',route,'index.tsx');fs.writeFileSync(file,fs.readFileSync(file,'utf8').replace(/,?\s*revalidate:\s*(?:60|300)\s*,?/g,''));}
 fs.writeFileSync(path.join(stage,'next.config.js'),`module.exports={output:'export',assetPrefix:'/_mover-news-assets',generateBuildId:async()=>'mover-news-'+Date.now(),trailingSlash:true,poweredByHeader:false,images:{unoptimized:true},experimental:{cpus:2}};`);
 execFileSync(process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'build'],{cwd:stage,stdio:'inherit',env:{...process.env,NEXT_BUILD_DIR:'.next',NEXT_TELEMETRY_DISABLED:'1'}});
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);

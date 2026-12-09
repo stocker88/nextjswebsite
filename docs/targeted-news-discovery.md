@@ -37,3 +37,13 @@ The shared `pages` concurrency group serializes cooperating publishers. Keep
 the main workflow disabled unless a separate full-site release is intended.
 Tests: `node scripts/partial/news-sitemaps-check.cjs`. Release verification:
 `node scripts/partial/news-live-check.cjs` (reads the synchronized local feeds).
+
+December 9 landing-page freshness fix: the hourly mover-news export also refreshes
+`/stock-market-news/` and its numbered listing pages from `researchPreviews`.
+Individual research articles and authenticated notification links keep their
+existing reader route. `route-feed-pages.cjs` installs only the narrow listing,
+catalyst and Results routes after assets are uploaded. This prevents legacy
+website HTML from winning over the independently refreshed publisher. It backs
+up route configuration, rejects unexpected owners and verifies unrelated routes
+remain unchanged. Live checks verify the landing pages as well as articles.
+The Results workflow reconciles its own route group each run.

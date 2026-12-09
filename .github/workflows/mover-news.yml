@@ -20,14 +20,15 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
+      - run: node scripts/partial/feed-routing-check.cjs
       - run: node scripts/partial/news-sitemaps-check.cjs
-      - run: node scripts/sync-mover-research.cjs && node scripts/sync-market-briefings.cjs && node scripts/mover-news-check.cjs && node scripts/briefings-check.cjs
+      - run: node scripts/sync-research.js && node scripts/sync-mover-research.cjs && node scripts/sync-market-briefings.cjs && node scripts/mover-news-check.cjs && node scripts/briefings-check.cjs
       - name: Reuse identical news HTML and assets
         id: news-export
         uses: actions/cache@v4
         with:
           path: mover-news-out
-          key: news-export-v1-${{ hashFiles('components/**', 'lib/**', 'styles/**', 'data/**', 'context/**', 'contexts/**', 'hooks/**', 'utils/**', 'types/**', '@types/**', 'interfaces/**', 'layouts/**', 'views/**', '_posts/**', 'pages/news/**', 'pages/catalysts/**', 'pages/_app.tsx', 'pages/_document.tsx', 'scripts/partial/mover-news.cjs', 'package.json', 'yarn.lock', 'tsconfig.json', 'next-env.d.ts', 'postcss.config.js', 'tailwind.config.*', 'stockerSession.tsx', 'mathjax-config.js') }}
+          key: news-export-v1-${{ hashFiles('components/**', 'lib/**', 'styles/**', 'data/**', 'context/**', 'contexts/**', 'hooks/**', 'utils/**', 'types/**', '@types/**', 'interfaces/**', 'layouts/**', 'views/**', '_posts/**', 'pages/news/**', 'pages/catalysts/**', 'pages/stock-market-news/index.tsx', 'pages/stock-market-news/page/**', 'pages/_app.tsx', 'pages/_document.tsx', 'scripts/partial/mover-news.cjs', 'package.json', 'yarn.lock', 'tsconfig.json', 'next-env.d.ts', 'postcss.config.js', 'tailwind.config.*', 'stockerSession.tsx', 'mathjax-config.js') }}
       - run: node scripts/partial/mover-news.cjs
         if: steps.news-export.outputs.cache-hit != 'true'
       - run: node scripts/partial/news-sitemaps.cjs
@@ -39,6 +40,7 @@ jobs:
           npx --yes wrangler@4.168.0 deploy --config wrangler.mover-news.jsonc
           python3 scripts/partial/deploy-mover-news.py
           python3 scripts/partial/route-news-sitemaps.py
+          node scripts/partial/route-feed-pages.cjs news
       - name: Verify live articles and sitemap coverage
         run: node scripts/partial/news-live-check.cjs
       - name: Submit refreshed news and English sitemaps

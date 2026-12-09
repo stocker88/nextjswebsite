@@ -21,6 +21,13 @@ async function main(){
  });
  const latest=new Map();for(const a of [...rows].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt)))if(!latest.has(a.kind||'mover'))latest.set(a.kind||'mover',a);
  for(const a of latest.values())await get(a.path,html=>{if(!html.includes(a.postId||a.id))throw Error('Wrong article at '+a.path);});
+ // Check the actual landing pages too: individual articles can be fresh while indexes are misrouted.
+ for(const [path,items] of [['/news/',rows.filter(a=>a.path.startsWith('/news/'))],['/catalysts/',rows.filter(a=>a.path.startsWith('/catalysts/'))]]){
+  const newest=items.slice().sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0];
+  await get(path,html=>{if(newest&&!html.includes(newest.postId||newest.id))throw Error('Stale listing '+path);});
+ }
+ const research=read('research.json');
+ await get('/stock-market-news/',html=>{const match=html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);const props=match&&JSON.parse(match[1]).props.pageProps;if(!props||props.items?.[0]?.id!==research[0]?.id||props.total!==research.length)throw Error('Stale research listing');});
  const news=await get('/news-sitemap.xml');for(const m of news.matchAll(/<news:publication_date>([^<]+)</g))if(Date.now()-Date.parse(m[1])>48*3600000+300000)throw Error('Expired Google News entry');
  console.log('Verified',rows.length,'sitemap entries and',latest.size,'latest article types live.');
 }

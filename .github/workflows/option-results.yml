@@ -20,6 +20,7 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
+      - run: node scripts/partial/feed-routing-check.cjs
       - run: STRICT_OPTION_RESULTS=1 node scripts/sync-option-results.cjs
       - run: node scripts/partial/option-results.cjs
       - name: Publish only Results and dedicated assets
@@ -29,6 +30,7 @@ jobs:
         run: |
           npx --yes wrangler@4.168.0 deploy --config wrangler.option-results.jsonc
           python3 scripts/partial/deploy-option-results.py
+          node scripts/partial/route-feed-pages.cjs results
       - name: Verify live Results
         run: node scripts/partial/option-results-live-check.cjs
       - name: Submit Results sitemap to Google
