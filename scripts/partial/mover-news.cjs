@@ -37,3 +37,9 @@ for(const a of briefings){
  if(!html.includes(a.postId))throw Error('Missing reviewed briefing '+a.postId);
 }
 console.log('Verified',briefings.length,'recap and earnings-preview pages');
+
+// Every published article must be discoverable in its section, not just accessible by URL.
+const newsIndex=fs.readFileSync(path.join(out,'news/index.html'),'utf8'),catalystIndex=fs.readFileSync(path.join(out,'catalysts/index.html'),'utf8');
+for(const a of articles)if(!newsIndex.includes('href="/news/'+a.slug+'/"'))throw Error('Mover missing from section: '+a.id);
+for(const a of briefings){const market=['premarket','post_close','weekly'].includes(a.kind),href=(market?'/news/briefings/':'/catalysts/')+a.slug+'/';if(!(market?newsIndex:catalystIndex).includes('href="'+href+'"'))throw Error('Briefing missing from section: '+a.id);}
+console.log('Verified every published mover and briefing appears in its section');

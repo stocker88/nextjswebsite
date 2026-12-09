@@ -23,8 +23,7 @@ async function main(){
  for(const a of latest.values())await get(a.path,html=>{if(!html.includes(a.postId||a.id))throw Error('Wrong article at '+a.path);});
  // Check the actual landing pages too: individual articles can be fresh while indexes are misrouted.
  for(const [path,items] of [['/news/',rows.filter(a=>a.path.startsWith('/news/'))],['/catalysts/',rows.filter(a=>a.path.startsWith('/catalysts/'))]]){
-  const newest=items.slice().sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt))[0];
-  await get(path,html=>{if(newest&&!html.includes(newest.postId||newest.id))throw Error('Stale listing '+path);});
+  await get(path,html=>{for(const item of items)if(!html.includes('href="'+item.path+'"'))throw Error('Missing section entry '+item.path);});
  }
  const research=read('research.json');
  await get('/stock-market-news/',html=>{const match=html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);const props=match&&JSON.parse(match[1]).props.pageProps;if(!props||props.items?.[0]?.id!==research[0]?.id||props.total!==research.length)throw Error('Stale research listing');});

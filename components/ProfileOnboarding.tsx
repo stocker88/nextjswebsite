@@ -4,7 +4,7 @@ import LocalizedContent from './localization/LocalizedContent';
 import {profileCompletionDestination} from '../lib/site-auth';
 import type {ReactNode} from 'react';
 import type {User} from 'firebase/auth';
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {useRouter} from 'next/router';
 import {signOutWebsiteDevice} from '../lib/account-devices';
 import {lockedSignalPreviews,onboardingSignalPreviews,type ChartPoint} from '../lib/onboarding-signal-preview';
@@ -165,18 +165,22 @@ export function ProfileOnboarding({user,onComplete,learningOnly=false}:{user:Use
  </main></LocalizedContent>;
 }
 
-export default function ProfileOnboardingGate({user,children,onProfileReady}:{user:User;children:ReactNode;onProfileReady?:(uid:string,ready:boolean)=>void}){
+export default function ProfileOnboardingGate({user,children,onProfileReady}:{user:User|null;children:ReactNode;onProfileReady?:(uid:string,ready:boolean)=>void}){
  const router=useRouter();
- const cacheKey=`stbn.profileReady.v1:${user.uid}`;
- const [cached]=useState(()=>{try{return typeof window!=='undefined'&&sessionStorage.getItem(cacheKey)==='1'}catch{return false}});
- const [status,setStatus]=useState<'checking'|'required'|'complete'|'error'>(cached?'complete':'checking'),[attempt,setAttempt]=useState(0);
- useEffect(()=>{trackSignupProgress('profile_check',status==='checking'?'attempt':status==='error'?'error':'success')},[status]);
- useEffect(()=>{if(status==='checking')return observeSignupStep('profile_check')},[status,user.uid]);
- useEffect(()=>{if(status!=='checking')return;const timeout=setTimeout(()=>{if(!document.hidden)trackSignupProgress('profile_check','error','client/timeout')},10000);return()=>clearTimeout(timeout)},[status,user.uid]);
- useEffect(()=>{let active=true;if(cached)onProfileReady?.(user.uid,true);else setStatus('checking');siteProfileExists(user.uid).then(exists=>{if(!active)return;onProfileReady?.(user.uid,exists);if(exists){try{sessionStorage.setItem(cacheKey,'1')}catch{}setStatus('complete')}else{try{sessionStorage.removeItem(cacheKey)}catch{}setStatus('required')}}).catch(()=>{if(active&&!cached){onProfileReady?.(user.uid,false);setStatus('error')}});return()=>{active=false}},[user.uid,attempt,cached,cacheKey,onProfileReady]);
- if(status==='complete')return <LocalizedContent><>{children}</></LocalizedContent>;
+ const uid=user?.uid||'';
+ const cacheKey=`stbn.profileReady.v1:${uid}`;
+ const cached=useMemo(()=>{try{return !!uid&&typeof window!=='undefined'&&sessionStorage.getItem(cacheKey)==='1'}catch{return false}},[uid,cacheKey]);
+ type Status='checking'|'required'|'complete'|'error';
+ const [profile,setProfile]=useState<{uid:string;status:Status}>({uid,status:cached?'complete':'checking'}),[attempt,setAttempt]=useState(0);
+ const status=profile.uid===uid?profile.status:cached?'complete':'checking';
+ const setStatus=(status:Status)=>setProfile({uid,status});
+ useEffect(()=>{if(uid)trackSignupProgress('profile_check',status==='checking'?'attempt':status==='error'?'error':'success')},[status,uid]);
+ useEffect(()=>{if(uid&&status==='checking')return observeSignupStep('profile_check')},[status,uid]);
+ useEffect(()=>{if(!uid||status!=='checking')return;const timeout=setTimeout(()=>{if(!document.hidden)trackSignupProgress('profile_check','error','client/timeout')},10000);return()=>clearTimeout(timeout)},[status,uid]);
+ useEffect(()=>{if(!user)return;let active=true;if(cached)onProfileReady?.(user.uid,true);else setStatus('checking');siteProfileExists(user.uid).then(exists=>{if(!active)return;onProfileReady?.(user.uid,exists);if(exists){try{sessionStorage.setItem(cacheKey,'1')}catch{}setStatus('complete')}else{try{sessionStorage.removeItem(cacheKey)}catch{}setStatus('required')}}).catch(()=>{if(active&&!cached){onProfileReady?.(user.uid,false);setStatus('error')}});return()=>{active=false}},[uid,attempt,cached,cacheKey,onProfileReady]);
+ // The same wrapper stays mounted through auth restoration and profile refresh.
+ // Cached readiness is a UX hint; membership and device checks remain separate.
+ if(!user||status==='complete'||status==='checking')return <LocalizedContent><>{children}</></LocalizedContent>;
  if(status==='required')return <LocalizedContent><ProfileOnboarding key={user.uid} user={user} learningOnly={profileCompletionDestination(router.pathname,router.query.next)==='/learn/get-certified/'} onComplete={async()=>{try{sessionStorage.setItem(cacheKey,'1')}catch{}onProfileReady?.(user.uid,true);const next=profileCompletionDestination(router.asPath,router.query.next);try{await router.replace(next)}catch{window.location.assign(next)}setStatus('complete')}}/></LocalizedContent>;
- if(status==='checking'&&router.pathname==='/notification-post')return <>{children}</>;
- if(status==='error')return <LocalizedContent><main className={s.page}><section className={s.errorCard}><img src="/assets/images/stockerRobotIcon.png" width="54" height="54" alt=""/><h1>Let’s reconnect your profile.</h1><p>We couldn’t verify whether your profile is ready. Nothing has been changed.</p><button className={s.primary} onClick={()=>setAttempt(value=>value+1)}>Try again</button><button className={s.secondary} onClick={()=>void signOutWebsiteDevice()}>Use another account</button></section></main></LocalizedContent>;
- return <LocalizedContent><div className={s.silentGate} role="status" aria-live="polite">Loading your profile…</div></LocalizedContent>;
+ return <LocalizedContent><>{children}<aside role="status" aria-live="polite" style={{padding:'12px 20px',fontSize:14}}>Profile refresh is temporarily unavailable. <button type="button" onClick={()=>setAttempt(value=>value+1)}>Retry in the background</button></aside></></LocalizedContent>;
 }

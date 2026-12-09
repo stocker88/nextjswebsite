@@ -47,3 +47,16 @@ website HTML from winning over the independently refreshed publisher. It backs
 up route configuration, rejects unexpected owners and verifies unrelated routes
 remain unchanged. Live checks verify the landing pages as well as articles.
 The Results workflow reconciles its own route group each run.
+
+Publication completion now checks every exported mover and briefing for a link
+in its corresponding landing page, both before deployment and on the live site.
+The local publisher's shared `mover-research/website_build.py` queues one follow-up
+when an export is running, since that export may already have read the feeds.
+Queued follow-ups are deduplicated. Earnings previews use that isolated dispatcher
+as well. The hourly job remains a recovery path for a failed dispatch.
+
+Profile checks must not replace these pages with a loading screen. The shared
+account provider keeps ProfileOnboardingGate mounted while authentication restores;
+the gate renders existing content during verification, reuses its UID-scoped cache,
+and offers a nonblocking retry on connection failure. Confirmed incomplete profiles
+still use onboarding; server membership and device checks are unchanged.

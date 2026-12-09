@@ -181,7 +181,7 @@ export function SiteAccountProvider({children}:{children:ReactNode}){
   return()=>{window.removeEventListener('click',gate,true);window.removeEventListener('auxclick',gate,true)};
  },[state.user,state.ready,router,language]);
  const deviceContent=state.user&&deviceState==='limit'?<DeviceRecovery removedUntil={removedUntil} onChanged={()=>setRetry(value=>value+1)}/>:state.user&&deviceState==='error'?<main className={deviceStyle.page}><section className={deviceStyle.card}><h1>Unable to verify this device</h1><p>Please check your connection and try again.</p><button onClick={()=>setRetry(value=>value+1)}>Try this device again</button><button onClick={()=>void signOutWebsiteDevice()}>Back to sign in</button></section></main>:children;
- const content=state.user&&desktop?<ProfileOnboardingGate key={state.user.uid} user={state.user} onProfileReady={handleProfileReady}>{deviceContent}</ProfileOnboardingGate>:children;
+ const content=<ProfileOnboardingGate user={desktop?state.user:null} onProfileReady={handleProfileReady}>{deviceContent}</ProfileOnboardingGate>;
  return <AccountContext.Provider value={{...state,desktop}}><MobileAppBoundary>{content}</MobileAppBoundary>{state.ready&&<DesktopPushPrompt user={state.user} allowed={!state.user||!desktop||(profileReady&&deviceState==='allowed')}/ >}{desktop&&capacityNotice&&(!state.user||capacityNotice.uid===state.user.uid)&&<DeviceCapacityNotice notice={capacityNotice} onDismiss={()=>setCapacityNotice(null)}/>}</AccountContext.Provider>;
 }
 export const useSiteAccount=()=>useContext(AccountContext);
