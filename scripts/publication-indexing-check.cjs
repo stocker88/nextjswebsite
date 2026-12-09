@@ -17,11 +17,31 @@ const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetc
  const site=properties.find(s=>s.siteUrl==='sc-domain:stockstobuynow.ai')||properties.find(s=>s.siteUrl==='https://www.stockstobuynow.ai/');
 
  const decode=s=>s.replaceAll('&amp;','&').replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&quot;','"').replaceAll('&apos;',"'");
- const maps=['https://www.stockstobuynow.ai/news-sitemap.xml','https://www.stockstobuynow.ai/sitemaps/en-1.xml'];
+ const analystOnly=process.env.GSC_ANALYST_ONLY==='true';
+ const analystMap='https://www.stockstobuynow.ai/price-targets/sitemap.xml';
+ const feedResponse=await fetch('https://us-central1-stocker-fcda2.cloudfunctions.net/analystTargetWebsite');
+ if(!feedResponse.ok)throw Error('Analyst publication inventory unavailable: '+feedResponse.status);
+ const analystInventory=((await feedResponse.json()).items||[]).map(row=>({url:'https://www.stockstobuynow.ai'+row.articlePath,publicationDate:new Date(row.websitePublishedAt).toISOString()}));
+ const inventoryByUrl=new Map(analystInventory.map(row=>[row.url,row]));
+ const sitemapSubmissions=[];
+ const submissionUrl='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(site?.siteUrl||'sc-domain:stockstobuynow.ai')+'/sitemaps/'+encodeURIComponent(analystMap);
+ let submissionResponse=await fetch(submissionUrl,{headers});let submissionData=await submissionResponse.json();
+ if(submissionResponse.status===404||submissionResponse.ok&&Date.now()-Date.parse(submissionData.lastSubmitted||0)>86400000){
+  for(let attempt=0;attempt<2;attempt++){
+   const submitted=await fetch(submissionUrl,{method:'PUT',headers});
+   sitemapSubmissions.push({url:analystMap,checkedAt:new Date().toISOString(),httpStatus:submitted.status,accepted:submitted.ok});
+   if(submitted.ok||submitted.status<500&&submitted.status!==429)break;
+   await new Promise(resolve=>setTimeout(resolve,1000));
+  }
+  submissionResponse=await fetch(submissionUrl,{headers});submissionData=await submissionResponse.json();
+ }
+ sitemapSubmissions.push({url:analystMap,checkedAt:new Date().toISOString(),httpStatus:submissionResponse.status,receipt:submissionData});
+ const maps=analystOnly?[analystMap]:['https://www.stockstobuynow.ai/news-sitemap.xml','https://www.stockstobuynow.ai/sitemaps/en-1.xml',analystMap];
  const urls=new Map();
  for(const map of maps){const response=await fetch(map);if(!response.ok)throw Error('Sitemap unavailable: '+response.status+' '+map);const xml=await response.text();
-  for(const match of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){const block=match[1],url=decode(block.match(/<loc>(.*?)<\/loc>/)?.[1]||'');if(!/^https:\/\/www\.stockstobuynow\.ai\/(news|catalysts)\/.+/.test(url))continue;
-   urls.set(url,{url,publicationDate:block.match(/<news:publication_date>(.*?)<\/news:publication_date>/)?.[1]||urls.get(url)?.publicationDate||null});}}
+  for(const match of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)){const block=match[1],url=decode(block.match(/<loc>(.*?)<\/loc>/)?.[1]||'');if(!/^https:\/\/www\.stockstobuynow\.ai\/(news|catalysts|price-targets)\/.+/.test(url))continue;
+   if(url.includes('/price-targets/')&&!inventoryByUrl.has(url))continue;
+   urls.set(url,{url,publicationDate:inventoryByUrl.get(url)?.publicationDate||block.match(/<news:publication_date>(.*?)<\/news:publication_date>/)?.[1]||urls.get(url)?.publicationDate||null});}}
  const all=[...urls.values()].sort((a,b)=>a.url.localeCompare(b.url));
  // Rotate through every public article, keeping the inspection budget below 2,000/day.
  const offset=(Math.floor(Date.now()/3600000)*60)%Math.max(all.length,1);
@@ -35,10 +55,10 @@ const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetc
   const entry={...row,checkedAt:new Date().toISOString(),liveStatus:live.status,inspectionHttpStatus:response.status,indexStatus:index,inspectionUrl:data.inspectionResult?.inspectionResultLink||null,error:data.error||null,hasPublishedTime:/article:published_time/.test(html),hasDatePublished:/datePublished/.test(html),hasTimeElement:/<time[^>]*dateTime=|<time[^>]*datetime=/i.test(html)};
   reports.push(entry);
  }catch(e){reports.push({...row,checkedAt:new Date().toISOString(),error:String(e.message),inspectionHttpStatus:0,liveStatus:0,indexStatus:{}});}
- fs.writeFileSync('publication-indexing-report.json',JSON.stringify({checkedAt:new Date().toISOString(),totalArticles:all.length,offset,checked:reports.length,reports},null,2));
+ fs.writeFileSync('publication-indexing-report.json',JSON.stringify({checkedAt:new Date().toISOString(),totalArticles:all.length,offset,checked:reports.length,sitemapSubmissions,analystInventory,reports},null,2));
  }
  for(let i=0;i<selected.length;i+=4){await Promise.all(selected.slice(i,i+4).map(inspect));console.log('Inspected '+reports.length+' articles');if(reports.some(r=>r.inspectionHttpStatus===429))break;}
- fs.writeFileSync('publication-indexing-report.json',JSON.stringify({checkedAt:new Date().toISOString(),totalArticles:all.length,offset,checked:reports.length,reports},null,2));
+ fs.writeFileSync('publication-indexing-report.json',JSON.stringify({checkedAt:new Date().toISOString(),totalArticles:all.length,offset,checked:reports.length,sitemapSubmissions,analystInventory,reports},null,2));
  console.log(JSON.stringify({totalArticles:all.length,checked:reports.length,indexed:reports.filter(r=>r.indexStatus.verdict==='PASS').length,technicalFailures:reports.filter(r=>r.liveStatus!==200||r.inspectionHttpStatus!==200).length}));
  if(reports.some(r=>r.liveStatus!==200||r.inspectionHttpStatus!==200))process.exitCode=1;
 })().catch(e=>{console.error(e.message);process.exitCode=1});
