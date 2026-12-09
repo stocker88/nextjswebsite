@@ -1,4 +1,5 @@
 const crypto=require('node:crypto'),fs=require('node:fs');
+const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetch(url,{...options,signal:AbortSignal.timeout(20000)});
 (async()=>{
  const c=JSON.parse(process.env.GSC_SERVICE_ACCOUNT_JSON||process.env.GSC_OAUTH_JSON||'null');
  if(!c)throw Error('Search Console credential missing');
@@ -26,14 +27,17 @@ const crypto=require('node:crypto'),fs=require('node:fs');
  const offset=(Math.floor(Date.now()/3600000)*60)%Math.max(all.length,1);
  const selected=Array.from({length:Math.min(60,all.length)},(_,i)=>all[(offset+i)%all.length]);
  const reports=[];
- for(const row of selected){
+ async function inspect(row){
+ try {
   const live=await fetch(row.url,{redirect:'follow'}),html=await live.text();
   const response=await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers,body:JSON.stringify({inspectionUrl:row.url,siteUrl:site?.siteUrl||'sc-domain:stockstobuynow.ai',languageCode:'en-US'})});
   const data=await response.json();const index=data.inspectionResult?.indexStatusResult||{};
   const entry={...row,checkedAt:new Date().toISOString(),liveStatus:live.status,inspectionHttpStatus:response.status,indexStatus:index,inspectionUrl:data.inspectionResult?.inspectionResultLink||null,error:data.error||null,hasPublishedTime:/article:published_time/.test(html),hasDatePublished:/datePublished/.test(html),hasTimeElement:/<time[^>]*dateTime=|<time[^>]*datetime=/i.test(html)};
   reports.push(entry);
-  if(response.status===429)break;
+ }catch(e){reports.push({...row,checkedAt:new Date().toISOString(),error:String(e.message),inspectionHttpStatus:0,liveStatus:0,indexStatus:{}});}
+ fs.writeFileSync('publication-indexing-report.json',JSON.stringify({checkedAt:new Date().toISOString(),totalArticles:all.length,offset,checked:reports.length,reports},null,2));
  }
+ for(let i=0;i<selected.length;i+=4){await Promise.all(selected.slice(i,i+4).map(inspect));console.log('Inspected '+reports.length+' articles');if(reports.some(r=>r.inspectionHttpStatus===429))break;}
  fs.writeFileSync('publication-indexing-report.json',JSON.stringify({checkedAt:new Date().toISOString(),totalArticles:all.length,offset,checked:reports.length,reports},null,2));
  console.log(JSON.stringify({totalArticles:all.length,checked:reports.length,indexed:reports.filter(r=>r.indexStatus.verdict==='PASS').length,technicalFailures:reports.filter(r=>r.liveStatus!==200||r.inspectionHttpStatus!==200).length}));
  if(reports.some(r=>r.liveStatus!==200||r.inspectionHttpStatus!==200))process.exitCode=1;
