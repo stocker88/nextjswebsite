@@ -38,7 +38,7 @@ export default function MoverStory({article:a,research,socialImage,optionResult}
  <SessionPerformanceCard article={a}/>
  <h1>{a.title}</h1>
  <EarningsResultsCard article={a}/>
- <p className={styles.byline}>By {a.author.name}<span>Published <time dateTime={a.publishedAt}>{date(a.publishedAt)}{!sector&&' · '+time(a.publishedAt)+' ET'}</time></span></p>
+ <p className={styles.byline}>By {a.author.name}<span>Published <time dateTime={a.publishedAt}>{new Date(a.publishedAt).toLocaleString('en-US',{timeZone:'Europe/Paris',year:'numeric',month:'long',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})}</time></span></p>
  {a.postId&&<ArticlePostEngagement postId={a.postId} interactive/>}
  <nav className={styles.jumps} aria-label="In this research"><a href="#recap">The recap</a><a href="#reports">{sector?'Company financials':'Financials & technicals'}</a><a href="#company-research">Explore {sector?'the companies':a.symbol} ↓</a></nav>
  </header>
