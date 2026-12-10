@@ -3,7 +3,7 @@ on: workflow_dispatch
 permissions:
   contents: read
 concurrency:
-  group: stock-profiles-publish
+  group: research-overlay-publish
   cancel-in-progress: false
 jobs:
   publish:
@@ -24,6 +24,11 @@ jobs:
         run: |
           node -e "const fs=require('fs'),p='stock-profiles-worker/wrangler.json',c=JSON.parse(fs.readFileSync(p));delete c.routes;fs.writeFileSync('stock-profiles-worker/deploy.generated.json',JSON.stringify(c))"
           npx wrangler@4.168.0 deploy --config stock-profiles-worker/deploy.generated.json
+      - name: Refresh only the existing stock-directory handler
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 scripts/partial/deploy-stock-directory.py
       - name: Submit company sitemap
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
