@@ -6,7 +6,10 @@ def req(path='',data=None,ctype=None):
  return urllib.request.urlopen(urllib.request.Request(base+path,data=data,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],**({'Content-Type':ctype} if ctype else {})}),timeout=90)
 def api(path):
  d=json.load(req(path));assert d['success'];return d['result']
-settings=api('/settings');assert settings['bindings']==[{'type':'assets','name':'ASSETS'}],'Unexpected bindings'
+settings=api('/settings')
+assert any(b.get('type')=='assets' and b.get('name')=='ASSETS' for b in settings['bindings']),'Missing assets binding'
+assert all(b.get('type') in ['assets','service'] for b in settings['bindings']),'Unexpected binding type requires review'
+print('Preserving existing binding names:',[b['name'] for b in settings['bindings']])
 service=base.replace('/scripts/','/services/');
 service_info=json.load(urllib.request.urlopen(urllib.request.Request(service,headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN']}),timeout=60));assert service_info['success']
 environment=service_info['result']['default_environment']['environment']
