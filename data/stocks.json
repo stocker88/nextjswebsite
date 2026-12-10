@@ -178,5 +178,20 @@
       "Inventory, capital investment and free cash flow",
       "Technology transitions and manufacturing partnerships"
     ]
+  },
+  {
+    "slug": "ant",
+    "ticker": "ANT",
+    "name": "Anthropic",
+    "investorUrl": "https://investor.anthropic.com/",
+    "earningsUrl": "https://investor.anthropic.com/financials/sec-filings/default.aspx",
+    "overview": "Anthropic develops Claude AI models and tools for individuals, developers and businesses. Review its stock price, analyst targets, financial results and valuation scenarios, and learn how customer adoption and computing costs affect its outlook.",
+    "drivers": [
+      "Claude subscriptions and enterprise demand",
+      "Developer usage and API revenue",
+      "Training and inference costs",
+      "Competition and model performance",
+      "Cash flow, funding needs and share dilution"
+    ]
   }
 ]

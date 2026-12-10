@@ -1,109 +1,5 @@
 [
   {
-    "symbol": "^BVSP",
-    "name": "IBOVESPA",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^FCHI",
-    "name": "CAC 40",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^FTSE",
-    "name": "FTSE 100",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^FVX",
-    "name": "5Years Treasury Yield",
-    "sector": "",
-    "industry": "",
-    "type": "RATES",
-    "marketCap": 116
-  },
-  {
-    "symbol": "^GDAXI",
-    "name": "DAX P",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^IRX",
-    "name": "13Weeks Treasury Yield",
-    "sector": "",
-    "industry": "",
-    "type": "RATES",
-    "marketCap": 117
-  },
-  {
-    "symbol": "^IXIC",
-    "name": "Nasdaq Index",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^N225",
-    "name": "Nikkei 225",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^RUT",
-    "name": "Russell Small Caps",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": 120
-  },
-  {
-    "symbol": "^SPX",
-    "name": "S&P 500 INDEX",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": null
-  },
-  {
-    "symbol": "^TNX",
-    "name": "10Years Treasury Yield",
-    "sector": "",
-    "industry": "",
-    "type": "RATES",
-    "marketCap": 118
-  },
-  {
-    "symbol": "^TYX",
-    "name": "20Years Treasury Yield",
-    "sector": "",
-    "industry": "",
-    "type": "RATES",
-    "marketCap": 119
-  },
-  {
-    "symbol": "^VIX",
-    "name": "Volatility",
-    "sector": "",
-    "industry": "",
-    "type": "INDEX",
-    "marketCap": 110
-  },
-  {
     "symbol": "A",
     "name": "Agilent Technologies",
     "sector": "Healthcare",
@@ -790,6 +686,14 @@
     "industry": "",
     "type": "CRYPTOCURRENCY",
     "marketCap": 394219616
+  },
+  {
+    "symbol": "ANT",
+    "name": "Anthropic",
+    "sector": "Technology",
+    "industry": "Software - Application",
+    "type": "EQUITY",
+    "marketCap": 1592897437696
   },
   {
     "symbol": "ANT-USD",
@@ -10294,5 +10198,109 @@
     "industry": "Drug Manufacturers - Specialty & Generic",
     "type": "EQUITY",
     "marketCap": 32322487898
+  },
+  {
+    "symbol": "^BVSP",
+    "name": "IBOVESPA",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^FCHI",
+    "name": "CAC 40",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^FTSE",
+    "name": "FTSE 100",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^FVX",
+    "name": "5Years Treasury Yield",
+    "sector": "",
+    "industry": "",
+    "type": "RATES",
+    "marketCap": 116
+  },
+  {
+    "symbol": "^GDAXI",
+    "name": "DAX P",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^IRX",
+    "name": "13Weeks Treasury Yield",
+    "sector": "",
+    "industry": "",
+    "type": "RATES",
+    "marketCap": 117
+  },
+  {
+    "symbol": "^IXIC",
+    "name": "Nasdaq Index",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^N225",
+    "name": "Nikkei 225",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^RUT",
+    "name": "Russell Small Caps",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": 120
+  },
+  {
+    "symbol": "^SPX",
+    "name": "S&P 500 INDEX",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": null
+  },
+  {
+    "symbol": "^TNX",
+    "name": "10Years Treasury Yield",
+    "sector": "",
+    "industry": "",
+    "type": "RATES",
+    "marketCap": 118
+  },
+  {
+    "symbol": "^TYX",
+    "name": "20Years Treasury Yield",
+    "sector": "",
+    "industry": "",
+    "type": "RATES",
+    "marketCap": 119
+  },
+  {
+    "symbol": "^VIX",
+    "name": "Volatility",
+    "sector": "",
+    "industry": "",
+    "type": "INDEX",
+    "marketCap": 110
   }
 ]

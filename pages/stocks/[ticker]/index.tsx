@@ -78,6 +78,7 @@ export default function Stock({
           {predictionPage ? predictionName(stock) : stock.name} (<span data-stock-symbol={stock.ticker}>{stock.ticker}</span>) {predictionPage ? 'stock price prediction' : 'stock research'}
         </h1>
         <p>{stock.overview}</p>
+        {stock.ticker==='ANT'&&<p><img src="https://firebasestorage.googleapis.com/v0/b/stocker-fcda2.appspot.com/o/stock-catalog-logos%2FANT-b7439438aabd5702.webp?alt=media&token=177bf252-36aa-4f96-80df-87a10d71e118" alt="Anthropic logo" width="64" height="64" style={{display:'inline-block',borderRadius:12,verticalAlign:'middle',marginRight:12}}/><Link href="/ceo/dario-amodei/">Dario Amodei, Anthropic co-founder and CEO →</Link></p>}
         <p>
           <Link href={earningsPath}>Earnings research</Link> ·{" "}
           <Link href={predictionPage ? companyPath : predictionPath(stock)}>{predictionPage ? "Company research overview" : "Stock price prediction & scenarios"}</Link> · <Link href="/prediction/">Search predictions</Link> ·{" "}
