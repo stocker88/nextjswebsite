@@ -20,7 +20,7 @@ async function main(){
  const stateFile=path.join(dir,'state.json'),state=read(stateFile)||{};
  const limit=Math.max(0,Math.min(3000,Number(process.env.IWV_REFRESH_LIMIT||60)));
  const interval=Math.max(2500,Number(process.env.IWV_REFRESH_INTERVAL_MS||2500));
- const now=Date.now(),refreshAge=3*86400000,deadline=now+Number(process.env.IWV_REFRESH_BUDGET_MS||480000);
+ const now=Date.now(),refreshAge=86400000,deadline=now+Number(process.env.IWV_REFRESH_BUDGET_MS||480000);
  // Prioritize stocks without a usable snapshot, then the oldest successful refresh.
  const work=universe.stocks.map(({symbol})=>{
   const local=read(path.join(dir,symbol+'.json'));
@@ -28,7 +28,7 @@ async function main(){
   const seed=seedFinancial?{...seedFinancial,detail:seedDetail}:null;
   const snapshot=[local,seed].filter(v=>valid(v?.detail,symbol)&&Array.isArray(v?.financials)).sort((a,b)=>Date.parse(b.updatedAt||b.detail.updatedAt)-Date.parse(a.updatedAt||a.detail.updatedAt))[0]||null;
   if(snapshot){fs.writeFileSync(path.join(dir,symbol+'.json'),JSON.stringify(snapshot));publish(snapshot);}
-  return {symbol,detail:snapshot?.detail,last:Math.max(state[symbol]?.success||0,Date.parse(snapshot?.updatedAt||'')||0)};
+  return {symbol,detail:snapshot?.detail,last:snapshot?.schemaVersion===2?Math.max(state[symbol]?.success||0,Date.parse(snapshot?.updatedAt||'')||0):0};
  }).filter(v=>(!v.detail||now-v.last>refreshAge)&&now-(state[v.symbol]?.snapshotAttempt||0)>86400000).sort((a,b)=>Number(!!a.detail)-Number(!!b.detail)||a.last-b.last).slice(0,limit);
  let completed=0,failed=0,bytes=0,nextStart=0;
  const queue=[...work];

@@ -1,3 +1,4 @@
+import {mergeResearchSnapshots} from './research-freshness';
 import {makePeerCompany,industrySlug,quantile} from './peer-analysis';
 import type {IndustrySummary} from './peer-analysis';
 import fs from 'fs';
@@ -11,7 +12,7 @@ export function loadStockResearch(symbol:string):ResearchBundle{
  const detail:Detail|null=read('public/earnings-data/'+symbol+'.json');
  const expanded=read('public/company-financials/'+symbol+'.json');
  const expandedSnapshot=expanded&&detail?{...expanded,detail,peers:(expanded.peers||[]).map((p:any)=>({...p,detail:read('public/earnings-data/'+p.symbol+'.json'),financials:read('public/company-financials/'+p.symbol+'.json')?.financials||[]}))}:null;
- const snapshot:Snapshot|null=saved[symbol]||expandedSnapshot||(detail?{symbol,detail,updatedAt:detail.updatedAt,financials:[],technicals:{},shortInterest:null,peers:detail.peers.map(p=>({...p,detail:read('public/earnings-data/'+p.symbol+'.json'),financials:[]}))}:null);
+ const snapshot:Snapshot|null=mergeResearchSnapshots(saved[symbol],expandedSnapshot)||(detail?{symbol,detail,updatedAt:detail.updatedAt,financials:[],technicals:{},shortInterest:null,peers:detail.peers.map(p=>({...p,detail:read('public/earnings-data/'+p.symbol+'.json'),financials:[]}))}:null);
  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
  const end=new Date(Date.parse(today+'T12:00Z')+14*86400000).toISOString().slice(0,10);
  const calendar=read('data/market-calendar.json');

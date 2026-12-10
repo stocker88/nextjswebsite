@@ -1,5 +1,7 @@
 name: Deploy prediction pages only
 on:
+  schedule:
+    - cron: '35 5 * * *'
   workflow_dispatch:
     inputs:
       language:
@@ -15,7 +17,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: predictions-${{ inputs.language }}
+  group: predictions-${{ inputs.language || 'en' }}
   cancel-in-progress: false
 jobs:
   deploy:
@@ -23,7 +25,7 @@ jobs:
     timeout-minutes: 180
     environment: github-pages
     env:
-      PREDICTION_LANGUAGE: ${{ inputs.language }}
+      PREDICTION_LANGUAGE: ${{ inputs.language || 'en' }}
       NODE_OPTIONS: --max-old-space-size=2048
     steps:
       - uses: actions/checkout@v4
@@ -32,13 +34,29 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
-      - run: node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs && node scripts/prediction-migration-check.cjs && node scripts/prediction-sitemap-memory-check.cjs
+      - run: node scripts/prediction-freshness-check.cjs && node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs && node scripts/prediction-migration-check.cjs && node scripts/prediction-sitemap-memory-check.cjs
       - name: Refresh company prices from the approved source
-        if: ${{ inputs.refresh_prices }}
+        if: ${{ github.event_name == 'schedule' || inputs.refresh_prices }}
         run: |
           node scripts/sync-earnings.cjs
           node scripts/sync-added-companies.cjs
           node scripts/sync-seo-market-history.cjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .cache/iwv
+          key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: iwv-research-v1-
+      - name: Refresh research articles and financial statements
+        env:
+          IWV_REFRESH_LIMIT: "120"
+        run: |
+          node scripts/sync-prediction-research.cjs
+          node scripts/sync-stock-research.cjs
+          node scripts/sync-iwv-research.cjs
+      - uses: actions/cache/save@v4
+        with:
+          path: .cache/iwv
+          key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Prepare isolated compressed build storage
         run: bash scripts/github-pages/prepare-build-volume.sh
       - name: Build only the selected prediction language
@@ -46,7 +64,7 @@ jobs:
       - name: Save prediction deployment artifact
         uses: actions/upload-artifact@v4
         with:
-          name: prediction-${{ inputs.language }}
+          name: prediction-${{ inputs.language || 'en' }}
           path: |
             prediction-out
             wrangler.predictions.generated.json
@@ -65,7 +83,7 @@ jobs:
           curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-after.html
           cmp /tmp/home-before.html /tmp/home-after.html
       - name: Submit canonical English prediction sitemap index
-        if: ${{ inputs.language == 'en' }}
+        if: ${{ !inputs.language || inputs.language == 'en' }}
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
@@ -77,5 +95,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: prediction-verification-${{ inputs.language }}
+          name: prediction-verification-${{ inputs.language || 'en' }}
           path: prediction-sitemap-submission.txt
