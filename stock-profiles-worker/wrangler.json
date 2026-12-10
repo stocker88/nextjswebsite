@@ -1,0 +1,55 @@
+{
+  "name": "stockstobuynow-stock-profiles",
+  "account_id": "4e00a3eed53a095fe547ea7a997ebc51",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.mjs",
+  "workers_dev": false,
+  "assets": {
+    "directory": "../stock-profiles-out",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    {
+      "pattern": "www.stockstobuynow.ai/stocks",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/stocks/",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/stocks/page/*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/stocks/ant",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/stocks/ant/*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/stocks/sitemap.xml",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/_stock-profile-assets/*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/_next/data/stock-profiles-v1/*",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/assets/logo/ANT.webp",
+      "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/earnings-data/ANT.json",
+      "zone_name": "stockstobuynow.ai"
+    }
+  ]
+}

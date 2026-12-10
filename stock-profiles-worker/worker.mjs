@@ -1,0 +1,1 @@
+export default {async fetch(request,env){const u=new URL(request.url);if(u.pathname.startsWith('/_next/data/stock-profiles-v1/'))u.pathname='/_stock-profile-assets'+u.pathname;return env.ASSETS.fetch(new Request(u,request));}};
