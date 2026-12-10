@@ -65,8 +65,10 @@ with tempfile.TemporaryDirectory() as temp:
  const page=await handler.fetch(new Request('https://www.stockstobuynow.ai'+route),env,{});
  const html=await page.text();if(!html.includes('Anthropic')||!html.includes('stock-profiles-v1'))throw new Error('Footer verification failed '+route);
  }
- const other=await handler.fetch(new Request('https://www.stockstobuynow.ai/untouched-test/'),env,{});
- if(await other.text()!=='existing-assets')throw new Error('Existing asset handler failed');
+ for(const path of ['/untouched-test/','/stocks/aapl/','/stocks/aapl/forecast/','/stocks-to-buy/']){
+ const other=await handler.fetch(new Request('https://www.stockstobuynow.ai'+path),env,{});
+ if(await other.text()!=='existing-assets')throw new Error('Existing asset handler failed '+path);
+ }
  for(const route of ['/stocks/?q=Anthropic','/stocks/?q=ANT']){const r=await handler.fetch(new Request('https://www.stockstobuynow.ai'+route),env,{});if(!(await r.text()).includes('Anthropic'))throw Error('Query directory failed');}
  console.log('Preflight passed: directory queries, PDF and unchanged fallback');
  """
@@ -79,7 +81,7 @@ asset_config.setdefault('html_handling','auto-trailing-slash')
 asset_config.setdefault('not_found_handling','404-page')
 existing=asset_config.get('run_worker_first',False)
 if existing is not True:
- asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/stocks','/stocks/']))
+ asset_config['run_worker_first']=list(dict.fromkeys((existing if isinstance(existing,list) else [])+['/stocks*']))
 meta['assets']={'config':asset_config}
 parts=[('metadata',json.dumps(meta).encode(),'application/json')]+parts+[('stock-directory-overlay.mjs',wrapper.encode(),'application/javascript+module')]
 assert sum(len(b) for n,b,t in parts)<10_000_000,'Worker module size limit'
