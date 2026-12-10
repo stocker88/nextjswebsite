@@ -45,7 +45,11 @@ const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetc
  const all=[...urls.values()].sort((a,b)=>a.url.localeCompare(b.url));
  // Rotate through every public article, keeping the inspection budget below 2,000/day.
  const offset=(Math.floor(Date.now()/3600000)*60)%Math.max(all.length,1);
- const selected=Array.from({length:Math.min(60,all.length)},(_,i)=>all[(offset+i)%all.length]);
+ const rotated=Array.from({length:Math.min(60,all.length)},(_,i)=>all[(offset+i)%all.length]);
+ // Daily analyst checks inspect newly published articles before the older rotation.
+ const fresh=analystOnly?all.filter(row=>Date.parse(row.publicationDate)>=Date.now()-2*3600000).sort((a,b)=>b.publicationDate.localeCompare(a.publicationDate)):[];
+ const freshUrls=new Set(fresh.map(row=>row.url));
+ const selected=analystOnly?[...fresh,...rotated.filter(row=>!freshUrls.has(row.url))].slice(0,60):rotated;
  const reports=[];
  async function inspect(row){
  try {
