@@ -4,7 +4,9 @@ function generate(out,preview=false){
  const base=path.join(out,'prediction'),groups=new Map();
  function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,e.name);if(e.isDirectory())walk(file);else if(e.name==='index.html'){
   const html=fs.readFileSync(file,'utf8');if(/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html))continue;
-  const url=html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];assert(url&&url.startsWith(host+'/prediction/'),'Missing canonical '+file);
+  // Detach the small URL from V8's sliced string so the full page can be collected.
+  const match=html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];
+  const url=match?Buffer.from(match,'utf8').toString('utf8'):undefined;assert(url&&url.startsWith(host+'/prediction/'),'Missing canonical '+file);
   assert(!/stock-price-prediction\/20\d\d/.test(url),'Legacy year in sitemap');
   const group=url.match(/stock-price-prediction-(20\d\d)\/$/)?.[1]||url.match(/\/(today|tomorrow|next-week|next-month)\/$/)?.[1]||'overview';
   if(!groups.has(group))groups.set(group,new Set());groups.get(group).add(url);
