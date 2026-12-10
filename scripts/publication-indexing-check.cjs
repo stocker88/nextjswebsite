@@ -49,7 +49,12 @@ const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetc
  // Daily analyst checks inspect newly published articles before the older rotation.
  const fresh=analystOnly?all.filter(row=>Date.parse(row.publicationDate)>=Date.now()-2*3600000).sort((a,b)=>b.publicationDate.localeCompare(a.publicationDate)):[];
  const freshUrls=new Set(fresh.map(row=>row.url));
- const selected=analystOnly?[...fresh,...rotated.filter(row=>!freshUrls.has(row.url))].slice(0,60):rotated;
+ const rotateRows=(rows,limit)=>Array.from({length:Math.min(limit,rows.length)},(_,i)=>rows[(Math.floor(Date.now()/3600000)*limit+i)%rows.length]);
+ const analysts=all.filter(row=>inventoryByUrl.has(row.url)),others=all.filter(row=>!inventoryByUrl.has(row.url));
+ const recentAnalysts=analysts.filter(row=>Date.parse(row.publicationDate)>=Date.now()-2*3600000).sort((a,b)=>b.publicationDate.localeCompare(a.publicationDate));
+ // Reserve half of the shared hourly budget so large news inventories cannot starve analyst checks.
+ const shared=[...rotateRows(recentAnalysts.length?recentAnalysts:analysts,30),...rotateRows(others,30),...rotated];
+ const selected=analystOnly?[...fresh,...rotated.filter(row=>!freshUrls.has(row.url))].slice(0,60):[...new Map(shared.map(row=>[row.url,row])).values()].slice(0,60);
  const reports=[];
  async function inspect(row){
  try {
