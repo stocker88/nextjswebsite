@@ -21,7 +21,7 @@ jobs:
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
       - run: node scripts/partial/feed-routing-check.cjs
-      - run: node scripts/partial/news-sitemaps-check.cjs
+      - run: node scripts/partial/news-sitemaps-check.cjs && node scripts/partial/news-live-check-test.cjs
       - run: node scripts/sync-research.js && node scripts/sync-mover-research.cjs && node scripts/sync-market-briefings.cjs && node scripts/mover-news-check.cjs && node scripts/briefings-check.cjs
       - name: Reuse identical news HTML and assets
         id: news-export

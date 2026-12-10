@@ -27,7 +27,8 @@ async function main(){
  }
  const research=read('research.json');
  await get('/stock-market-news/',html=>{const match=html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);const props=match&&JSON.parse(match[1]).props.pageProps;if(!props||props.items?.[0]?.id!==research[0]?.id||props.total!==research.length)throw Error('Stale research listing');});
- const news=await get('/news-sitemap.xml');for(const m of news.matchAll(/<news:publication_date>([^<]+)</g))if(Date.now()-Date.parse(m[1])>48*3600000+300000)throw Error('Expired Google News entry');
+ // Validate within the bounded retry loop: the prior sitemap may briefly remain at an edge after deployment.
+ await get('/news-sitemap.xml',news=>{for(const m of news.matchAll(/<news:publication_date>([^<]+)</g))if(Date.now()-Date.parse(m[1])>48*3600000+300000)throw Error('Expired Google News entry');});
  console.log('Verified',rows.length,'sitemap entries and',latest.size,'latest article types live.');
 }
 main().catch(e=>{console.error(e.message);process.exitCode=1});
