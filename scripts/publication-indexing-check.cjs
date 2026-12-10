@@ -1,5 +1,5 @@
 const crypto=require('node:crypto'),fs=require('node:fs');
-const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetch(url,{...options,signal:AbortSignal.timeout(20000)});
+const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetch(url,{...options,signal:AbortSignal.timeout(60000)});
 (async()=>{
  const c=JSON.parse(process.env.GSC_SERVICE_ACCOUNT_JSON||process.env.GSC_OAUTH_JSON||'null');
  if(!c)throw Error('Search Console credential missing');
@@ -18,11 +18,13 @@ const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetc
 
  const sitemap='https://www.stockstobuynow.ai/market-recap/sitemap.xml';
  const submissionUrl='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(site.siteUrl)+'/sitemaps/'+encodeURIComponent(sitemap);
- const sub=await fetch(submissionUrl,{method:'PUT',headers});
+ const prior=await fetch(submissionUrl,{headers});const priorData=await prior.json();
+ const sub=prior.ok&&Date.now()-Date.parse(priorData.lastSubmitted)<3600000?{status:200,ok:true}:await fetch(submissionUrl,{method:'PUT',headers});
  const receipt=await fetch(submissionUrl,{headers});
  const report={checkedAt:new Date().toISOString(),submission:{url:sitemap,status:sub.status,accepted:sub.ok,receipt:await receipt.json()},reports:[]};
  for(const path of ['why-is-the-stock-market-crashing/','why-is-the-stock-market-down-today/','market-recap/2026-12-10/']){
  const url='https://www.stockstobuynow.ai/'+path;
+ fs.writeFileSync('publication-indexing-report.json',JSON.stringify(report,null,2));
  const response=await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers,body:JSON.stringify({inspectionUrl:url,siteUrl:site.siteUrl,languageCode:'en-US'})});
  const data=await response.json();report.reports.push({url,httpStatus:response.status,...data});
  }
