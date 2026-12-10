@@ -35,7 +35,8 @@ for(const file of ['pages/stocks/[ticker]/index.tsx']){const dest=path.join(stag
  const logos=Object.fromEntries(catalog.map(i=>[i.symbol,fs.existsSync(path.join(process.cwd(),'public/assets/logo',i.symbol+'.webp'))?'/assets/logo/'+encodeURIComponent(i.symbol)+'.webp':null]));
  return {props:{items:all.slice((page-1)*SIZE,page*SIZE).map(i=>({...i,logo:logos[i.symbol]})),total:all.length,page,count:catalog.length,logos}};
 }\n`;
- fs.writeFileSync(stockFile,stocks);
+ stocks=stocks.replaceAll("'/stocks?'","'/stocks/search/?'").replace('action="/stocks"','action="/stocks/search/"');
+fs.writeFileSync(stockFile,stocks);
  write('pages/stocks/page/[page].tsx',`export {default,getStaticProps} from '../index';\nimport {catalog} from '../../../lib/catalog';\nexport function getStaticPaths(){return {paths:Array.from({length:Math.ceil(catalog.length/48)-1},(_,i)=>({params:{page:String(i+2)}})),fallback:false};}\n`);
 fs.writeFileSync(path.join(stage,'next.config.js'),`module.exports={output:'export',assetPrefix:'/_stock-profile-assets',generateBuildId:async()=>'stock-profiles-v1',trailingSlash:true,poweredByHeader:false,images:{unoptimized:true},experimental:{cpus:2}};`);
 execFileSync(process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'build'],{cwd:stage,stdio:'inherit',env:{...process.env,NEXT_BUILD_DIR:'.next',NEXT_TELEMETRY_DISABLED:'1'}});
@@ -45,3 +46,5 @@ fs.mkdirSync(path.join(out,'_stock-profile-assets'));fs.cpSync(path.join(stage,'
 for(const file of ['assets/logo/ANT.webp','earnings-data/ANT.json']){const dest=path.join(out,file);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,'public',file),dest);}
 const html=fs.readFileSync(path.join(out,'stocks/ant/index.html'),'utf8');if(!html.includes('Dario Amodei')||!html.includes('Anthropic'))throw Error('Missing company content');
 fs.writeFileSync(path.join(out,'stocks/sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['/stocks/','/stocks/ant/','/stocks/ant/earnings/'].map(p=>'<url><loc>https://www.stockstobuynow.ai'+p+'</loc></url>').join('')+'</urlset>');
+
+fs.mkdirSync(path.join(out,'stocks/search'),{recursive:true});fs.copyFileSync(path.join(out,'stocks/index.html'),path.join(out,'stocks/search/index.html'));fs.copyFileSync(path.join(out,'_stock-profile-assets/_next/data/stock-profiles-v1/stocks.json'),path.join(out,'_stock-profile-assets/_next/data/stock-profiles-v1/stocks/search.json'));

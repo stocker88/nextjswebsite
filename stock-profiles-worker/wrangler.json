@@ -50,6 +50,10 @@
     {
       "pattern": "www.stockstobuynow.ai/earnings-data/ANT.json",
       "zone_name": "stockstobuynow.ai"
+    },
+    {
+      "pattern": "www.stockstobuynow.ai/stocks/search*",
+      "zone_name": "stockstobuynow.ai"
     }
   ]
 }
