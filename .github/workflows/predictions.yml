@@ -79,7 +79,12 @@ jobs:
         run: npx --yes wrangler@4.168.0 deploy --config wrangler.predictions.generated.json
       - name: Verify publication and unchanged homepage
         run: |
-          node scripts/prediction-live-check.cjs https://www.stockstobuynow.ai "$PREDICTION_LANGUAGE"
+          verified=false
+          for attempt in 1 2 3 4 5; do
+            if node scripts/prediction-live-check.cjs https://www.stockstobuynow.ai "$PREDICTION_LANGUAGE"; then verified=true; break; fi
+            sleep 20
+          done
+          test "$verified" = true
           curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-after.html
           cmp /tmp/home-before.html /tmp/home-after.html
       - name: Submit canonical English prediction sitemap index
