@@ -1015,5 +1015,10 @@
   "Loading measured activity…": "測定された活動を読み込み中…",
   "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "この期間の測定履歴はまだありません。通常の混雑状況だけでは、今週が普段より活発かどうかは分かりません。",
   "Latest reading · {date}": "最新の観測値 · {date}",
-  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "毎日更新。ゲージの下の日付は情報源の観測日です。これは日次の市場心理指数であり、リアルタイムの市場データではありません。"
+  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "毎日更新。ゲージの下の日付は情報源の観測日です。これは日次の市場心理指数であり、リアルタイムの市場データではありません。",
+  "CNN Fear and Greed Index: Latest Value & Market Outlook": "CNN恐怖と強欲指数：チャートと市場通知",
+  "Review the latest CNN Fear and Greed Index value and history. Compare market sentiment with price trends and upcoming events to assess the stock market’s next move.": "CNN恐怖と強欲指数の最新利用可能値、履歴、7指標を確認。登録して市場通知を受け取れます。",
+  "Review the latest available CNN Fear and Greed Index value, compare its history and explore the seven sentiment indicators. Use them alongside market trends and upcoming events to assess the stock market’s next move.": "CNN恐怖と強欲指数：直近の利用可能値、履歴、投資家心理を構成する7指標。0（極度の恐怖）から100（極度の強欲）です。",
+  "Pentagon Pizza Index: Latest Reading, History & Defense Stocks": "ペンタゴン・ピザ指数：活動、履歴、解説",
+  "Review the latest available Pentagon Pizza Index reading, compare activity with its history and investigate possible implications for defense stocks alongside verified news and company research.": "ペンタゴン周辺のピザ店の活動を総合履歴とともに表示し、観測データと憶測を区別します。"
 }

@@ -1015,5 +1015,10 @@
   "Loading measured activity…": "측정 활동을 불러오는 중…",
   "No measured activity history is available for this period yet. Typical popularity alone cannot show whether this week is busier than usual.": "이 기간의 측정 활동 기록은 아직 없습니다. 평소 혼잡도만으로는 이번 주가 평소보다 활발한지 알 수 없습니다.",
   "Latest reading · {date}": "최신 관측값 · {date}",
-  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "매일 업데이트됩니다. 게이지 아래 날짜는 출처의 관측일입니다. 일일 시장 심리 지수이며 실시간 시장 데이터가 아닙니다."
+  "Updated daily. The date below the gauge shows the source reading date. This is a daily sentiment index, not a real-time market feed.": "매일 업데이트됩니다. 게이지 아래 날짜는 출처의 관측일입니다. 일일 시장 심리 지수이며 실시간 시장 데이터가 아닙니다.",
+  "CNN Fear and Greed Index: Latest Value & Market Outlook": "CNN 공포와 탐욕 지수: 차트 및 시장 알림",
+  "Review the latest CNN Fear and Greed Index value and history. Compare market sentiment with price trends and upcoming events to assess the stock market’s next move.": "CNN 공포와 탐욕 지수의 최근 값, 이력, 7가지 지표를 확인하고 가입하여 실시간 시장 알림을 받으세요.",
+  "Review the latest available CNN Fear and Greed Index value, compare its history and explore the seven sentiment indicators. Use them alongside market trends and upcoming events to assess the stock market’s next move.": "CNN 공포와 탐욕 지수: 최근 이용 가능한 값, 이력, 투자 심리의 7가지 지표. 0(극도의 공포)부터 100(극도의 탐욕)까지입니다.",
+  "Pentagon Pizza Index: Latest Reading, History & Defense Stocks": "펜타곤 피자 지수: 활동, 이력 및 가이드",
+  "Review the latest available Pentagon Pizza Index reading, compare activity with its history and investigate possible implications for defense stocks alongside verified news and company research.": "펜타곤 인근 피자 가게의 보고 활동과 종합 이력 차트를 제공하며 측정 자료와 추측을 구분합니다."
 }
