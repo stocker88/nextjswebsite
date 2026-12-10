@@ -4,7 +4,7 @@ import {predictionPath,predictionStocks} from './stock-predictions';
 export const scenarioSymbols=['NVDA','MU','SNDK','TSLA'];
 export const periods=[{id:'today',label:'Today'},{id:'tomorrow',label:'Next session'},{id:'next-week',label:'Next week'},{id:'next-month',label:'Next month'},...['2026','2027','2028','2029','2030','2035'].map(id=>({id,label:id==='2026'?'End of 2026':id}))];
 export const scenarioStocks=predictionStocks.filter(s=>scenarioSymbols.includes(s.ticker));
-export const periodPath=(stock:typeof predictionStocks[number],period:string)=>predictionPath(stock)+'/'+period+'/';
+export const periodPath=(stock:typeof predictionStocks[number],period:string)=>predictionPath(stock)+(/^20\d\d$/.test(period)?'-':'/')+period+'/';
 export const readableDate=(s:string)=>new Date(s.slice(0,10)+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
 export const roundedPrice=(n:number)=>'$'+(Math.round(n/(n>=100?5:n>=10?1:0.01))*(n>=100?5:n>=10?1:0.01)).toLocaleString('en-US',{maximumFractionDigits:n<10?2:0});
 function marketHoliday(day:string){

@@ -12,7 +12,7 @@ async function get(path){
 (async()=>{
  const assets=new Set();
  for(const [slug,symbol] of stocks)for(const year of language==='en'?['2027','2030','2035']:['2027','2030']){
-  const route=prefix+'/prediction/'+slug+'/'+year+'/',html=await get(route);
+  const route=prefix+'/prediction/'+slug+(language==='en'?'-':'/')+year+'/',html=await get(route);
   assert(!/Worker threw exception|Error 1101/.test(html),route);
   assert(html.includes('https://www.stockstobuynow.ai'+route),route+' canonical');
   const data=JSON.parse(html.match(/<script[^>]*id="__NEXT_DATA__"[^>]*>(.*?)<\/script>/s)[1]);
@@ -22,6 +22,7 @@ async function get(path){
   const heading=html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1];
   assert.equal(heading,title,route+' visible heading must match its own metadata title');
   if(language==='en'&&symbol==='MU')assert.equal(title,`Micron Technology (MU) Stock Price Prediction ${year}`);
+  if(language==='en'){const old='/prediction/'+slug+'/'+year+'/';const redirect=await fetch(new URL(old,base),{redirect:'manual'});assert.equal(redirect.status,308,old);assert.equal(new URL(redirect.headers.get('location')).pathname,route);}
   const nav=JSON.parse(await get('/_next/data/'+data.buildId+route.slice(0,-1)+'.json'));assert.equal(nav.pageProps.stock.ticker,symbol);
   for(const m of html.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?[^"]*)?"/g))if(m[1].startsWith('/_prediction-assets/'))assets.add(m[1]);
   console.log('PASS',route,'price date',data.props.pageProps.detail?.priceDate);
@@ -29,5 +30,5 @@ async function get(path){
  for(const path of assets)await get(path);
  assert(assets.size>0,'Prediction page is missing its essential asset references');
  console.log('PASS',assets.size,'essential scripts and styles');
- if(language==='en'){const xml=await get('/sitemaps/predictions-2035.xml');assert((xml.match(/<loc>/g)||[]).length>2700,'2035 sitemap unexpectedly incomplete');console.log('PASS English 2035 sitemap');}
+ if(language==='en'){const xml=await get('/sitemaps/predictions-2035.xml');assert((xml.match(/<loc>/g)||[]).length>2700,'2035 sitemap unexpectedly incomplete');assert(!xml.includes('stock-price-prediction/2035/'));const index=await get('/prediction/sitemap.xml');for(const period of ['2027','2030','2035','next-week','next-month'])assert(index.includes('sitemap-'+period+'.xml'));console.log('PASS English canonical sitemap index and 2035 sitemap');}
 })().catch(e=>{console.error(e);process.exitCode=1});

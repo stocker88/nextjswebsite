@@ -18,7 +18,7 @@ const long=p.projection(detail,'2030','2026-11-24');assert(long.long);assert.equ
 assert(long.values[0]<long.values[1]&&long.values[1]<long.values[2]);
 assert.equal(p.projection(detail,'2030','2026-11-24',0,0).values[1],100);
 const urls=p.scenarioStocks.flatMap(s=>p.periods.map(h=>p.periodPath(s,h.id)));assert.equal(new Set(urls).size,40);
-assert(urls.every(u=>/^\/prediction\/.+-stock-price-prediction\/(today|tomorrow|next-week|next-month|20\d\d)\/$/.test(u)));
+assert(urls.every(u=>/^\/prediction\/.+-stock-price-prediction(?:\/(?:today|tomorrow|next-week|next-month)|-20\d\d)\/$/.test(u)));
 console.log('Prediction periods: 40 unique routes; model math, stale/future dates, insufficient history and possible split guards passed.');
 
 for(const [symbol,target] of Object.entries(p.upside2030)){const m=p.projection({...detail,symbol},'2030','2026-11-24');assert(Math.abs(m.values[1]-(p.isTechnology({symbol})?detail.price*6:target))<1e-6);assert(m.values[0]<detail.price,'Upside goal must not become a floor');assert(m.values[2]>m.values[1]);assert.equal(m.labels[1],'Upside scenario');assert.equal(p.projection({...detail,symbol},'2030','2026-11-24',0,0).values[1],100);}

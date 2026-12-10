@@ -1,0 +1,19 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const host='https://www.stockstobuynow.ai';
+function generate(out,preview=false){
+ const base=path.join(out,'prediction'),groups=new Map();
+ function walk(dir){for(const e of fs.readdirSync(dir,{withFileTypes:true})){const file=path.join(dir,e.name);if(e.isDirectory())walk(file);else if(e.name==='index.html'){
+  const html=fs.readFileSync(file,'utf8');if(/<meta[^>]*name="robots"[^>]*content="[^"]*noindex/i.test(html))continue;
+  const url=html.match(/<link[^>]*rel="canonical"[^>]*href="([^"]+)"/)?.[1];assert(url&&url.startsWith(host+'/prediction/'),'Missing canonical '+file);
+  assert(!/stock-price-prediction\/20\d\d/.test(url),'Legacy year in sitemap');
+  const group=url.match(/stock-price-prediction-(20\d\d)\/$/)?.[1]||url.match(/\/(today|tomorrow|next-week|next-month)\/$/)?.[1]||'overview';
+  if(!groups.has(group))groups.set(group,new Set());groups.get(group).add(url);
+ }}}walk(base);
+ assert((groups.get('2035')?.size||0)>(preview?0:2700),'2035 coverage unexpectedly reduced');
+ const indexes=[];for(const [group,urls]of groups){const file='sitemap-'+group+'.xml';const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+[...urls].sort().map(url=>'<url><loc>'+url+'</loc></url>').join('')+'</urlset>';fs.writeFileSync(path.join(base,file),xml);indexes.push(host+'/prediction/'+file);
+  if(group==='2035'){fs.mkdirSync(path.join(out,'sitemaps'),{recursive:true});fs.writeFileSync(path.join(out,'sitemaps/predictions-2035.xml'),xml);}
+ }
+ fs.writeFileSync(path.join(base,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+indexes.sort().map(url=>'<sitemap><loc>'+url+'</loc></sitemap>').join('')+'</sitemapindex>');
+ const coverage=Object.fromEntries([...groups].map(([k,v])=>[k,v.size]));console.log('Canonical sitemap coverage:',JSON.stringify(coverage));return coverage;
+}
+module.exports={generate};

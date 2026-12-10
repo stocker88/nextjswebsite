@@ -6,7 +6,7 @@ import {periods,historyForPeriod} from '../../../lib/prediction-periods';
 import {predictionSlug} from '../../../lib/stock-predictions';
 import {cachedPredictionStocks,cachedPredictionDetail,predictionToday,predictionEvents} from '../../../lib/prediction-cache-server';
 export default function PeriodRoute(props:PeriodProps){return <PredictionPeriodPage key={props.stock.ticker+props.period+props.detail?.priceDate} {...props}/>;}
-export function getStaticPaths(){return {paths:cachedPredictionStocks().flatMap(stock=>periods.map(period=>({params:{slug:predictionSlug(stock),period:period.id}}))),fallback:false};}
+export function getStaticPaths(){return {paths:cachedPredictionStocks().flatMap(stock=>periods.filter(p=>process.env.PREDICTION_LANGUAGE&&process.env.PREDICTION_LANGUAGE!=='en'?p.id!=='2035':!/^20\d\d$/.test(p.id)).map(period=>({params:{slug:predictionSlug(stock),period:period.id}}))),fallback:false};}
 export async function getStaticProps({params}:{params:{slug:string;period:string}}){
  const stock=cachedPredictionStocks().find(s=>predictionSlug(s)===params.slug);
  if(!stock||!periods.some(p=>p.id===params.period))return {notFound:true};

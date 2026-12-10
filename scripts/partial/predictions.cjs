@@ -25,7 +25,7 @@ async function build(){
   }else if(rel==='[slug].tsx')source=source.replace("import Stock from '../stocks/[ticker]/index';", "import Stock from '../../route-source/stocks/[ticker]/index';");
   if(process.env.PREDICTION_TEST_SLUGS&&rel!=='index.tsx'){
    const slugs=JSON.stringify(process.env.PREDICTION_TEST_SLUGS.split(','));
-   source=source.replace('predictionCatalog().map(stock =>',`predictionCatalog().filter(s=>${slugs}.includes(predictionSlug(s))).map(stock =>`).replace('cachedPredictionStocks().flatMap(stock=>',`cachedPredictionStocks().filter(s=>${slugs}.includes(predictionSlug(s))).flatMap(stock=>`);
+   source=source.replace('predictionCatalog().flatMap(stock =>',`predictionCatalog().filter(s=>${slugs}.includes(predictionSlug(s))).flatMap(stock =>`).replace('cachedPredictionStocks().flatMap(stock=>',`cachedPredictionStocks().filter(s=>${slugs}.includes(predictionSlug(s))).flatMap(stock=>`);
   }
   const target=path.join(stage,'pages',prefix,'prediction',rel);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,source);
  }
@@ -36,16 +36,8 @@ async function build(){
  fs.writeFileSync(path.join(stage,'next.config.js'),`module.exports={output:'export',assetPrefix:${JSON.stringify(assetPrefix)},generateBuildId:async()=>${JSON.stringify('prediction-'+language+'-v1')},trailingSlash:true,poweredByHeader:false,images:{unoptimized:true},staticPageGenerationTimeout:180,experimental:{cpus:2}};`);
  execFileSync(process.execPath,[path.join(root,'node_modules/next/dist/bin/next'),'build'],{cwd:stage,stdio:'inherit',env:{...process.env,NEXT_TELEMETRY_DISABLED:'1'}});
  const generated=path.join(stage,'out');
- // Generate a separate sitemap for the new English 2035 URLs, not the rest of the website.
- if(language==='en'){
-  const base=path.join(generated,'prediction'),urls=[];
-  for(const stock of fs.readdirSync(base,{withFileTypes:true}).filter(e=>e.isDirectory())){
-   const file=path.join(base,stock.name,'2035/index.html');if(!fs.existsSync(file))continue;const html=fs.readFileSync(file,'utf8');
-   if(!/name="robots" content="noindex/.test(html))urls.push('https://www.stockstobuynow.ai/prediction/'+stock.name+'/2035/');
-  }
-  assert(urls.length>(process.env.PREDICTION_TEST_SLUGS?0:100),'New 2035 sitemap is unexpectedly empty');
-  fs.mkdirSync(path.join(generated,'sitemaps'),{recursive:true});fs.writeFileSync(path.join(generated,'sitemaps/predictions-2035.xml'),'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('')+'</urlset>');
- }
+ // Canonical English URLs only, with one sitemap per horizon and an index.
+ if(language==='en')require('../prediction-sitemaps.cjs').generate(generated,!!process.env.PREDICTION_TEST_SLUGS);
  require('../compact-prediction-export.cjs').compact(generated);
  await require('../pack-localized-predictions.cjs').pack(generated);
  fs.mkdirSync(path.join(generated,assetPrefix),{recursive:true});fs.renameSync(path.join(generated,'_next'),path.join(generated,assetPrefix,'_next'));

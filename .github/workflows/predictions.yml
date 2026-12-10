@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
-      - run: node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs
+      - run: node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs && node scripts/prediction-migration-check.cjs
       - name: Refresh company prices from the approved source
         if: ${{ inputs.refresh_prices }}
         run: |
@@ -63,3 +63,17 @@ jobs:
           node scripts/prediction-live-check.cjs https://www.stockstobuynow.ai "$PREDICTION_LANGUAGE"
           curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-after.html
           cmp /tmp/home-before.html /tmp/home-after.html
+      - name: Submit canonical English prediction sitemap index
+        if: ${{ inputs.language == 'en' }}
+        env:
+          GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
+          GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
+          GSC_SITEMAP_URL: https://www.stockstobuynow.ai/prediction/sitemap.xml
+        run: |
+          set -o pipefail
+          node scripts/submit-google-news-sitemap.cjs | tee prediction-sitemap-submission.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: prediction-verification-${{ inputs.language }}
+          path: prediction-sitemap-submission.txt
