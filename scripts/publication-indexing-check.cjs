@@ -25,7 +25,12 @@ const nativeFetch=globalThis.fetch;globalThis.fetch=(url,options={})=>nativeFetc
  const all=[...urls.values()].sort((a,b)=>a.url.localeCompare(b.url));
  // Rotate through every public article, keeping the inspection budget below 2,000/day.
  const offset=(Math.floor(Date.now()/3600000)*60)%Math.max(all.length,1);
- const selected=Array.from({length:Math.min(60,all.length)},(_,i)=>all[(offset+i)%all.length]);
+ // Newly published pages must be checked promptly, not wait for the archive rotation.
+ const recent=all.filter(row=>{const age=Date.now()-Date.parse(row.publicationDate);return Number.isFinite(age)&&age>=0&&age<=48*3600000;}).sort((a,b)=>Date.parse(b.publicationDate)-Date.parse(a.publicationDate));
+ const recentOffset=recent.length>60?(Math.floor(Date.now()/3600000)*60)%recent.length:0;
+ const selected=Array.from({length:Math.min(60,recent.length)},(_,i)=>recent[(recentOffset+i)%recent.length]);
+ const selectedUrls=new Set(selected.map(row=>row.url));
+ for(let i=0;i<all.length&&selected.length<60;i++){const row=all[(offset+i)%all.length];if(!selectedUrls.has(row.url)){selected.push(row);selectedUrls.add(row.url);}}
  const reports=[];
  async function inspect(row){
  try {
