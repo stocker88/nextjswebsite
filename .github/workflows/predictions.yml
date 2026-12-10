@@ -69,6 +69,7 @@ jobs:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
           GSC_SITEMAP_URL: https://www.stockstobuynow.ai/prediction/sitemap.xml
+          GSC_ALLOW_SITEMAP_INDEX: "1"
         run: |
           set -o pipefail
           node scripts/submit-google-news-sitemap.cjs | tee prediction-sitemap-submission.txt

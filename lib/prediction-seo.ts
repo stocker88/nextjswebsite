@@ -17,7 +17,7 @@ export function predictionSeo(name:string,symbol:string,period?:string,language:
  if(scenarioPrice!==undefined&&Number.isFinite(scenarioPrice)&&scenarioPrice>0){
   const price=roundedPrice(scenarioPrice);
   const target={
-   en:`${name} (${symbol}) could reach ${price}${period?` ${/^20\d\d$/.test(period)?'by':'over'} ${/^next (week|month)$/i.test(period)?'the ':''}${period}`:''} in the higher model scenario. Explore price predictions, analyst price targets, catalysts and earnings research.`,
+   en:`${name} (${symbol}) could reach ${price}${period?` ${/^20\d\d$/.test(period)?'by':'over'} ${/^next (week|month)$/i.test(period)?'the ':''}${period}`:''} in the higher model scenario. Compare price predictions, analyst targets and catalysts to assess potential upside and downside.`,
    es:`Explora las predicciones de ${name} (${symbol})${period?` para ${period}`:''} con un escenario de precio objetivo de ${price}, gráficos interactivos, resultados, datos financieros y noticias de la empresa. Compara supuestos de crecimiento y valoración.`,
    de:`Entdecken Sie die Kursprognose für ${name} (${symbol})${period?` ${period}`:''} mit einem Kursziel-Szenario von ${price}, interaktive Charts, Ergebnisse, Finanzdaten und Unternehmensnachrichten. Vergleichen Sie Wachstums- und Bewertungsannahmen.`,
    fr:`Explorez les prévisions de ${name} (${symbol})${period?` pour ${period}`:''} avec un scénario d’objectif de cours à ${price}, les graphiques interactifs, les résultats, les données financières et les actualités. Comparez les hypothèses de croissance et de valorisation.`,
