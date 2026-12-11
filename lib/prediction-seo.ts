@@ -8,7 +8,8 @@ function basePredictionSeo(name:string,symbol:string,period?:string,language:Sit
  if(language==='fr')return {title:`${name} (${symbol}) : prévision du cours${period?` pour ${period}`:''}`,description:`Explorez les prévisions de ${name} (${symbol})${period?` pour ${period}`:''}, scénarios d’objectif de cours, graphiques interactifs, résultats et données financières. Comparez croissance et valorisation.`};
  if(language==='ja')return {title:`${name}（${symbol}）の株価予測${period?`：${period}`:''}`,description:`${name}（${symbol}）の${period?period+'の':''}株価予測、目標株価シナリオ、チャート、決算、財務データを確認。成長率と評価倍率のシナリオを比較できます。`};
  if(language==='ko')return {title:`${name}(${symbol}) 주가 예측${period?` · ${period}`:''}`,description:`${name}(${symbol})의 ${period?period+' ':''}주가 예측, 목표 주가 시나리오, 차트, 실적, 재무 데이터를 살펴보고 성장 및 밸류에이션 시나리오를 비교하세요.`};
- return {title:`${name} (${symbol}) Stock Price Prediction${period?` ${period}`:''}`,description:`Explore ${name} (${symbol}) stock price predictions${horizon}, price target scenarios, interactive charts, earnings, financials and company news. Compare growth and valuation scenarios.`};
+ const titleHorizon=period?(/^20\d\d$/.test(period)?` in ${period}`:` ${period.replace(/\b\w/g,c=>c.toUpperCase())}`):' from 2027 to 2035';
+ return {title:`This Will Be ${name}’s Stock Price${titleHorizon}`,description:`Explore ${name} (${symbol}) stock price predictions${horizon}, price target scenarios, interactive charts, earnings, financials and company news. Compare growth and valuation scenarios.`};
 }
 
 /** Use the default chart scenario, not an interactive slider or a promised return. */

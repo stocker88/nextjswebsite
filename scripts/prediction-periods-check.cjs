@@ -73,7 +73,7 @@ for(const language of ['en','es','de','fr','ja','ko']){
 }
 console.log('Technology 6x/7x endpoints, yearly compounding, unchanged downside and short horizons, and six-language rounded SEO passed.');
 
-assert.equal(seo.predictionSeo('Micron Technology','MU','2030','en',2500).title,'Micron Technology (MU) Stock Price Prediction 2030');
+assert.equal(seo.predictionSeo('Micron Technology','MU','2030','en',2500).title,'This Will Be Micron Technology’s Stock Price in 2030');
 
 for(const sector of ['Technology','Healthcare','Financial Services','Energy']){
  const detail2035={...detail,symbol:'TEST',sector};

@@ -21,7 +21,7 @@ async function get(path){
   const title=html.match(/<title[^>]*>(.*?)<\/title>/s)[1];assert(!title.includes('$'),route+' title must stay price-free');
   const heading=html.match(/<h1[^>]*>(.*?)<\/h1>/s)?.[1];
   assert.equal(heading,title,route+' visible heading must match its own metadata title');
-  if(language==='en'&&symbol==='MU')assert.equal(title,`Micron Technology (MU) Stock Price Prediction ${year}`);
+  if(language==='en'&&symbol==='MU')assert.equal(title,`This Will Be Micron Technology’s Stock Price in ${year}`);
   if(language==='en'){const old='/prediction/'+slug+'/'+year+'/';const redirect=await fetch(new URL(old,base),{redirect:'manual'});assert.equal(redirect.status,308,old);assert.equal(new URL(redirect.headers.get('location')).pathname,route);}
   const nav=JSON.parse(await get('/_next/data/'+data.buildId+route.slice(0,-1)+'.json'));assert.equal(nav.pageProps.stock.ticker,symbol);
   for(const m of html.matchAll(/(?:src|href)="([^"?]+\.(?:js|css))(?:\?[^"]*)?"/g))if(m[1].startsWith('/_prediction-assets/'))assets.add(m[1]);

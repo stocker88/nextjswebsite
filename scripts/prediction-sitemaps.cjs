@@ -13,7 +13,7 @@ function generate(out,preview=false){
   const group=url.match(/stock-price-prediction-(20\d\d)\/$/)?.[1]||url.match(/\/(today|tomorrow|next-week|next-month)\/$/)?.[1]||'overview';
   if(!groups.has(group))groups.set(group,new Set());groups.get(group).add(url);
   const embedded=html.match(/<script\b[^>]*id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
-  if(embedded){try{const p=JSON.parse(embedded).props?.pageProps||{},dates=[p.detail?.priceDate,p.bundle?.snapshot?.detail?.priceDate,...(p.bundle?.snapshot?.quarterlyFinancials||[]).map(r=>r.date),...(p.bundle?.snapshot?.financials||[]).map(r=>r.date),researchDates.get(p.stock?.ticker||p.detail?.symbol)].filter(d=>typeof d==='string'&&Number.isFinite(Date.parse(d))&&Date.parse(d)<=Date.now()).sort();if(dates.length)modified.set(url,dates.at(-1).slice(0,10));}catch{}}
+  if(embedded){try{const p=JSON.parse(embedded).props?.pageProps||{},dates=[html.match(/property="article:modified_time" content="([^"\s]+)"/)?.[1],p.detail?.priceDate,p.bundle?.snapshot?.detail?.priceDate,...(p.bundle?.snapshot?.quarterlyFinancials||[]).map(r=>r.date),...(p.bundle?.snapshot?.financials||[]).map(r=>r.date),researchDates.get(p.stock?.ticker||p.detail?.symbol)].filter(d=>typeof d==='string'&&Number.isFinite(Date.parse(d))&&Date.parse(d)<=Date.now()).sort();if(dates.length)modified.set(url,dates.at(-1).slice(0,10));}catch{}}
 
  }}}walk(base);
  assert((groups.get('2035')?.size||0)>(preview?0:2700),'2035 coverage unexpectedly reduced');

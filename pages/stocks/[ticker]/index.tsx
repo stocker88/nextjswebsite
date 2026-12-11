@@ -1,3 +1,4 @@
+import {predictionEditorialModified,predictionEditorialLabel} from '../../../lib/prediction-editorial';
 import {predictionSeo} from '../../../lib/prediction-seo';
 import {catalog} from '../../../lib/catalog';
 import {projection} from '../../../lib/prediction-periods';
@@ -58,7 +59,8 @@ export default function Stock({
       description={predictionPage ? predictionDescription : `Explore ${stock.name} (${stock.ticker}) earnings, financials, technicals, insider activity and related research. Review the stock outlook and valuation drivers.`}
     >
       <Head>
-        {predictionPage&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'WebPage',name:predictionTitle,url:`https://www.stockstobuynow.ai${canonicalPath}`,about:{'@type':'Corporation',name:stock.name,tickerSymbol:stock.ticker},isAccessibleForFree:true,inLanguage:'en-US'})}}/>}
+        {predictionPage&&<meta property="article:modified_time" content={predictionEditorialModified}/>}
+        {predictionPage&&<script type="application/ld+json" dangerouslySetInnerHTML={{__html:jsonLd({'@context':'https://schema.org','@type':'WebPage',name:predictionTitle,dateModified:predictionEditorialModified,url:`https://www.stockstobuynow.ai${canonicalPath}`,about:{'@type':'Corporation',name:stock.name,tickerSymbol:stock.ticker},isAccessibleForFree:true,inLanguage:'en-US'})}}/>}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -75,8 +77,9 @@ export default function Stock({
       </Head>
       <div className="public-copy">
         <h1>
-          {predictionPage ? predictionName(stock) : stock.name} (<span data-stock-symbol={stock.ticker}>{stock.ticker}</span>) {predictionPage ? 'stock price prediction' : 'stock research'}
+          {predictionPage ? predictionTitle : <>{stock.name} (<span data-stock-symbol={stock.ticker}>{stock.ticker}</span>) stock research</>}
         </h1>
+        {predictionPage&&<p>Updated <time dateTime={predictionEditorialModified}>{predictionEditorialLabel}</time> · Stocks to Buy Now Research</p>}
         <p>{stock.overview}</p>
         {stock.ticker==='ANT'&&<p><img src="https://firebasestorage.googleapis.com/v0/b/stocker-fcda2.appspot.com/o/stock-catalog-logos%2FANT-b7439438aabd5702.webp?alt=media&token=177bf252-36aa-4f96-80df-87a10d71e118" alt="Anthropic logo" width="64" height="64" style={{display:'inline-block',borderRadius:12,verticalAlign:'middle',marginRight:12}}/><Link href="/ceo/dario-amodei/">Dario Amodei, Anthropic co-founder and CEO →</Link></p>}
         <p>
