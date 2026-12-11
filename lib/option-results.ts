@@ -1,6 +1,6 @@
 import saved from '../data/option-result-previews.json';
 import type full from '../data/option-results.json';
-export type OptionResult=Omit<(typeof full)[number], 'quickTake'|'stock'|'graphStock'|'moves'> & {moves:((typeof full)[number]['moves'][number] & {optionType?:string;priceSelection?:{label:string}})[];quickTake?:string;graphStock?:{price:number;previousClose:number;movePct:number;asOf:string;basis:string;approximate:boolean;note:string;source:string};stock?:{movePct:number;price:number;previousClose?:number|null;asOf:string;basis:string}|null};
+export type OptionResult=Omit<(typeof full)[number], 'quickTake'|'stock'|'graphStock'|'moves'> & {moves:((typeof full)[number]['moves'][number] & {optionType?:string;priceSelection?:{label:string}})[];quickTake?:string;graphStock?:{price:number;previousClose:number;movePct:number;asOf:string;basis:string;approximate:boolean;note:string;source?:string};stock?:{movePct:number;price:number;previousClose?:number|null;asOf:string;basis:string}|null};
 export type OptionResultPreviewData=Omit<OptionResult,'recap'|'quickTake'|'text'> & {previewSummary:string};
 export const optionResults:OptionResultPreviewData[]=saved;
 const canonical=(symbol:string)=>symbol.trim().toUpperCase().replace(/\./g,'-');
@@ -28,3 +28,4 @@ export function optionResultPeriod(result:Pick<OptionResult,'stock'|'moves'|'ses
  }
  return result.stock?.basis==='past_24_hours'?'Past 24 hours':'Since previous session close';
 }
+
