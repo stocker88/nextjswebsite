@@ -27,7 +27,7 @@ function newsXml(entries,previous,now=Date.now()){
 async function build(){
  const root=path.resolve(__dirname,'../..'),out=path.join(root,'mover-news-out');
  const read=file=>JSON.parse(fs.readFileSync(path.join(root,'data',file),'utf8'));
- const entries=[...read('mover-research.json').map(a=>({...a,path:'/news/'+a.slug+'/'})),...read('market-briefings.json').map(a=>({...a,path:(['premarket','post_close','weekly'].includes(a.kind)?'/news/briefings/':'/catalysts/')+a.slug+'/'}))];
+ const entries=[...read('mover-research.json').map(a=>({...a,path:'/news/'+a.slug+'/'})),...read('market-briefings.json').map(a=>({...a,path:(['premarket','post_close','weekly','market_outlook'].includes(a.kind)?'/news/briefings/':'/catalysts/')+a.slug+'/'}))];
  for(const e of entries){if(!Number.isFinite(Date.parse(e.publishedAt))||!e.title||!fs.existsSync(path.join(out,e.path,'index.html')))throw Error('Do not advertise an unbuilt article: '+e.path);}
  async function get(p){const r=await fetch(SITE+p,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Live sitemap unavailable '+p);return r.text();}
  const [index,english,news]=await Promise.all(['/sitemap.xml','/sitemaps/en-1.xml','/news-sitemap.xml'].map(get));
