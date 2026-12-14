@@ -3,7 +3,7 @@ async function main(){
  const root=path.resolve(__dirname,'../..'),base='https://www.stockstobuynow.ai';
  const read=f=>JSON.parse(fs.readFileSync(path.join(root,'data',f),'utf8'));
  const movers=read('mover-research.json'),briefings=read('market-briefings.json');
- const rows=[...movers.map(a=>({...a,path:'/news/'+a.slug+'/'})),...briefings.map(a=>({...a,path:(['premarket','post_close','weekly'].includes(a.kind)?'/news/briefings/':'/catalysts/')+a.slug+'/'}))];
+ const rows=[...movers.map(a=>({...a,path:'/news/'+a.slug+'/'})),...briefings.map(a=>({...a,path:(['premarket','post_close','weekly','market_outlook'].includes(a.kind)?'/news/briefings/':'/catalysts/')+a.slug+'/'}))];
  async function get(p,validate=()=>{}){
   for(let attempt=0;attempt<4;attempt++){
    try{
