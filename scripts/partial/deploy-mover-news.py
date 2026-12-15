@@ -1,5 +1,5 @@
 """Publish only news, briefings, catalysts and discovery; preserve other services."""
-import tempfile,base64,os,json,urllib.request,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib
+import tempfile,base64,os,json,urllib.request,urllib.error,email.parser,email.policy,uuid,pathlib,gzip,mimetypes,subprocess,re,hashlib,time
 root=pathlib.Path(__file__).resolve().parents[2]
 base='https://api.cloudflare.com/client/v4/accounts/'+os.environ['CLOUDFLARE_ACCOUNT_ID']+'/workers/scripts/stockstobuynow-research'
 def req(path='',data=None,ctype=None):
@@ -63,5 +63,14 @@ for n,b,t in parts:
 chunks += [('--'+boundary+'--\r\n').encode()]
 old=api('/deployments');(root/'mover-news-before.json').write_text(json.dumps(old))
 request=urllib.request.Request(base,data=b''.join(chunks),method='PUT',headers={'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'],'Content-Type':'multipart/form-data; boundary='+boundary})
-r=json.load(urllib.request.urlopen(request,timeout=90));assert r['success']
+for attempt in range(4):
+ try:
+  with urllib.request.urlopen(request,timeout=90) as response:r=json.load(response)
+  if not r.get('success'):raise RuntimeError('Cloudflare overlay PUT returned unsuccessful response: '+json.dumps(r)[:2000])
+  break
+ except urllib.error.HTTPError as exc:
+  detail=exc.read(2000).decode('utf-8','replace')
+  print(f'Cloudflare overlay PUT attempt {attempt+1} failed: HTTP {exc.code}: {detail}',flush=True)
+  if exc.code<500 or attempt==3:raise
+  time.sleep((2,5,10)[attempt])
 print('Directly published mover news overlay; preserved all existing assets and modules')
