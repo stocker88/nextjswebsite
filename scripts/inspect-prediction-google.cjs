@@ -27,4 +27,12 @@ const crypto=require('node:crypto'),fs=require('node:fs');
  const performance={startDate:start,endDate:end,status:analytics.status,data:await analytics.json()};
  console.log('All prediction pages search performance:',JSON.stringify(performance));
  fs.writeFileSync('prediction-performance.json',JSON.stringify(performance,null,2));
+ const recent=[];
+ for(const scope of ['predictions','site']){
+  const query={startDate:new Date(Date.now()-10*86400000).toISOString().slice(0,10),endDate:new Date().toISOString().slice(0,10),dataState:'all',dimensions:['date'],rowLimit:1000,...(scope==='predictions'?{dimensionFilterGroups:[{filters:[{dimension:'page',operator:'includingRegex',expression:'^https://www\\.stockstobuynow\\.ai/prediction/'}]}]}:{})};
+  const response=await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site?.siteUrl||'sc-domain:stockstobuynow.ai')}/searchAnalytics/query`,{method:'POST',headers,body:JSON.stringify(query)});
+  recent.push({scope,query,status:response.status,data:await response.json()});
+ }
+ console.log('Recent performance (incomplete dates identified by Google metadata):',JSON.stringify(recent));
+ fs.writeFileSync('prediction-recent-performance.json',JSON.stringify(recent,null,2));
 })().catch(e=>{console.error(e.message);process.exitCode=1});
