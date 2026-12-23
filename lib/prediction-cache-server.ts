@@ -1,3 +1,4 @@
+import {refreshPredictionPrices} from './prediction-price-freshness';
 import fs from 'fs';
 import {toolAssets} from './seo-tools-server';
 import path from 'path';
@@ -10,7 +11,7 @@ function read(file:string){try{return JSON.parse(fs.readFileSync(path.join(proce
 function cachedDetails(){
  if(saved)return saved;
  const result=new Map<string,Detail>();
- const accept=(d:Detail|null)=>{if(!d?.symbol||!d.name||!Number.isFinite(d.price)||!(d.price!>0)||!d.priceDate||!Number.isFinite(Date.parse(d.priceDate))||!Array.isArray(d.prices)||!d.prices.some(p=>Number.isFinite(p.close)&&p.close>0))return;const old=result.get(d.symbol);if(!old||d.updatedAt>old.updatedAt)result.set(d.symbol,d);};
+ const accept=(d:Detail|null)=>{if(!d?.symbol||!d.name||!Number.isFinite(d.price)||!(d.price!>0)||!d.priceDate||!Number.isFinite(Date.parse(d.priceDate))||!Array.isArray(d.prices)||!d.prices.some(p=>Number.isFinite(p.close)&&p.close>0))return;const old=result.get(d.symbol);if(!old||d.priceDate!>old.priceDate!||(d.priceDate===old.priceDate&&d.updatedAt>old.updatedAt))result.set(d.symbol,d);};
  const snapshots=read('data/stock-research-snapshots.json')||{};
  Object.values(snapshots).forEach((s:any)=>accept(s.detail));
  let files:string[]=[];try{files=fs.readdirSync(path.join(process.cwd(),'public/earnings-data'));}catch{}
@@ -18,7 +19,7 @@ function cachedDetails(){
  // History-only coverage retains missing financial fields rather than inventing estimates.
  for(const asset of toolAssets().filter(a=>a.kind==='stock'&&a.currency==='USD')){
   const last=asset.points.at(-1)!;const old=result.get(asset.symbol);
-  if(old)continue; // Preserve the longer company history and its consistent price basis.
+  if(old){result.set(asset.symbol,refreshPredictionPrices(old,asset.points,predictionToday()));continue;}
   result.set(asset.symbol,{symbol:asset.symbol,name:asset.name,currency:asset.currency,price:last[1],priceDate:last[0],marketCap:null,sector:'',industry:asset.industry,history:[],prices:asset.points.map(([date,close])=>({date,close,volume:null})),pe:null,ps:null,forwardPe:null,forwardPs:null,estimatePeriod:null,beat:{beats:0,total:0,rate:null},oneYear:null,updatedAt:last[0],technical:{sma50:null,sma200:null,rsi14:null,support:null,resistance:null,low52:null,high52:null,relativeVolume:null,oneYear:null},peers:[],unavailable:['Financial results are not available for this company yet.']});
  }
  saved=result;return result;

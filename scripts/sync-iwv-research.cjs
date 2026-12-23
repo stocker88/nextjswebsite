@@ -16,7 +16,8 @@ function valid(d,s){
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function main(){
  fs.mkdirSync(dir,{recursive:true});fs.mkdirSync(published,{recursive:true});fs.mkdirSync(financialDir,{recursive:true});
- function publish(snapshot){const {detail,...financial}=snapshot;fs.writeFileSync(path.join(published,snapshot.symbol+'.json'),JSON.stringify(detail));fs.writeFileSync(path.join(financialDir,snapshot.symbol+'.json'),JSON.stringify(financial));}
+ const {publishSnapshot}=require('./lib/preserve-prediction-snapshot.cjs');
+ const publish=snapshot=>publishSnapshot(snapshot,published,financialDir);
  const stateFile=path.join(dir,'state.json'),state=read(stateFile)||{};
  const limit=Math.max(0,Math.min(3000,Number(process.env.IWV_REFRESH_LIMIT||60)));
  const interval=Math.max(2500,Number(process.env.IWV_REFRESH_INTERVAL_MS||2500));

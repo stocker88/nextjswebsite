@@ -14,6 +14,10 @@ on:
         description: Refresh company prices before building (disable for tracking-only changes)
         type: boolean
         default: true
+      financial_refresh_limit:
+        description: 'Companies to refresh financial reports for (120 daily; 3000 for full refresh)'
+        type: number
+        default: 120
 permissions:
   contents: read
 concurrency:
@@ -21,11 +25,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        language: ${{ github.event_name == 'schedule' && fromJSON('["en","es","fr","de","ja","ko"]') || fromJSON(format('["{0}"]', inputs.language || 'en')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 180
     environment: github-pages
     env:
-      PREDICTION_LANGUAGE: ${{ inputs.language || 'en' }}
+      PREDICTION_LANGUAGE: ${{ matrix.language }}
       NODE_OPTIONS: --max-old-space-size=2048
     steps:
       - uses: actions/checkout@v4
@@ -34,21 +43,23 @@ jobs:
           node-version: '22'
           cache: yarn
       - run: corepack enable && yarn install --frozen-lockfile
-      - run: node scripts/prediction-freshness-check.cjs && node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs && node scripts/prediction-migration-check.cjs && node scripts/prediction-sitemap-memory-check.cjs
+      - run: node scripts/prediction-freshness-check.cjs && node scripts/tests/prediction-cache-preservation.cjs && node scripts/tests/prediction-conversions.cjs && node scripts/prediction-periods-check.cjs && node scripts/prediction-export-check.cjs && node scripts/prediction-heading-check.cjs && node scripts/prediction-migration-check.cjs && node scripts/prediction-sitemap-memory-check.cjs
       - name: Refresh company prices from the approved source
         if: ${{ github.event_name == 'schedule' || inputs.refresh_prices }}
         run: |
           node scripts/sync-earnings.cjs
           node scripts/sync-added-companies.cjs
           node scripts/sync-seo-market-history.cjs
+          node scripts/sync-stock-valuations.cjs
       - uses: actions/cache/restore@v4
         with:
           path: .cache/iwv
-          key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.language }}
           restore-keys: iwv-research-v1-
       - name: Refresh research articles and financial statements
         env:
-          IWV_REFRESH_LIMIT: "120"
+          IWV_REFRESH_LIMIT: ${{ inputs.financial_refresh_limit || 120 }}
+          IWV_REFRESH_BUDGET_MS: "7200000"
         run: |
           node scripts/sync-prediction-research.cjs
           node scripts/sync-stock-research.cjs
@@ -56,7 +67,7 @@ jobs:
       - uses: actions/cache/save@v4
         with:
           path: .cache/iwv
-          key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.language }}
       - name: Prepare isolated compressed build storage
         run: bash scripts/github-pages/prepare-build-volume.sh
       - name: Build only the selected prediction language
@@ -64,7 +75,7 @@ jobs:
       - name: Save prediction deployment artifact
         uses: actions/upload-artifact@v4
         with:
-          name: prediction-${{ inputs.language || 'en' }}
+          name: prediction-${{ matrix.language }}
           path: |
             prediction-out
             wrangler.predictions.generated.json
@@ -88,7 +99,7 @@ jobs:
           curl -fsSL https://www.stockstobuynow.ai/ -o /tmp/home-after.html
           cmp /tmp/home-before.html /tmp/home-after.html
       - name: Submit canonical English prediction sitemap index
-        if: ${{ !inputs.language || inputs.language == 'en' }}
+        if: ${{ matrix.language == 'en' }}
         env:
           GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}
           GSC_OAUTH_JSON: ${{ secrets.GSC_OAUTH_JSON }}
@@ -100,5 +111,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: prediction-verification-${{ inputs.language || 'en' }}
+          name: prediction-verification-${{ matrix.language }}
           path: prediction-sitemap-submission.txt
