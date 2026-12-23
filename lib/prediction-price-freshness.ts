@@ -9,5 +9,5 @@ export function refreshPredictionPrices(detail:Detail,points:[string,number][],t
  const merged=new Map(detail.prices.map(p=>[p.date,p]));
  for(const [date,close] of usable)if(date>detail.priceDate)merged.set(date,{date,close,volume:null});
  // Ratio/financial provenance remains unchanged. Do not relabel old indicators.
- return {...detail,price:last[1],priceDate:last[0],prices:[...merged.values()].sort((a,b)=>a.date.localeCompare(b.date)),oneYear:null,technical:{sma50:null,sma200:null,rsi14:null,support:null,resistance:null,low52:null,high52:null,relativeVolume:null,oneYear:null}};
+ return {...detail,price:last[1],priceDate:last[0],prices:Array.from(merged.values()).sort((a,b)=>a.date.localeCompare(b.date)),oneYear:null,technical:{sma50:null,sma200:null,rsi14:null,support:null,resistance:null,low52:null,high52:null,relativeVolume:null,oneYear:null}};
 }
