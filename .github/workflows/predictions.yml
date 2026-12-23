@@ -1,4 +1,5 @@
 name: Deploy prediction pages only
+run-name: Prediction refresh · ${{ inputs.language || 'all languages' }}
 on:
   schedule:
     - cron: '35 5 * * *'
@@ -69,6 +70,13 @@ jobs:
         with:
           path: .cache/iwv
           key: iwv-research-v1-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.language }}
+      - name: Refresh market data after the financial batch
+        if: ${{ github.event_name == 'schedule' || inputs.refresh_prices }}
+        run: |
+          node scripts/sync-earnings.cjs
+          node scripts/sync-prediction-retained-companies.cjs
+          node scripts/sync-seo-market-history.cjs
+          node scripts/sync-stock-valuations.cjs
       - name: Prepare isolated compressed build storage
         run: bash scripts/github-pages/prepare-build-volume.sh
       - name: Build only the selected prediction language
