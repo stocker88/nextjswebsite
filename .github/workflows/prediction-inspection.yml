@@ -24,3 +24,4 @@ jobs:
             prediction-inspection.json
             prediction-performance.json
             prediction-recent-performance.json
+            prediction-traffic-diagnosis.json

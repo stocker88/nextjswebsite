@@ -35,4 +35,23 @@ const crypto=require('node:crypto'),fs=require('node:fs');
  }
  console.log('Recent performance (incomplete dates identified by Google metadata):',JSON.stringify(recent));
  fs.writeFileSync('prediction-recent-performance.json',JSON.stringify(recent,null,2));
+ const firstIncomplete=recent.find(r=>r.scope==='site')?.data?.metadata?.firstIncompleteDate;
+ if(firstIncomplete){
+  const day=n=>new Date(Date.parse(firstIncomplete+'T12:00:00Z')-n*86400000).toISOString().slice(0,10);
+  const pageReports=[];
+  for(const [label,startDate,endDate] of [['before',day(8),day(2)],['latestComplete',day(1),day(1)]]){
+   const response=await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site?.siteUrl||'sc-domain:stockstobuynow.ai')}/searchAnalytics/query`,{method:'POST',headers,body:JSON.stringify({startDate,endDate,dimensions:['page'],rowLimit:1000})});
+   pageReports.push({label,startDate,endDate,status:response.status,data:await response.json()});
+  }
+  const after=new Map((pageReports[1].data.rows||[]).map(r=>[r.keys[0],r]));
+  const losses=(pageReports[0].data.rows||[]).map(r=>({url:r.keys[0],beforeDailyClicks:r.clicks/7,beforeDailyImpressions:r.impressions/7,after:after.get(r.keys[0])||null})).sort((a,b)=>(b.beforeDailyClicks-(b.after?.clicks||0))-(a.beforeDailyClicks-(a.after?.clicks||0)));
+  const lostInspections=[];
+  for(const lost of losses.slice(0,8)){
+   const response=await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{method:'POST',headers,body:JSON.stringify({inspectionUrl:lost.url,siteUrl:site?.siteUrl||'sc-domain:stockstobuynow.ai',languageCode:'en-US'})});
+   lostInspections.push({...lost,status:response.status,result:await response.json()});
+  }
+  fs.writeFileSync('prediction-traffic-diagnosis.json',JSON.stringify({pageReports,losses,lostInspections},null,2));
+  console.log('Largest traffic losses and indexing:',JSON.stringify(lostInspections));
+ }
+
 })().catch(e=>{console.error(e.message);process.exitCode=1});
