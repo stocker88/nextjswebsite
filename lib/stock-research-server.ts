@@ -44,11 +44,19 @@ function loadPeerCompanies(cohort:any[],today:string,snapshot:Snapshot|null=null
  const nested=Object.values(saved).flatMap((s:any)=>s.peers||[]);
  const valuations=read('data/stock-valuations.json')?.stocks||{};
  return cohort.map((p:any)=>{
-  const cached=saved[p.symbol]||read('public/company-financials/'+p.symbol+'.json')||snapshot?.peers.find(peer=>peer.symbol===p.symbol)||nested.find((peer:any)=>peer.symbol===p.symbol);
+  const cached=mergeResearchSnapshots(saved[p.symbol],read('public/company-financials/'+p.symbol+'.json'))||snapshot?.peers.find(peer=>peer.symbol===p.symbol)||nested.find((peer:any)=>peer.symbol===p.symbol);
   const cachedDetail=cached?.detail,publicDetail=read('public/earnings-data/'+p.symbol+'.json');
-  const latest=cachedDetail&&(!publicDetail||cachedDetail.updatedAt>=publicDetail.updatedAt)?cachedDetail:publicDetail;
+  const latest=cachedDetail&&(!publicDetail||(cachedDetail.priceDate>publicDetail.priceDate||(cachedDetail.priceDate===publicDetail.priceDate&&cachedDetail.updatedAt>=publicDetail.updatedAt)))?cachedDetail:publicDetail;
   const historyDetail=latest?{...latest,prices:latest.prices?.length?latest.prices:(cachedDetail?.prices?.length?cachedDetail.prices:publicDetail?.prices||[]),history:latest.history?.length?latest.history:(cachedDetail?.history?.length?cachedDetail.history:publicDetail?.history||[])}:null;
   const company=makePeerCompany(p.symbol,p.name,p.industry||snapshot?.detail?.industry||'Related companies',p.marketCap??null,historyDetail,cached?.financials||[],today);
+  // Current balance-sheet/profitability metrics use the latest reported quarter.
+  // Keep annual comparison series separate, so quarterly and annual totals never mix.
+  const quarter=(cached?.quarterlyFinancials||[]).filter((r:any)=>r.date<=today).sort((a:any,b:any)=>a.date.localeCompare(b.date)).at(-1);
+  if(quarter&&quarter.date>(company.financialDate||'')){
+   company.financialDate=quarter.date;
+   company.netMargin=Number.isFinite(quarter.netMargin)?quarter.netMargin*100:null;
+   company.debtToEquity=Number.isFinite(quarter.debtToEquity)?quarter.debtToEquity:null;
+  }
   const valuation=valuations[p.symbol];
   // Keep the market-cap and ratio provenance; do not relabel old prices as new.
   const newer=valuation&&Date.parse(valuation.valuationAsOf)>=Date.parse(latest?.sourceUpdatedAt?.ratios||latest?.updatedAt||'1970-01-01');
