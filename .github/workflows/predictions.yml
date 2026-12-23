@@ -49,6 +49,7 @@ jobs:
         run: |
           node scripts/sync-earnings.cjs
           node scripts/sync-added-companies.cjs
+          node scripts/sync-prediction-retained-companies.cjs
           node scripts/sync-seo-market-history.cjs
           node scripts/sync-stock-valuations.cjs
       - uses: actions/cache/restore@v4
