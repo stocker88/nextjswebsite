@@ -14,7 +14,7 @@ export function predictionHorizonCopy(stock:Stock, detail:Detail|null, period:st
  const target=model?.values[2];
  const valid=target!==undefined&&Number.isFinite(target)&&target>0;
  const introduction=valid
-  ? `${name} could reach ${roundedPrice(target)} ${year?'by':'over'} ${!year&&label.startsWith('next ')?'the ':''}${label} in the higher model scenario. Compare price predictions, analyst price targets, catalysts and earnings to assess potential upside and downside.`
+  ? `The upper illustration for ${name} is ${roundedPrice(target)} ${year?'by':'over'} ${!year&&label.startsWith('next ')?'the ':''}${label}. This is a model scenario, not a forecast or a guaranteed return. Compare its assumptions with earnings, valuation and the lower scenarios.`
   : `Explore ${name} (${stock.ticker}) price predictions for ${label}, analyst price targets, event catalysts and earnings research.`;
  const context=predictionContext(stock,detail);
  const driver=stock.drivers[0]||'revenue growth and demand';

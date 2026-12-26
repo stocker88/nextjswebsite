@@ -9,7 +9,7 @@ function basePredictionSeo(name:string,symbol:string,period?:string,language:Sit
  if(language==='ja')return {title:`${name}（${symbol}）の株価予測${period?`：${period}`:''}`,description:`${name}（${symbol}）の${period?period+'の':''}株価予測、目標株価シナリオ、チャート、決算、財務データを確認。成長率と評価倍率のシナリオを比較できます。`};
  if(language==='ko')return {title:`${name}(${symbol}) 주가 예측${period?` · ${period}`:''}`,description:`${name}(${symbol})의 ${period?period+' ':''}주가 예측, 목표 주가 시나리오, 차트, 실적, 재무 데이터를 살펴보고 성장 및 밸류에이션 시나리오를 비교하세요.`};
  const titleHorizon=period?(/^20\d\d$/.test(period)?` in ${period}`:` ${period.replace(/\b\w/g,c=>c.toUpperCase())}`):' from 2027 to 2035';
- return {title:`This Will Be ${name}’s Stock Price${titleHorizon}`,description:`Explore ${name} (${symbol}) stock price predictions${horizon}, price target scenarios, interactive charts, earnings, financials and company news. Compare growth and valuation scenarios.`};
+ return {title:`${name} (${symbol}) Stock Price Scenarios${titleHorizon}`,description:`Explore ${name} (${symbol}) stock price predictions${horizon}, price target scenarios, interactive charts, earnings, financials and company news. Compare growth and valuation scenarios.`};
 }
 
 /** Use the default chart scenario, not an interactive slider or a promised return. */
@@ -18,7 +18,7 @@ export function predictionSeo(name:string,symbol:string,period?:string,language:
  if(scenarioPrice!==undefined&&Number.isFinite(scenarioPrice)&&scenarioPrice>0){
   const price=roundedPrice(scenarioPrice);
   const target={
-   en:`${name} (${symbol}) could reach ${price}${period?` ${/^20\d\d$/.test(period)?'by':'over'} ${/^next (week|month)$/i.test(period)?'the ':''}${period}`:''} in the higher model scenario. Compare price predictions, analyst targets and catalysts to assess potential upside and downside.`,
+   en:`${name} (${symbol}): compare price scenarios, including a ${price} upper illustration${period?` ${/^20\d\d$/.test(period)?'by':'over'} ${/^next (week|month)$/i.test(period)?'the ':''}${period}`:''}. Explore the assumptions, earnings and valuation risks; this is not a guaranteed price target.`,
    es:`Explora las predicciones de ${name} (${symbol})${period?` para ${period}`:''} con un escenario de precio objetivo de ${price}, gráficos interactivos, resultados, datos financieros y noticias de la empresa. Compara supuestos de crecimiento y valoración.`,
    de:`Entdecken Sie die Kursprognose für ${name} (${symbol})${period?` ${period}`:''} mit einem Kursziel-Szenario von ${price}, interaktive Charts, Ergebnisse, Finanzdaten und Unternehmensnachrichten. Vergleichen Sie Wachstums- und Bewertungsannahmen.`,
    fr:`Explorez les prévisions de ${name} (${symbol})${period?` pour ${period}`:''} avec un scénario d’objectif de cours à ${price}, les graphiques interactifs, les résultats, les données financières et les actualités. Comparez les hypothèses de croissance et de valorisation.`,
